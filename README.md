@@ -148,6 +148,64 @@ Two things people trip over:
 - **Every plan has a daily and monthly sending limit.** Check yours in Resend before sending a
   campaign to the whole list, because a campaign that runs past the limit stops partway through.
 
+### How a lesson is built
+
+Every lesson follows the same shape, and each part is its own field in the admin rather than a
+heading buried in one block of text. That is what lets the page lay them out the same way every
+time, and what lets the practice question actually be answered.
+
+| Part | What it is |
+|---|---|
+| Learning outcome | One sentence: what you will be able to do. Shown first. |
+| Opening prompt | The short set-up, before any teaching. |
+| Video | The recording, plus **what the video shows** in words |
+| Lesson text | The reading itself, in simple formatting |
+| Pause and practise | One question the learner attempts |
+| Apply it to your inquiry | What to do in their own project |
+| Review and continue | The sentence to check themselves against, and what is next |
+
+**"What the video shows" is not optional padding.** It appears next to the video, and in its
+place when there is no video or the connection is too slow for one. A learner on mobile data in
+Lagos or Gqeberha gets the whole lesson from the text. Write it for them.
+
+**The practice question has two modes.** Leave the options empty and the learner answers in their
+own words, which is saved to their course record and is still there when they come back. Fill in
+the options, one per line, and mark the correct one, and it becomes a tick-one question that
+checks itself on screen with your explanation.
+
+Only mark an answer when the course author actually gave one. The site never invents a correct
+answer, because a made-up one teaches the wrong thing. Where the author supplied no answer key,
+the learner's own reasoning is the point, and that is what gets saved.
+
+### Loading a whole course from a file
+
+Twenty-four lessons is too many to retype. A course can be written once as a content file and
+loaded in one command:
+
+```
+npm run course:import              # says what it would do, writes nothing
+npm run course:import -- --go      # writes it
+```
+
+It reads `content/build-your-research-topic.json`, finds the course by its web address, and
+creates or updates the units and lessons.
+
+**Running it twice is safe.** Units are matched by position and lessons by their code (`U01L01`
+and so on), so a second run corrects the wording in place instead of making a second copy of the
+course. It deliberately leaves alone everything that belongs to the admin rather than the file:
+video links, durations, whether a lesson is published or a free preview, uploaded resources, and
+every learner's progress and saved answers. It also warns about any lesson in the course that did
+not come from the file, so old test lessons are easy to spot.
+
+So the working order is: import the content, then open Admin → Courses and paste the video link
+into each lesson. Re-importing later will not wipe those links.
+
+To load a different course, write another file in the same shape and point at it:
+
+```
+npm run course:import -- --file content/your-course.json --go
+```
+
 ### Your own traffic figures (Admin → Website traffic)
 
 The website keeps its own record of visits, separate from Google Analytics and running at the
@@ -470,7 +528,7 @@ site and not on your computer.
 | Users | Search; see each person's webinars, courses, quotes and consent history; grant or remove course access; suspend |
 | Subscribers | Opted-in list, unsubscribe, add someone who agreed offline, CSV export |
 | Webinars | Create, publish, cancel, attendees, email attendees, attendance |
-| Courses | Course pages, curriculum builder, lesson editor, private uploads, learners and progress |
+| Courses | Course pages, curriculum builder, lesson editor (outcome, prompt, video note, practice question, apply task, review), private uploads, learners and progress |
 | Course payments | Every payment attempt with its reference, amount and status, the total taken, and whether PayFast is connected |
 | Email campaigns | Write in simple formatting, choose audience (all subscribers, a webinar's registrants, a course's learners), send a test, send now or schedule, delivery log |
 | Site settings | Contact details, WhatsApp, socials, announcement bar, alerts email, homepage badge and photo |

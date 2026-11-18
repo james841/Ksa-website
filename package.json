@@ -16,6 +16,7 @@
     "setup": "npm run db:migrate && npm run db:seed && npm run db:check",
     "db:check": "tsx --env-file=.env scripts/db-check.ts",
     "storage:upload": "tsx --env-file=.env scripts/storage-upload.ts",
+    "course:import": "tsx --env-file=.env scripts/import-course.ts",
     "postinstall": "next typegen || exit 0"
   },
   "dependencies": {

@@ -72,6 +72,19 @@ export default async function EditLesson({ params }: PageProps<"/admin/courses/[
                   <input suppressHydrationWarning id="l-dur" name="durationMinutes" type="number" min={1} defaultValue={lesson.durationMinutes ?? ""} className="field" />
                 </div>
               </div>
+              {/* The lesson's own shape, in the order a learner meets it. */}
+              <div>
+                <label className="field-label" htmlFor="l-outcome">
+                  Learning outcome <span className="font-normal text-muted">(one sentence, shown first)</span>
+                </label>
+                <input suppressHydrationWarning id="l-outcome" name="outcome" defaultValue={lesson.outcome ?? ""} className="field" placeholder="Understand the course product and record the expectations that apply to your programme." />
+              </div>
+              <div>
+                <label className="field-label" htmlFor="l-prompt">
+                  Opening prompt <span className="font-normal text-muted">(optional)</span>
+                </label>
+                <textarea suppressHydrationWarning id="l-prompt" name="prompt" rows={3} defaultValue={lesson.prompt ?? ""} className="field" placeholder="The short paragraph that sets the lesson up, before any teaching." />
+              </div>
               <div>
                 <label className="field-label" htmlFor="l-video">
                   Video link <span className="font-normal text-muted">(optional)</span>
@@ -87,6 +100,15 @@ export default async function EditLesson({ params }: PageProps<"/admin/courses/[
                 </div>
               ) : null}
               <div>
+                <label className="field-label" htmlFor="l-vnote">
+                  What the video shows <span className="font-normal text-muted">(optional)</span>
+                </label>
+                <textarea suppressHydrationWarning id="l-vnote" name="videoNote" rows={4} defaultValue={lesson.videoNote ?? ""} className="field" placeholder="Describe the visual example in words." />
+                <p className="mt-1.5 text-xs text-muted">
+                  Shown next to the video, and in its place on a slow connection. It is what makes the lesson work for a learner who cannot stream.
+                </p>
+              </div>
+              <div>
                 <label className="field-label" htmlFor="l-body">
                   Lesson text <span className="font-normal text-muted">(optional)</span>
                 </label>
@@ -95,6 +117,62 @@ export default async function EditLesson({ params }: PageProps<"/admin/courses/[
                   <MarkdownHint />
                 </p>
               </div>
+              <fieldset className="space-y-4 rounded-xl border border-line p-5">
+                <legend className="px-2 font-display text-lg text-ink">Pause and practise</legend>
+                <div>
+                  <label className="field-label" htmlFor="l-pq">
+                    The question
+                  </label>
+                  <textarea suppressHydrationWarning id="l-pq" name="practiceQuestion" rows={4} defaultValue={lesson.practice?.question ?? ""} className="field" placeholder="Leave empty if this lesson has no practice question." />
+                </div>
+                <div>
+                  <label className="field-label" htmlFor="l-po">
+                    Options, one per line <span className="font-normal text-muted">(optional)</span>
+                  </label>
+                  <textarea suppressHydrationWarning id="l-po" name="practiceOptions" rows={4} defaultValue={(lesson.practice?.options ?? []).join("\n")} className="field font-mono text-sm" placeholder={"Add more sites.\nCheck the programme expectations and explain the intended contribution.\nAdd “developing a model” to the title."} />
+                  <p className="mt-1.5 text-xs text-muted">
+                    Leave this empty and the learner answers in their own words, which is saved either way. Fill it in and they tick one.
+                  </p>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-[160px_1fr]">
+                  <div>
+                    <label className="field-label" htmlFor="l-pa">
+                      Correct option
+                    </label>
+                    <select suppressHydrationWarning id="l-pa" name="practiceAnswer" defaultValue={lesson.practice?.answerIndex ?? ""} className="field">
+                      <option value="">Not marked</option>
+                      {["A", "B", "C", "D", "E", "F"].map((letter, i) => (
+                        <option key={letter} value={i}>
+                          {letter}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="field-label" htmlFor="l-pe">
+                      What to say after they answer <span className="font-normal text-muted">(optional)</span>
+                    </label>
+                    <input suppressHydrationWarning id="l-pe" name="practiceExplanation" defaultValue={lesson.practice?.explanation ?? ""} className="field" placeholder="Why that is the better choice." />
+                  </div>
+                </div>
+                <p className="text-xs text-muted">
+                  Only mark an option when the course author actually gave an answer. An invented one teaches the wrong thing.
+                </p>
+              </fieldset>
+
+              <div>
+                <label className="field-label" htmlFor="l-apply">
+                  Apply it to your inquiry <span className="font-normal text-muted">(optional)</span>
+                </label>
+                <textarea suppressHydrationWarning id="l-apply" name="applyTask" rows={3} defaultValue={lesson.applyTask ?? ""} className="field" placeholder="What the learner should do in their own project after this lesson." />
+              </div>
+              <div>
+                <label className="field-label" htmlFor="l-review">
+                  Review and continue <span className="font-normal text-muted">(optional)</span>
+                </label>
+                <textarea suppressHydrationWarning id="l-review" name="review" rows={4} defaultValue={lesson.review ?? ""} className="field" placeholder="The sentence they should be able to say, the tools to use, and what comes next." />
+              </div>
+
               <div className="flex flex-col gap-3 rounded-xl bg-mist p-4 sm:flex-row sm:gap-8">
                 <label className="flex items-start gap-3 text-sm">
                   <input suppressHydrationWarning type="checkbox" name="published" defaultChecked={lesson.published} className="mt-0.5 size-5 accent-blue" />

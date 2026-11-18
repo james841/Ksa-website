@@ -213,3 +213,41 @@ export async function signOutEverywhere() {
   await destroySession();
   redirect("/login");
 }
+
+/**
+ * Saves what a learner wrote for a lesson's practice question.
+ *
+ * One answer per person per lesson: saving again replaces it, so returning to
+ * a lesson shows what they said last time rather than a pile of attempts. It
+ * is only stored for someone actually enrolled, which also stops the endpoint
+ * being a place to dump text.
+ */
+export async function saveLessonAnswer(_prev: ActionState | null, fd: FormData): Promise<ActionState & { answer?: string }> {
+  const user = await getCurrentUser();
+  if (!user) return { ok: false, message: "Please log in again to save your answer." };
+
+  const lessonId = String(fd.get("lessonId") ?? "");
+  const answer = String(fd.get("answer") ?? "").slice(0, 8000);
+  const rawChoice = String(fd.get("choice") ?? "");
+  const choice = rawChoice === "" ? null : Number.parseInt(rawChoice, 10);
+
+  const [lesson] = await db.select({ id: schema.lessons.id, courseId: schema.lessons.courseId }).from(schema.lessons).where(eq(schema.lessons.id, lessonId)).limit(1);
+  if (!lesson) return { ok: false, message: "That lesson could not be found." };
+
+  const [enrolled] = await db
+    .select({ id: schema.enrollments.id })
+    .from(schema.enrollments)
+    .where(and(eq(schema.enrollments.courseId, lesson.courseId), eq(schema.enrollments.userId, user.id)))
+    .limit(1);
+  if (!enrolled) return { ok: false, message: "Enrol on this course to save your answers." };
+
+  await db
+    .insert(schema.lessonAnswers)
+    .values({ userId: user.id, lessonId, courseId: lesson.courseId, answer, choice: Number.isFinite(choice as number) ? choice : null })
+    .onConflictDoUpdate({
+      target: [schema.lessonAnswers.userId, schema.lessonAnswers.lessonId],
+      set: { answer, choice: Number.isFinite(choice as number) ? choice : null, updatedAt: new Date() },
+    });
+
+  return { ok: true, message: "Saved.", answer };
+}

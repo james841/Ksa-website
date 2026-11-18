@@ -176,6 +176,31 @@ export async function addLesson(_p: ActionState, fd: FormData): Promise<ActionSt
   redirect(`/admin/courses/${mod.courseId}/lessons/${row.id}?created=1`);
 }
 
+/**
+ * Builds the practice question from the form.
+ *
+ * Options are typed one per line. Give none and the learner answers in their
+ * own words; give some and mark one as the answer, and the question becomes a
+ * tick-one with feedback. The marked answer is only kept when it really points
+ * at one of the options, so a stale number can never mark the wrong line right.
+ */
+function practiceFrom(fd: FormData) {
+  const question = optional(fd, "practiceQuestion");
+  if (!question) return null;
+  const options = String(fd.get("practiceOptions") ?? "")
+    .split("\n")
+    .map((o) => o.trim())
+    .filter(Boolean);
+  const raw = Number.parseInt(String(fd.get("practiceAnswer") ?? ""), 10);
+  const answerIndex = Number.isInteger(raw) && raw >= 0 && raw < options.length ? raw : undefined;
+  return {
+    question,
+    ...(options.length ? { options } : {}),
+    ...(answerIndex !== undefined ? { answerIndex } : {}),
+    ...(optional(fd, "practiceExplanation") ? { explanation: optional(fd, "practiceExplanation")! } : {}),
+  };
+}
+
 export async function saveLesson(_p: ActionState, fd: FormData): Promise<ActionState> {
   const admin = await guard("courses");
   const id = str(fd, "id");
@@ -188,7 +213,13 @@ export async function saveLesson(_p: ActionState, fd: FormData): Promise<ActionS
     .set({
       title,
       videoUrl,
+      outcome: optional(fd, "outcome"),
+      prompt: optional(fd, "prompt"),
+      videoNote: optional(fd, "videoNote"),
       body: str(fd, "body"),
+      practice: practiceFrom(fd),
+      applyTask: optional(fd, "applyTask"),
+      review: optional(fd, "review"),
       durationMinutes: int(fd, "durationMinutes"),
       isPreview: bool(fd, "isPreview"),
       published: bool(fd, "published"),

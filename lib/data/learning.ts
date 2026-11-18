@@ -59,15 +59,23 @@ export async function getCourseForLearner(slug: string, user: SessionUser | null
   };
 }
 
-export async function getLessonContent(lessonId: string) {
+export async function getLessonContent(lessonId: string, userId?: string) {
   const [lesson] = await db.select().from(schema.lessons).where(eq(schema.lessons.id, lessonId)).limit(1);
   if (!lesson) return null;
+  // What this person wrote last time they attempted the practice question.
+  const [answer] = userId
+    ? await db
+        .select({ answer: schema.lessonAnswers.answer, choice: schema.lessonAnswers.choice })
+        .from(schema.lessonAnswers)
+        .where(and(eq(schema.lessonAnswers.lessonId, lessonId), eq(schema.lessonAnswers.userId, userId)))
+        .limit(1)
+    : [];
   const resources = await db
     .select({ id: schema.lessonResources.id, label: schema.lessonResources.label, allowDownload: schema.lessonResources.allowDownload, mime: schema.media.mimeType, size: schema.media.size })
     .from(schema.lessonResources)
     .innerJoin(schema.media, eq(schema.media.id, schema.lessonResources.mediaId))
     .where(eq(schema.lessonResources.lessonId, lessonId));
-  return { lesson, resources };
+  return { lesson, resources, answer: answer ?? null };
 }
 
 export async function getUserCourseIds(userId: string) {

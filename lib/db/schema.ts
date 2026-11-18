@@ -325,10 +325,28 @@ export const courseModules = pgTable(
       .references(() => courses.id, { onDelete: "cascade" }),
     title: text("title").notNull(),
     summary: text("summary"),
+    // What a learner should have by the end of the unit, in the course author's
+    // own words. Shown at the top of the unit's first lesson.
+    outcome: text("outcome"),
     position: integer("position").default(0).notNull(),
   },
   (t) => [index("modules_course_idx").on(t.courseId)],
 );
+
+/**
+ * One practice question, as the course author wrote it.
+ *
+ * `question` is markdown and is always there. The rest is optional: add
+ * `options` and `answerIndex` in the admin and the question becomes a tick-one
+ * with instant feedback; leave them out and the learner answers in their own
+ * words. Nothing here invents an answer the author did not give.
+ */
+export type LessonPractice = {
+  question: string;
+  options?: string[];
+  answerIndex?: number;
+  explanation?: string;
+};
 
 export const lessons = pgTable(
   "lessons",
@@ -341,8 +359,31 @@ export const lessons = pgTable(
       .notNull()
       .references(() => courseModules.id, { onDelete: "cascade" }),
     title: text("title").notNull(),
+    // A short code from the course plan, such as U01L01. Used to match a lesson
+    // when the course content is imported again, so an update never makes a
+    // second copy of the same lesson.
+    code: text("code"),
     videoUrl: text("video_url"),
+    /*
+     * A lesson follows the same rhythm all the way through the course:
+     *   outcome      what you will be able to do
+     *   prompt       the short opening, before any teaching
+     *   video        the recording, with videoNote explaining what it shows
+     *   body         the reading itself (markdown)
+     *   practice     one question to attempt
+     *   applyTask    what to do in your own work
+     *   review       the sentence to check yourself against, and what is next
+     * Keeping them apart, rather than as headings inside one block of text,
+     * is what lets the page lay them out the same way every time and lets the
+     * practice question actually be answered.
+     */
+    outcome: text("outcome"),
+    prompt: text("prompt"),
+    videoNote: text("video_note"),
     body: text("body").notNull().default(""),
+    practice: jsonb("practice").$type<LessonPractice | null>(),
+    applyTask: text("apply_task"),
+    review: text("review"),
     durationMinutes: integer("duration_minutes"),
     isPreview: boolean("is_preview").default(false).notNull(),
     published: boolean("published").default(true).notNull(),
@@ -385,6 +426,36 @@ export const enrollments = pgTable(
   },
   (t) => [uniqueIndex("enrollment_unique").on(t.courseId, t.userId)],
 );
+
+/**
+ * What a learner wrote when they attempted a lesson's practice question.
+ *
+ * One row per person per lesson: coming back and changing the answer replaces
+ * it rather than adding another. These answers are the beginning of the Topic
+ * Development Portfolio the course is building towards, so they are kept.
+ */
+export const lessonAnswers = pgTable(
+  "lesson_answers",
+  {
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    lessonId: uuid("lesson_id")
+      .notNull()
+      .references(() => lessons.id, { onDelete: "cascade" }),
+    courseId: uuid("course_id")
+      .notNull()
+      .references(() => courses.id, { onDelete: "cascade" }),
+    // The option they ticked, when the question has options.
+    choice: integer("choice"),
+    // What they typed, for a question answered in their own words.
+    answer: text("answer").notNull().default(""),
+    ...timestamps,
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.lessonId] }), index("lesson_answers_course_idx").on(t.courseId)],
+);
+
+export type LessonAnswer = typeof lessonAnswers.$inferSelect;
 
 export const lessonProgress = pgTable(
   "lesson_progress",

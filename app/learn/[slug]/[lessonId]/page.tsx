@@ -8,6 +8,7 @@ import { toEmbedUrl, cn } from "@/lib/utils";
 import { Logo } from "@/components/layout/logo";
 import { LessonCompleteButton } from "@/components/courses/lesson-complete";
 import { LessonVideo } from "@/components/courses/lesson-video";
+import { PracticeBox } from "@/components/courses/practice-box";
 import { DataSaverToggle } from "@/components/ui/data-saver-toggle";
 import { ArrowLeft, ArrowRight, Check, Download, File, Lock, Play, X } from "@/components/ui/icons";
 
@@ -41,9 +42,9 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
     redirect(user ? `/courses/${slug}` : `/login?next=${encodeURIComponent(`/learn/${slug}/${lessonId}`)}`);
   }
 
-  const content = await getLessonContent(lessonId);
+  const content = await getLessonContent(lessonId, user?.id);
   if (!content) notFound();
-  const { lesson, resources } = content;
+  const { lesson, resources, answer } = content;
   const idx = data.ordered.findIndex((l) => l.id === lessonId);
   const prev = data.ordered[idx - 1];
   const next = data.ordered[idx + 1];
@@ -133,12 +134,39 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
                 You are watching a free preview. <Link href={`/courses/${slug}`} className="font-semibold underline">Enrol</Link> to unlock every lesson.
               </p>
             ) : null}
-            <p className="text-sm text-muted">Lesson {idx + 1} of {total}</p>
+            <p className="text-sm text-muted">
+              {lesson.code ? <span className="font-semibold text-blue">{lesson.code}</span> : null}
+              {lesson.code ? " · " : ""}Lesson {idx + 1} of {total}
+            </p>
             <h1 className="mt-2 text-[clamp(1.9rem,4vw,2.8rem)] leading-tight text-ink">{lesson.title}</h1>
             {words ? (
               <p className="mt-3 text-sm text-muted">
                 {Math.max(1, Math.round(words / 200))} min read · text notes use almost no data
               </p>
+            ) : null}
+
+            {/* What you should be able to do afterwards, before anything else. */}
+            {lesson.outcome ? (
+              <p className="mt-6 border-l-2 border-blue pl-4 text-ink">
+                <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-blue">Learning outcome</span>
+                <span className="mt-1 block leading-relaxed">{lesson.outcome}</span>
+              </p>
+            ) : null}
+
+            {/* The author's short opening, set apart from the teaching. */}
+            {lesson.prompt ? <p className="mt-6 text-lg italic leading-relaxed text-muted">{lesson.prompt}</p> : null}
+
+            {/* What the video shows, in words. It sits here whether or not a video
+                is attached, so the lesson still works on a slow connection and for
+                anyone who would rather read. */}
+            {lesson.videoNote ? (
+              <div className="mt-8 rounded-[1.25rem] bg-mist p-5 sm:p-6">
+                <p className="flex items-center gap-2 font-semibold text-ink">
+                  <Play size={15} className="text-blue" />
+                  {embed ? "What the video shows" : "The visual example, in words"}
+                </p>
+                <p className="mt-2 leading-relaxed text-muted">{lesson.videoNote}</p>
+              </div>
             ) : null}
 
             {audio.length ? (
@@ -164,6 +192,37 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
             ) : null}
 
             {lesson.body ? <div className="prose-ksa mt-8" dangerouslySetInnerHTML={{ __html: markdownToHtml(lesson.body) }} /> : null}
+
+            {/* Attempt it, then apply it, then check yourself. The same three
+                steps close every lesson, so the rhythm is learnable. */}
+            {lesson.practice?.question ? (
+              <PracticeBox
+                lessonId={lesson.id}
+                practice={lesson.practice}
+                saved={answer?.answer ?? ""}
+                savedChoice={answer?.choice ?? null}
+                canSave={Boolean(data.enrollment)}
+              />
+            ) : null}
+
+            {lesson.applyTask ? (
+              <section aria-labelledby="apply-title" className="mt-6 rounded-[1.25rem] border border-line p-6">
+                <h2 id="apply-title" className="flex items-center gap-2.5 font-display text-lg text-ink">
+                  <span aria-hidden className="grid size-7 place-items-center rounded-full bg-ink text-sm font-bold text-white">→</span>
+                  Apply it to your inquiry
+                </h2>
+                <p className="mt-3 leading-relaxed text-muted">{lesson.applyTask}</p>
+              </section>
+            ) : null}
+
+            {lesson.review ? (
+              <section aria-labelledby="review-title" className="mt-6 rounded-[1.25rem] bg-ink p-6 text-white">
+                <h2 id="review-title" className="font-display text-lg">
+                  Review and continue
+                </h2>
+                <div className="prose-on-dark mt-3 text-white/80" dangerouslySetInnerHTML={{ __html: markdownToHtml(lesson.review) }} />
+              </section>
+            ) : null}
 
             {files.length && data.hasAccess ? (
               <div className="mt-10 rounded-[1.25rem] bg-white p-6 ring-1 ring-line">
