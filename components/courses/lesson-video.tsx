@@ -18,8 +18,16 @@ export function LessonVideo({ embed, title, minutes, hasLightOption }: { embed: 
 
   if (on) {
     const sep = embed.includes("?") ? "&" : "?";
-    // Vimeo accepts a starting quality. YouTube picks quality itself (use the gear icon to lower it).
-    const quality = lite && embed.includes("player.vimeo.com") ? "&quality=240p" : "";
+    // Vimeo accepts a starting quality, and Bunny can cap quality at the size the
+    // player is actually drawn at, which on a phone is a large saving. YouTube
+    // picks quality itself (use the gear icon to lower it).
+    const quality = lite
+      ? embed.includes("player.vimeo.com")
+        ? "&quality=240p"
+        : embed.includes("mediadelivery.net")
+          ? "&levelCap=true"
+          : ""
+      : "";
     return (
       <iframe
         src={`${embed}${sep}autoplay=1${quality}`}

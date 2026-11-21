@@ -23,7 +23,14 @@ const csp = [
    */
   `connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com${isDev ? " ws: wss:" : ""}`,
   "media-src 'self' https:",
-  "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://iframe.mediadelivery.net",
+  /*
+   * Video hosts allowed inside a lesson. Bunny Stream serves its player from
+   * both player.mediadelivery.net and iframe.mediadelivery.net, so both are
+   * listed: leave one out and the browser refuses the frame and shows "This
+   * content is blocked" where the video should be, with nothing in the page
+   * itself to explain why.
+   */
+  "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com https://player.mediadelivery.net https://iframe.mediadelivery.net",
   "frame-ancestors 'self'",
   /*
    * The checkout page posts the signed payment form to PayFast.

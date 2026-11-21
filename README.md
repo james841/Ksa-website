@@ -58,7 +58,12 @@ After `npm run setup` you can see every table in pgAdmin under
 
 **Updating an existing copy:** after pulling new code, run `npm run db:migrate` once.
 It adds new columns and tables (for example team roles and the low-data course flag)
-without touching your data. Then `npm run db:check` should show all 25 tables.
+without touching your data. Then `npm run db:check` should show all 28 tables.
+
+**"Something went wrong" right after pulling new code** is almost always this: the code expects a
+column the database has not got yet. Run `npm run db:check` and it names the missing columns and
+tells you to run `npm run db:migrate`. Remember the live site has its own database, so a
+migration run on your computer has not touched Supabase; run it against both.
 
 ### Useful commands
 
@@ -412,6 +417,18 @@ live under About and the FAQs page, reached from the menu, so the homepage stays
   streams it and adjusts quality to the learner's connection. The lesson page shows a
   "Play the video" panel with a data estimate (based on the lesson minutes), and nothing from
   the video host loads until the learner presses play.
+- **Which link to paste.** Any ordinary YouTube, Vimeo or Bunny Stream link works: the site turns
+  it into the right embed address itself. Bunny is the one that used to catch people out, because
+  it offers two links that look alike. `/play/…` is a web page meant for a browser tab and a
+  browser refuses to put it inside another page; `/embed/…` is the one that belongs in a lesson.
+  The site now rewrites `/play/` to `/embed/` so either one works, and the security policy allows
+  both of Bunny's hosts (`player.mediadelivery.net` and `iframe.mediadelivery.net`).
+- **If a video shows "This content is blocked" instead of playing**, that message comes from the
+  browser, not from the video host, and it means the security policy in `next.config.ts` does not
+  list that host. Add it to `frame-src` there. Two other things to check with Bunny: its
+  **Allowed domains** list matches the domain exactly, including `www.`, so `www.mykspace.com` and
+  `mykspace.com` are different entries and `localhost` is needed for testing, and
+  **Block direct URL file access** with an empty allowed list returns 403 for everything.
 - **Audio lessons:** upload an MP3, M4A or OGG file as a lesson resource and it becomes a
   player on the lesson page ("Listen to this lesson"). Export speech as mono at 48-64 kbps:
   about 0.4 MB a minute, versus 3-5 MB a minute for low-quality video. Audio only downloads

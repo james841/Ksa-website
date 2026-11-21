@@ -9,15 +9,25 @@ const expected = [
   "users", "sessions", "auth_tokens", "email_subscriptions", "consent_events", "quote_requests", "quote_notes", "media",
   "webinars", "webinar_registrations", "courses", "course_modules", "lessons", "lesson_resources", "enrollments",
   "lesson_progress", "course_interest", "email_campaigns", "campaign_recipients", "site_settings", "faqs", "board_members",
-  "home_slides", "audit_logs", "staff_invites", "payments",
+  "home_slides", "audit_logs", "staff_invites", "payments", "page_views", "lesson_answers",
 ];
 
-/** Columns added after the first release. Missing ones mean a migration has not been run. */
+/**
+ * Columns added after the first release. A missing one means a migration has not
+ * been run, which shows up in the browser as "Something went wrong" rather than
+ * as anything helpful, so keep this list in step with every new migration.
+ */
 const expectedColumns: Array<[string, string]> = [
   ["users", "staff_role"],
   ["users", "notify_by_email"],
   ["courses", "low_data"],
   ["courses", "price_cents"],
+  ["email_campaigns", "error"],
+  ["sessions", "last_seen_at"],
+  ["users", "oauth_provider"],
+  ["course_modules", "outcome"],
+  ["lessons", "code"],
+  ["lessons", "practice"],
 ];
 
 async function main() {

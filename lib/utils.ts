@@ -54,7 +54,18 @@ export function toInt(v: unknown, fallback = 0) {
   return Number.isFinite(n) ? n : fallback;
 }
 
-/** Turn a YouTube, Vimeo or other video link into an embeddable URL. */
+/**
+ * Turn a YouTube, Vimeo, Bunny Stream or other video link into one that can be
+ * embedded in the lesson player.
+ *
+ * Each host hands out more than one kind of link, and only one of them can sit
+ * inside a page. Bunny is the easiest to get wrong: its "Direct Play" link on
+ * player.mediadelivery.net is a whole web page meant for a browser tab, so a
+ * browser refuses to put it in a frame and shows "This content is blocked"
+ * instead of the video. The embed link on iframe.mediadelivery.net is the one
+ * that belongs here, so a Direct Play link is rewritten into it rather than
+ * left to fail.
+ */
 export function toEmbedUrl(url: string | null | undefined) {
   if (!url) return null;
   try {
@@ -66,6 +77,16 @@ export function toEmbedUrl(url: string | null | undefined) {
       return `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1`;
     }
     if (host === "vimeo.com") return `https://player.vimeo.com/video/${u.pathname.split("/").filter(Boolean)[0]}?dnt=1`;
+    // Bunny Stream: /play/<library>/<video> and /embed/<library>/<video> name
+    // the same video, and both hosts serve it. Everything is normalised to the
+    // documented embed address so either link copied out of Bunny works.
+    if (host === "player.mediadelivery.net" || host === "iframe.mediadelivery.net" || host === "video.bunnycdn.com") {
+      const parts = u.pathname.split("/").filter(Boolean);
+      const [kind, library, video] = parts;
+      if ((kind === "play" || kind === "embed") && library && video) {
+        return `https://player.mediadelivery.net/embed/${library}/${video}${u.search}`;
+      }
+    }
     return url;
   } catch {
     return null;
