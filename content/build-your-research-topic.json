@@ -22,10 +22,58 @@
           "videoNote": "The blank title field gives way to portfolio sections. This shows that the goal is a reasoned inquiry, not simply a title. Interest, problem, gap, question and working title are connected decisions with return paths. The programme comparison concerns independence, depth and contribution; it does not rank studies by the number of sites.",
           "body": "## Read and understand\n\n- An interest identifies what attracts your attention.\n\n- A problem identifies an uncertainty worth investigating.\n\n- A gap explains how a study could contribute to existing knowledge.\n\n- A question states the inquiry; a title names its focus.\n\nThese elements develop together. Honours, master's and doctoral programmes differ in expected independence, depth and contribution.\n\nYour own programme rules take priority over the illustrative comparisons in this course.\n\nYou should also be aware that a larger sample or including more research sites does not automatically make a study \"doctoral.\"\n\n## Build an argument behind the title\n\nA topic becomes useful when another person can follow the decisions behind it. Start with what you want to understand, then ask what makes that uncertainty worth investigating.\n\nYour question, evidence and intended contribution should develop together. If a new reading changes the question, return to the problem and title rather than preserving them simply because you wrote them first.\n\nThis course product is a working topic and a Topic Development Portfolio. The portfolio records how you reached your current position: *interests, a preliminary problem, literature comparisons, a provisional gap, revisions, researchability notes and next actions.* It prepares you for a more informed discussion about your topic as a researcher; it is not a completed study or an approved proposal.\n\n## Check the expectations that govern your work\n\nGeneral comparisons between qualification levels can help you orient yourself. Honours research commonly emphasises research competence; for Masters, independent scholarship is critical; and doctoral studies emphasise original contribution. Actual requirements vary by programme and discipline. Consult the current handbook, proposal guidance and supervisory process that apply to you. Record a requirement as \"To Check\" if you have not verified it.\n\nAmara is the fictional continuing learner in this course. Her interest in student academic support illustrates decisions you can examine. Her project is not a universal standard for a Master's study, and its setting does not imply a particular country.",
           "practice": {
-            "question": "Choose the most useful action before deciding whether a topic is suitable for a PhD:\n\nA. Add more sites.\n\nB. Check the programme expectations and explain the intended original contribution.\n\nC. Add \"developing a model\" to the title."
+            "question": "Choose the most useful action before deciding whether a topic is suitable for a PhD:",
+            "options": [
+              "Add more sites.",
+              "Check the programme expectations and explain the intended original contribution.",
+              "Add \"developing a model\" to the title."
+            ]
           },
           "applyTask": "Record your qualification, discipline, starting stage, available study time and programme requirements. Mark unverified requirements as \"To check.\" If you already have a title, preserve it as your starting version before making changes.",
-          "review": "I can explain what this course produces and name one programme requirement to verify.\n\nUse T01 Interest Discovery; T02 Academic Level Planning.\n\nRecord your practice response and personal work in U01_Learner_Workbook.docx or the matching course working area.\n\nContinue to U01L02. Keep a note of any pending decisions and their next actions."
+          "review": "I can explain what this course produces and name one programme requirement to verify.\n\nUse T01 Interest Discovery; T02 Academic Level Planning.\n\nRecord your practice response and personal work in U01_Learner_Workbook.docx or the matching course working area.\n\nContinue to U01L02. Keep a note of any pending decisions and their next actions.",
+          "workbook": {
+            "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
+            "fields": [
+              {
+                "key": "qualification_and_programme",
+                "label": "Qualification and programme",
+                "kind": "long"
+              },
+              {
+                "key": "discipline_or_field",
+                "label": "Discipline or field",
+                "kind": "long"
+              },
+              {
+                "key": "current_starting_stage",
+                "label": "Current starting stage",
+                "kind": "choice",
+                "choices": [
+                  "Exploring interests",
+                  "Developing a topic",
+                  "Revising an existing topic",
+                  "Other"
+                ]
+              },
+              {
+                "key": "programme_requirements_and_what_to_check",
+                "label": "Programme requirements and what to check",
+                "kind": "long"
+              },
+              {
+                "key": "available_study_time",
+                "label": "Available study time",
+                "kind": "long"
+              },
+              {
+                "key": "starting_title_if_you_already_have_one",
+                "label": "Starting title if you already have one",
+                "kind": "long"
+              }
+            ],
+            "review": "I can explain what this course produces and name one programme requirement to verify.",
+            "confirm": "Learning reviewed: Yes / Not yet. Own work: Saved / Pending with next action. Keep a copy of this file."
+          }
         },
         {
           "code": "U01L02",
@@ -38,7 +86,20 @@
             "question": "Six sources: curiosity; observation; frustration; social or institutional concerns; reading; professional or personal experience. Sources can overlap.\n\nClassify these beginnings using one or more of the six sources:\n\n1. Workshop attendance repeatedly appears low.\n\n2. An article raises a question about belonging.\n\n3. A workplace process repeatedly frustrates you.\n\n4. A community concern attracts your attention.\n\n5. A personal transition leaves unanswered questions.\n\n6. You keep wondering why two people respond differently to the same\nmessage."
           },
           "applyTask": "Save at least one journal entry. Record what you noticed or read, the source of the interest, what it made you wonder, your immediate assumption and another possible interpretation. Add further entries as your exploration develops.",
-          "review": "My entry describes the starting experience and keeps its explanation open.\n\nUse T01 Interest Discovery; T02 Academic Level Planning. Record your practice response and personal work in U01_Learner_Workbook.docx or the matching course working area.\n\nContinue to U01L03. Keep a note of any pending decisions and their next actions."
+          "review": "My entry describes the starting experience and keeps its explanation open.\n\nUse T01 Interest Discovery; T02 Academic Level Planning. Record your practice response and personal work in U01_Learner_Workbook.docx or the matching course working area.\n\nContinue to U01L03. Keep a note of any pending decisions and their next actions.",
+          "workbook": {
+            "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
+            "fields": [
+              {
+                "key": "interest_discovery_journal",
+                "label": "Interest discovery journal",
+                "kind": "records",
+                "help": "For each record: What I noticed or read; Source or sources of the interest; What it made me wonder; My immediate assumption; Another possible interpretation."
+              }
+            ],
+            "review": "My entry describes the starting experience and keeps its explanation open.",
+            "confirm": "Learning reviewed: Yes / Not yet. Own work: Saved / Pending with next action. Keep a copy of this file."
+          }
         },
         {
           "code": "U01L03",
@@ -48,12 +109,96 @@
           "videoNote": "Three interests remain in the record while one is selected provisionally. The choice is connected to sustained engagement and willingness to read, rather than popularity alone. Keeping alternatives visible shows that narrowing a direction does not require deleting earlier possibilities.",
           "body": "## Read and understand\n\nA useful interest gives you reasons to keep asking questions. A fashionable topic or a supervisor's suggestion can be a starting point, but you still need to intellectually engage the proposed topic.\n\n- Begin with three broad areas and select one to explore.\n\n- Keep the others in your record.\n\nThis is a provisional direction, not an irreversible commitment. If you already have a topic, identify the interest behind it rather than forcing yourself to invent a new one.\n\n## Choose a direction you are willing to examine\n\nSelecting an interest is an intellectual commitment to explore, not a promise to defend your first belief. Ask what you would want to understand even if your preferred explanation proved mistaken. You may care deeply about improving a situation while remaining open about what explains it.\n\nList three broad interests and a reason for each. Consider your sustained curiosity, relevant background and willingness to read. Access and available time may influence the choice, but their detailed review comes later. Avoid presenting assumptions about easy access as confirmed facts.\n\n## Preserve alternatives and the reason for choosing\n\nAmara provisionally selects student academic support because she wants to understand participation decisions. She does not yet need the final title, a verified gap or a complete design. Keeping the other interests in her record makes the choice visible and provides alternatives if later evidence changes the direction.\n\nIf you already have a title, identify the interest and question that sit behind it. You do not need to discard previous work to use the course. Save the starting title before revising.\n\nIf you are still exploring, record a specific next step, such as comparing two debates or reading an introductory review, rather than filling the selection with a claim you do not yet hold.",
           "practice": {
-            "question": "A learner selects artificial intelligence only because it is popular. What should they do next?\n\nA. Abandon it automatically.\n\nB. Identify a specific question they care about and examine whether they would still investigate it if their assumption proved wrong.\n\nC. Copy a recent title."
+            "question": "A learner selects artificial intelligence only because it is popular. What should they do next?",
+            "options": [
+              "Abandon it automatically.",
+              "Identify a specific question they care about and examine whether they would still investigate it if their assumption proved wrong.",
+              "Copy a recent title."
+            ]
           },
           "applyTask": "Record three interests, one provisional selection, why it matters to you, what you want to understand and an assumption you are prepared to reconsider. If you are still exploring, record that status and a concrete next action.",
-          "review": "I have one provisional direction or an explicit exploration plan. Complete Unit 1 check next.\n\nUse T01 Interest Discovery; T02 Academic Level Planning. Record your practice response and personal work in U01_Learner_Workbook.docx or the matching course working area.\n\nComplete the separate Unit 1 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Then continue to U02L01."
+          "review": "I have one provisional direction or an explicit exploration plan. Complete Unit 1 check next.\n\nUse T01 Interest Discovery; T02 Academic Level Planning. Record your practice response and personal work in U01_Learner_Workbook.docx or the matching course working area.\n\nComplete the separate Unit 1 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Then continue to U02L01.",
+          "workbook": {
+            "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
+            "fields": [
+              {
+                "key": "three_possible_interests",
+                "label": "Three possible interests",
+                "kind": "records",
+                "help": "For each record: Broad interest; Why I could sustain engagement; What I want to understand."
+              },
+              {
+                "key": "selected_provisional_direction",
+                "label": "Selected provisional direction",
+                "kind": "long"
+              },
+              {
+                "key": "why_this_direction_matters_to_me",
+                "label": "Why this direction matters to me",
+                "kind": "long"
+              },
+              {
+                "key": "an_assumption_i_am_willing_to_reconsider",
+                "label": "An assumption I am willing to reconsider",
+                "kind": "long"
+              }
+            ],
+            "review": "I have one provisional direction or an explicit exploration plan. Complete Unit 1 check next.",
+            "confirm": "Learning reviewed: Yes / Not yet. Own work: Saved / Pending with next action. Keep a copy of this file."
+          }
         }
-      ]
+      ],
+      "check": {
+        "questions": [
+          {
+            "code": "U01Q01",
+            "question": "A learner needs an original contribution suitable for their programme. What should they check first?",
+            "options": [
+              "Whether the title contains “model”",
+              "Programme expectations and the intended contribution",
+              "Whether the study uses three sites"
+            ]
+          },
+          {
+            "code": "U01Q02",
+            "question": "Which statement is an observation rather than an explanation?",
+            "options": [
+              "Workshop attendance appears low",
+              "Students are uninterested",
+              "Advertising must be ineffective"
+            ]
+          },
+          {
+            "code": "U01Q03",
+            "question": "A popular theme should be selected automatically. Which response is best?",
+            "options": [
+              "Yes, popularity proves relevance",
+              "No, all popular themes are unsuitable",
+              "Examine your question and sustained interest"
+            ]
+          },
+          {
+            "code": "U01Q04",
+            "question": "What is the final course product?",
+            "options": [
+              "A working topic and development portfolio",
+              "A guaranteed approved proposal",
+              "Verified original findings"
+            ]
+          },
+          {
+            "code": "U01Q05",
+            "question": "An interest arises from experience and frustration. Which category applies?",
+            "options": [
+              "Only experience is allowed",
+              "Several sources may overlap",
+              "It is not a valid beginning"
+            ]
+          }
+        ],
+        "intro": "Select one best answer for each question. Complete all five before requesting feedback. Keep your worksheet answers when you retry. This check records course learning, not approval of your research.",
+        "footer": "Date completed: __________________   Attempt number: ______   Result after submission: ______ / 5"
+      }
     },
     {
       "number": 2,
@@ -116,7 +261,13 @@
           "videoNote": "The illustration moves from the broad field of education to a particular participation phenomenon. Other examples pair interpretive questions with texts and performance questions with models and datasets. The relationship between the focus and suitable material matters more than making every study resemble a participant interview.",
           "body": "## Read and understand\n\n\"Education\" names a field; \"perceived barriers to using support\" identifies a phenomenon. Who or what is studied depends on the inquiry. It may be people, texts, documents, datasets, artefacts, systems or experimental units. Define relevant boundaries without adding characteristics merely to make the title longer. A literary analysis need not invent participants, and a technical evaluation need not become a perceptions study.\n\n## Distinguish a field from an investigable focus\n\nA field provides a broad conversation. A phenomenon identifies the experience, process, pattern, concept or relationship you want to understand within that conversation. Amara moves from academic support as a broad interest to perceived barriers to participation as a particular focus. Other aspects, such as programme outcomes or staff workload, may matter but are not automatically part of this inquiry.\n\nNaming the aspects set aside is useful. It shows that a focused inquiry results from choices rather than an assumption that everything related to the subject belongs in one project.\n\n## Choose material that can inform the question\n\nThe study object follows from the kind of understanding sought.\n\n- People's accounts can inform a question about perceptions.\n\n- A text corpus can inform an interpretive question.\n\n- A dataset and model can inform a performance evaluation.\n\nThe research object need not be a human population.\n\nSpecify inclusion boundaries because they matter to the question. If you include a career stage, time period, material type or system version, explain its relevance. Do not add characteristics only to make a title appear specialised. Keep the distinction between the object of inquiry and the evidence you will use: a study may investigate an institutional process through documents and accounts, for example. Access and ethical questions still apply to non-participant routes where relevant.",
           "practice": {
-            "question": "Identify the focus and study object in:\n\nA. First-year students' perceived barriers to academic support.\n\nB. Representations of belonging in a specified novel.\n\nC. Accuracy of a crop-disease classifier on a specified image dataset. Which needs human participants?"
+            "question": "Identify the focus and study object in:",
+            "options": [
+              "First-year students' perceived barriers to academic support.",
+              "Representations of belonging in a specified novel.",
+              "Accuracy of a crop-disease classifier on a specified image dataset."
+            ],
+            "task": "Which needs human participants?"
           },
           "applyTask": "State the central phenomenon and aspects you are setting aside. Identify the population or study object, relevant inclusion boundaries and why this group or material can inform your question.",
           "review": "My selected group or material is connected to the phenomenon rather than added as decoration.\n\nUse T04 Five Topic Building Questions. Record your practice response and personal work in U03_Learner_Workbook.docx or the matching course working area.\n\nContinue to U03L02. Keep a note of any pending decisions and their next actions."
@@ -129,7 +280,12 @@
           "videoNote": "Context is represented through setting, time and technical or experimental conditions. Two institution labels alone do not explain a contribution; the important comparison concerns relevant conditions. A separate significance label shows that an inquiry can matter without its unanswered gap having been demonstrated yet.",
           "body": "## Read and understand\n\nContext may mean a place, institution, historical period, digital environment or experimental condition. A setting can be feasible because it is accessible, but convenience alone does not establish scholarly contribution. Significance asks why understanding this focus may matter intellectually, practically or socially. It is possible to explain significance before completing the gap argument, provided you do not claim that nobody has studied the issue. Some contextual details belong in the project description rather than the title.\n\n## Explain the role of the context\n\nContext can include institutional arrangements, a historical period, a digital environment or experimental conditions. These boundaries can influence what the phenomenon means and what evidence would be informative. State the relevant conditions rather than relying on a place name to do the explanatory work.\n\nA convenient setting may be a sensible practical choice. Acknowledge convenience where it matters, then explain the intellectual reason for examining the focus there. Some details are necessary in the project description but need not appear in a short title.\n\n## Separate importance from novelty\n\nSignificance asks why improved understanding could matter. A contribution argument asks how the study would add to what scholarship already establishes. You can describe a plausible significance before the literature argument is complete but keep any claim of novelty provisional.\n\nIn Amara's case, institutional support arrangements could affect how students encounter participation opportunities. That possibility gives her something to examine; it does not prove that the local setting has never been studied. The same principle applies to a historical period or technical environment. Identify the relevant difference, show why it may affect understanding and investigate what existing scholarship already says about comparable conditions.",
           "practice": {
-            "question": "A learner changes a published topic's institution and claims originality. What must be explained?\n\nA. Why the new setting could matter to the phenomenon.\n\nB. Why the new institution's name sounds distinctive.\n\nC. Why a new date guarantees new knowledge."
+            "question": "A learner changes a published topic's institution and claims originality. What must be explained?",
+            "options": [
+              "Why the new setting could matter to the phenomenon.",
+              "Why the new institution's name sounds distinctive.",
+              "Why a new date guarantees new knowledge."
+            ]
           },
           "applyTask": "Record the context and boundaries, why they matter, assumptions about access and the intellectual or practical significance. Identify which claims must await further literature review.",
           "review": "I can explain both why this setting is usable and why the focus matters.\n\nUse T04 Five Topic Building Questions. Record your practice response and personal work in U03_Learner_Workbook.docx or the matching course working area.\n\nContinue to U03L03. Keep a note of any pending decisions and their next actions."
@@ -142,7 +298,13 @@
           "videoNote": "Five prompts converge on one central question. The wording comparison removes an assumed refusal and keeps possible explanations open. A second comparison connects exploratory, descriptive and causal ambitions to different evidence needs. The final links connect problem, question and title without implying that vocabulary alone determines a design.",
           "body": "## Read and understand\n\nA question can explore experiences, describe patterns, compare conditions, interpret material or investigate relationships. Wording makes commitments. \"Impact\" or \"effect\" can imply a causal ambition that the design must support. \"Why do students refuse support?\" assumes intentional rejection. Prefer an open question that fits what you need to understand. One central question can later have coherent sub-questions; it should not conceal several unrelated studies. A provisional title can follow, but the formal drafting stage is Unit 5.\n\n## Make the question express the inquiry\n\nBring together what you want to understand, who or what can inform it, the relevant context and why the uncertainty matters. The fifth Topic Building Question is the central research question itself. These five prompts organise reasoning; they are not a formula requiring every phrase in the final wording.\n\nAmara's current question asks: What barriers do first-year students perceive when deciding whether to participate in academic support at a selected university? Its focus is perceived barriers in a participation decision. It does not establish that every student rejects support or that the reported barriers cause particular outcomes.\n\n## Match the wording to the claim you intend\n\nQuestions may describe, interpret, compare, explore or investigate relationships. Terms such as effect and impact can introduce causal ambitions. If that is the intended inquiry, the evidence plan must address it. Changing a word cannot create the required design.\n\nRead the question for assumptions about the answer and for several unrelated inquiries hidden in one sentence. Coherent sub-questions can later help answer one central question. Save the intended kind of understanding alongside the wording. A provisional title may help you see the focus, but formal drafting and revision follow the literature work in Unit 5. Keep the question open to change when that work challenges its basis.",
           "practice": {
-            "question": "Compare\n\nA. Why do lazy students refuse support?\n\nB. What barriers do first-year students perceive when deciding whether to participate in academic support at a selected university?\n\nC. What is the impact of education on society? Choose the most focused and open question and explain why."
+            "question": "Compare",
+            "options": [
+              "Why do lazy students refuse support?",
+              "What barriers do first-year students perceive when deciding whether to participate in academic support at a selected university?",
+              "What is the impact of education on society?"
+            ],
+            "task": "Choose the most focused and open question and explain why."
           },
           "applyTask": "Save one central question and the kind of understanding it seeks. Explain how it connects to the problem, study object and context, reusing your earlier answers. Add a provisional title only if useful; you will revisit formal drafting in Unit 5.",
           "review": "My five answers fit together, and the question does not contain its answer. Complete the Unit 3 check next.\n\nUse T04 Five Topic Building Questions. Record your practice response and personal work in U03_Learner_Workbook.docx or the matching course working area.\n\nComplete the separate Unit 3 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Then continue to U04L01."
@@ -176,7 +338,14 @@
           "videoNote": "The six fictional evidence cards are arranged by comparable attributes rather than as an unconnected list. Purpose, study object, timing, approach and limits help distinguish what each can inform. The visual contrasts a sweeping absence claim with a bounded evidence question; the additional evidence remains withheld until the activity reaches its next stage.",
           "body": "## Read and understand\n\nUse comparable fields: citation, purpose, study object, context, method, findings, limitations and relevance. Keep a page or passage note for an important claim. A limitation is not automatically a contribution for your study. Compare purposes and measures before treating findings as a disagreement. Start your personal map with five relevant real sources as a course practice minimum; eight to ten sources can be used as an extension. Neither number proves that a gap has been established.\n\n## Compare the basis of the claims\n\nA literature map makes sources comparable without pretending that their purposes and designs are identical. Use consistent fields but retain the detail necessary to understand each source. A conceptual paper may need an argument field where an empirical study has findings. Record the passage that supports an important interpretation.\n\nBefore calling two results contradictory, compare the questions, study objects, settings, measures and approaches. They may concern different situations or meanings. A limitation matters when you can explain what understanding it leaves uncertain and why that uncertainty is relevant to your question.\n\n## Practise on a bounded set before making a field claim\n\nThe controlled exercise uses six fictional cards and a specific local inquiry: first-year non-attenders at University A, considered at the decision stage before first attendance. Compare that inquiry with the purpose and boundaries of each card. Your claim must be limited to what this teaching set can support. Later evidence will ask you to reconsider it through the course activity.\n\nKeep the practice map separate from the map of real scholarship for your own project. Start the personal map with five relevant real sources as a course practice minimum. An eight-to-ten-source comparison is an optional extension. Neither count verifies a gap. Search and reading should continue according to the argument's needs; never fill missing evidence with invented publications.",
           "practice": {
-            "question": "Open the six fictional cards F01-F06 in the F01-F06 Fictional Practice Evidence handout. Which claim is supported?\n\nA. No research exists.\n\nB. The cards do not directly answer the current local decision-stage question.\n\nC. All students avoid support because of stigma.\n\nD. The cards prove interviews are always superior. Choose one and cite two cards; explain a limitation."
+            "question": "Open the six fictional cards F01-F06 in the F01-F06 Fictional Practice Evidence handout. Which claim is supported?",
+            "options": [
+              "No research exists.",
+              "The cards do not directly answer the current local decision-stage question.",
+              "All students avoid support because of stigma.",
+              "The cards prove interviews are always superior."
+            ],
+            "task": "Choose one and cite two cards; explain a limitation."
           },
           "applyTask": "Add real sources to your personal map, with full references and important passage notes. Record a comparison pattern, disagreement or missing evidence and a further reading action. Keep fictional cards in the separate practice map and out of your personal reference list.",
           "review": "My pattern claim links to identifiable sources and states what the current set cannot establish.\n\nUse T05 Search and Mapping; T06 Gap Evidence. Record your practice response and personal work in U04_Learner_Workbook.docx or the matching course working area.\n\nContinue to U04L03. Keep a note of any pending decisions and their next actions.\n\nActivity handout: F01_F06_Fictional_Practice_Evidence.md.\n\nActivity handout: practice_literature_map.csv."
@@ -210,7 +379,12 @@
           "videoNote": "The funnel retrieves the saved interest, problem, provisional gap and focus. Return arrows connect later decisions to earlier entries. Narrowing therefore represents more informed reasoning, while the arrows preserve the ability to reconsider it. No stage is locked simply because an earlier field was completed.",
           "body": "## Read and understand\n\nThe Topic Refining Funnel connects interest, problem, gap, the five focus answers, a draft topic, revision and a working topic. It represents increasingly informed decisions, with return routes when new evidence changes an earlier assumption. Unit 3 supplied a provisional focus before the literature work; now use literature to recheck it. A gap can reshape the problem, and a feasibility issue can later change the question. The funnel is a reasoning aid, not a rule that every study develops in one fixed order.\n\n## Use the funnel to connect decisions\n\nThe Topic Refining Funnel brings interest, problem, gap, focus answers, draft topic, revision and working topic into one view. Its narrowing shape represents increasingly informed decisions. Return routes are essential: later evidence can change the problem, a revised question can change the title, and feasibility can require a different boundary.\n\nRead your existing entries together. Ask whether the literature gap concerns the same phenomenon as the problem and whether the central question could address it. A well-written section may still be inconsistent with the sections around it. Record the mismatch rather than copying everything into a new disconnected form.\n\n## Revise the argument when evidence changes it\n\nDiscovering a source that challenges the preferred gap is useful information. It may close one argument, refine its scope or suggest another uncertainty. Evaluate the source and its relevance before deciding which response is justified. Do not assume that changing a setting will restore the original claim.\n\nKeep a version of the earlier formulation and note what prompted the change. Update the affected original entries so that the current view remains connected. The purpose is a defensible working inquiry, not the appearance of uninterrupted progress. At the end of this lesson, you should be able to explain how the question arises from the problem and why the proposed contribution follows from the literature argument.",
           "practice": {
-            "question": "Amara discovers that her preferred gap is already addressed by a relevant source. What should she do?\n\nA. Ignore it to preserve progress.\n\nB. Re-examine the evidence and the remaining uncertainty, then revise affected fields.\n\nC. Change only the institution name."
+            "question": "Amara discovers that her preferred gap is already addressed by a relevant source. What should she do?",
+            "options": [
+              "Ignore it to preserve progress.",
+              "Re-examine the evidence and the remaining uncertainty, then revise affected fields.",
+              "Change only the institution name."
+            ]
           },
           "applyTask": "Read your saved interest, problem, provisional gap, focus answers and question together. Identify a mismatch or uncertainty and choose a revision action. Edit the original entries rather than creating disconnected copies.",
           "review": "I can trace how the question arises from the problem and how the gap justifies the inquiry.\n\nUse T07 Revision and Coherence. Record your practice response and personal work in U05_Learner_Workbook.docx or the matching course working area.\n\nContinue to U05L02. Keep a note of any pending decisions and their next actions."
@@ -223,7 +397,13 @@
           "videoNote": "The before-and-after title comparison highlights changes in focus and boundaries. A separate comparison shows that terms implying different kinds of claims also change the evidence obligation. The revision log records both wording and meaning so that a new title cannot silently become a different study.",
           "body": "## Read and understand\n\nA working title usually communicates the main focus and relevant boundaries; it need not contain every project detail. Keep wording that carries disciplinary meaning. \"Critical analysis\" can be appropriate in some traditions. Do not replace effects with influence or things affecting with determinants as cosmetic upgrades. Such terms can imply different kinds of claim. A change from experiences to relationships changes the intended inquiry and may require different evidence. Record conceptual changes as well as word-level improvements.\n\n## Draft a title that represents the study\n\nA working title is a compact representation of the inquiry. It normally names the main focus and relevant boundaries, while leaving supporting detail for the project description. Its value depends on whether it communicates the intended study accurately. Length and impressive vocabulary are poor substitutes for that test.\n\nAmara's continuing working title is First-year students' perceived barriers to participation in academic support programmes at a selected public university. The formulation preserves her perceived-barriers inquiry. It does not promise to estimate the causal effect of academic support or evaluate every aspect of provision.\n\n## Record what a revision changes\n\nCompare two versions and identify the change in phenomenon, study object, context or intended claim. Removing ambiguity may improve communication without changing the study. Replacing a perceptions question with a performance evaluation changes what evidence is needed; it is a substantive revision.\n\nAvoid treating experiences, relationships, influences, determinants and effects as interchangeable academic upgrades. Keep terms that have a justified meaning in your discipline. Critical analysis can be appropriate where it describes the actual scholarly approach. Save the preferred version with a reason and any implications for the question, literature or evidence plan. If the revision creates a different inquiry intentionally, acknowledge and develop that new inquiry rather than disguising it as a stylistic edit.",
           "practice": {
-            "question": "Compare:\n\nA. Students' experiences of academic support.\n\nB. First-year students' perceived barriers to participation in academic support at a selected public university.\n\nC. The causal impact of support on student achievement.\n\nWhich is a focused continuation of Amara's inquiry? What new study would C require?"
+            "question": "Compare:",
+            "options": [
+              "Students' experiences of academic support.",
+              "First-year students' perceived barriers to participation in academic support at a selected public university.",
+              "The causal impact of support on student achievement."
+            ],
+            "task": "Which is a focused continuation of Amara's inquiry? What new study would C require?"
           },
           "applyTask": "Save your draft and revised titles. Explain what changed, why you prefer the current version and what it implies for the question or evidence. Preserve your starting title and earlier purposeful versions.",
           "review": "I can explain how the revision improves meaning or scope, rather than simply sounding more academic.\n\nUse T07 Revision and Coherence. Record your practice response and personal work in U05_Learner_Workbook.docx or the matching course working area.\n\nContinue to U05L03. Keep a note of any pending decisions and their next actions."
@@ -270,7 +450,12 @@
           "videoNote": "Existing records and permission to use them are separate items. Access states distinguish an intended request, a submitted request and a confirmed basis. A fallback points back to the question because different material may change what can be answered. Practical conditions remain visible beside confidence ratings.",
           "body": "## Read and understand\n\nIdentify who controls the material, which permissions may be needed and whether your time, skills and resources fit the planned work. Use access states Planned, Requested, Confirmed, Refused or Not applicable, with a reason. Employment in an organisation is not permission to use its records. Consider a fallback but recheck alignment if the fallback changes the evidence. Feasibility includes sustainable workload and skills development. Do not turn a constraint into a hidden assumption.\n\n## Test what the plan depends on\n\nList the evidence or study material required by the central question. Identify its controller, the access conditions, any permission still needed and the basis for your access status. Use Planned, Requested, Confirmed, Refused or Not applicable with a reason. A conversation about possible access should not automatically become Confirmed.\n\nConsider time, workload, equipment, funding and skills. Include time for permission processes, reading and skills development where relevant. Working inside an organisation can provide context without giving authority to use its records. The same distinction applies when material is technically visible, but its research use needs further consideration.\n\n## Build a fallback that still answers a coherent question\n\nA fallback must be evaluated against the inquiry. Publicly available records may inform a revised documentary question while failing to answer an interview question about private experiences. If the available evidence changes, recheck the question, gap and claims. Do not substitute convenient material and preserve an unsupported conclusion.\n\nAdd Feasibility and Data ratings with evidence notes. A low rating can identify a decisive next action: clarify access, reduce scope, develop a skill or redesign the study. Record who needs to act and when. Leave essential obstacles visible rather than treating a plausible plan as permission already obtained.",
           "practice": {
-            "question": "The organisation refuses access to records needed for the central question. Choose a defensible action:\n\nA. Keep the same claim and use unrelated public data.\n\nB. Negotiate a legitimate alternative or revise the question and evidence plan.\n\nC. Say that access is confirmed because the researcher is an employee."
+            "question": "The organisation refuses access to records needed for the central question. Choose a defensible action:",
+            "options": [
+              "Keep the same claim and use unrelated public data.",
+              "Negotiate a legitimate alternative or revise the question and evidence plan.",
+              "Say that access is confirmed because the researcher is an employee."
+            ]
           },
           "applyTask": "Record the required data or material, its controller, access status and basis, remaining permissions, time plan, resources and skill gaps. Explain your fallback and its effect on the question. Add Feasibility and Data ratings with evidence notes.",
           "review": "Essential access problems remain visible, with an action and an appropriate change to the plan.\n\nUse T08 Feasibility and Access; T09 Researchability Review. Record your practice response and personal work in U06_Learner_Workbook.docx or the matching course working area.\n\nContinue to U06L03. Keep a note of any pending decisions and their next actions."
@@ -317,7 +502,12 @@
           "videoNote": "A short comment is expanded into research decisions about phenomenon, group, comparisons, setting and evidence. Alternative boundary changes reveal trade-offs. A clarification question remains available where the comment is ambiguous. The response records the concern, proposal and reason, rather than a cosmetic display of compliance.",
           "body": "## Read and understand\n\nSeven supervisory prompts concern clarity, focus, contribution, researchability, literature, supervision fit and prospects for a successful study. They are useful prompts, not claims about every supervisor's intentions. \"Too broad\" may require a narrower phenomenon, fewer comparisons or different evidence. Ask for clarification if the comment is ambiguous. You can discuss a suggestion respectfully and explain a justified alternative. Revision should address the underlying concern rather than demonstrate compliance through cosmetic edits.\n\n## Find the concern behind a short comment\n\nThe seven supervision prompts concern clarity, focus, contribution, researchability, literature, supervision fit and prospects for completing a worthwhile study. Use them to prepare discussion. They are not a way to infer a particular supervisor's intention with certainty.\n\nFor each comment, record the wording, your interpretation and a clarification question if needed. A concern about focus could involve the number of comparisons, the breadth of the phenomenon or the evidence required. A wording change is useful only if it addresses the underlying decision.\n\n## Turn discussion into a reasoned revision\n\nBring a proposed response and its rationale. You might explain which boundary you intend to change, what this would allow the study to examine and what it would set aside. Ask whether the proposal addresses the concern rather than expecting the supervisor to construct the entire project for you.\n\nWhere you disagree or see an alternative, discuss the evidence and implications respectfully. Record agreed advice, decisions, and matters still open as different things. Update all affected components after the discussion. A feedback log should show why a change was made, not merely that someone requested a change. Supervision fit may require discussion of expertise and availability; it does not replace the academic argument for the topic.",
           "practice": {
-            "question": "A supervisor writes \"Too broad\" on a question covering all forms of student support across a country. Choose the most useful response:\n\nA. Delete \"all\".\n\nB. Explain the intended focus, propose boundaries and ask whether these address the concern.\n\nC. Abandon the subject immediately."
+            "question": "A supervisor writes \"Too broad\" on a question covering all forms of student support across a country. Choose the most useful response:",
+            "options": [
+              "Delete \"all\".",
+              "Explain the intended focus, propose boundaries and ask whether these address the concern.",
+              "Abandon the subject immediately."
+            ]
           },
           "applyTask": "Record the actual or simulated comment, your interpretation, any clarification question and the proposed change with its reason. Identify affected fields, a justified alternative if relevant and the next action.",
           "review": "I can state the concern and explain how my proposed change addresses it.\n\nUse T10 Topic Refinement Clinic. Record your practice response and personal work in U07_Learner_Workbook.docx or the matching course working area.\n\nContinue to U07L03. Keep a note of any pending decisions and their next actions.\n\nActivity handout: Seven_Supervision_Prompts.md."
@@ -330,7 +520,11 @@
           "videoNote": "Starting and current versions are compared through the inquiry and evidence plan. A confidence rating moves down when a new issue is recognised. The accompanying note explains why this can reflect improved understanding. The version record retains the decision and the next issue to address.",
           "body": "## Read and understand\n\nUse the same questions you asked in the clinic: what is unclear, which boundaries matter, what claims are justified and what can be investigated? Revisit the programme expectations and six readiness dimensions. A lower rating after closer scrutiny can represent better understanding. If no title change is needed, document the review and its reason; do not invent a cosmetic version. Earlier saved versions remain part of your development record.\n\n## Apply the clinic lens to your own development\n\nPlace the starting formulation and the current version side by side. Compare the phenomenon, relevant boundaries, question, literature argument and evidence plan. A useful improvement makes the inquiry clearer, more justified or more realistically investigable. An increase in title length alone tells you little.\n\nAsk which claim you can now support better and which issue you now understand more accurately. A revision that removes an unjustified promise may be valuable even if the title becomes shorter. Keeping the wording can also be justified if the review supports it; do not manufacture a cosmetic version to imply progress.\n\n## Record what changed in your judgement\n\nRevisit programme requirements and the six researchability dimensions. Preserve earlier ratings and reasons before updating them. Discovering a previously overlooked access problem may reduce confidence while improving the quality of planning. Explain that development in the note rather than adjusting the number to look successful.\n\nState the most important improvement since the start and the next unresolved issue. If you change the question or title, review the connected problem, gap and evidence plan. Unit 8 will assemble these records for supervision, so the development log should make both the current position and the reasons for it understandable.",
           "practice": {
-            "question": "Compare a short broad title with a longer, bounded title. Is the longer title necessarily better? Identify one kind of improvement that would matter and one change that could be cosmetic. Use this fictional pair:\n\nA. \"Academic support.\"\n\nB. \"First-year students' perceived barriers to participation in academic support programmes at a selected public university.\""
+            "question": "Compare a short broad title with a longer, bounded title. Is the longer title necessarily better? Identify one kind of improvement that would matter and one change that could be cosmetic. Use this fictional pair:",
+            "options": [
+              "\"Academic support.\"",
+              "\"First-year students' perceived barriers to participation in academic support programmes at a selected public university.\""
+            ]
           },
           "applyTask": "Save your own-topic diagnosis, purposeful revision or reason for retaining the wording, and comparison with the starting version. Update ratings and evidence notes while preserving earlier judgements. Identify unresolved issues and next actions.",
           "review": "I can explain the most important improvement and the next weakness to address. Complete Unit 7 check next.\n\nUse T10 Topic Refinement Clinic. Record your practice response and personal work in U07_Learner_Workbook.docx or the matching course working area.\n\nComplete the separate Unit 7 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Then continue to U08L01."
@@ -364,7 +558,12 @@
           "videoNote": "A title expands into uncertainty, inquiry, justification and limits. Amara illustrates a perceived barriers focus and an initial plan to investigate accounts. Her teaching evidence remains fictional and her gap provisional. The explanation includes what remains to be checked rather than presenting a confident delivery as proof.",
           "body": "## Read and understand\n\nExplain the condition or uncertainty, the question, what existing scholarship leaves unresolved, the intended contribution and how you could investigate it. Mention the most important outstanding issue. Aim for about 120 to 150 written words if helpful, without treating the range as a marking rule. Amara's model below is fictional. Your explanation must use your own evidence, and the gap must remain provisional where further searching is needed.\n\n## Prepare a concise account of the reasoning\n\nA useful explanation moves beyond announcing the title. Explain the condition or uncertainty, the central question, what relevant scholarship leaves unresolved, the intended contribution and an initial evidence plan. End with the issue most in need of attention. About one minute or 120 to 150 written words can help you practise concision; this is guidance, not a speed or word-count assessment.\n\nAmara can explain her focus on first-year students' perceived participation barriers and the kind of accounts she would need. Any reference to the teaching literature must remain labelled fictional. Her real-world counterpart would need traceable scholarship and an appropriately bounded gap claim. Nothing in the example establishes that local research is absent.\n\n## Make uncertainty useful to the discussion\n\nSelect the unresolved issue that could most change the plan. It might concern the relevance of a source, access to essential material or the fit between the question and proposed approach. Stating it clearly gives a supervisor something specific to discuss.\n\nWrite your explanation, then check whether its problem, question and evidence plan still agree. You can use a written equivalent without recording your voice. If you choose a private recording where supported, use it to review clarity rather than performance. Retain the revised explanation with the portfolio and turn the remaining uncertainty into a supervision question.",
           "practice": {
-            "question": "Which explanation is stronger?\n\nA. A title followed by \"It is very important.\"\n\nB. A clear question, a bounded evidence-based justification, an initial evidence plan and an unresolved issue. Explain what B adds."
+            "question": "Which explanation is stronger?",
+            "options": [
+              "A title followed by \"It is very important.\"",
+              "A clear question, a bounded evidence-based justification, an initial evidence plan and an unresolved issue."
+            ],
+            "task": "Explain what B adds."
           },
           "applyTask": "Save a short written explanation and revise it after checking the prompts. Identify the intended contribution, strongest supporting evidence and most important uncertainty. A private audio version is optional where supported; it is not required to demonstrate the learning.",
           "review": "My explanation makes the inquiry understandable and does not conceal a material uncertainty.\n\nUse T11 Supervisor Preparation; T12 Portfolio. Record your practice response and personal work in U08_Learner_Workbook.docx or the matching course working area.\n\nContinue to U08L03. Keep a note of any pending decisions and their next actions."
@@ -377,7 +576,12 @@
           "videoNote": "Amara's initial interest is compared with her current working inquiry. Three dated actions, three supervision questions and relevant evidence lead to a reviewed portfolio. The closing return path preserves discussion, decisions and revisions after supervision. Finishing the learning sequence does not make the current title irreversible.",
           "body": "## Read and understand\n\nPrepare three specific actions with dates and three questions for your supervisor. Include evidence to bring and the most important unresolved issue. Review and generate the portfolio. Its cover should identify the date, course version and personal or practice mode. Completion records learning, not topic approval. After supervision, return to the feedback log, record decisions and update the affected components. Keep earlier versions so the reasoning remains visible.\n\n## Finish with actions that can be carried out\n\nPrepare three actions with realistic dates and three specific supervision questions. Each action should produce something you can check: a revised search record, an access clarification, a revised boundary or a comparison note. Bring the evidence relevant to the questions rather than only a polished title.\n\nPrioritise the issue most likely to change the inquiry. Course completion does not make an access obstacle disappear or settle an unsupported contribution. A clear action plan can carry those unresolved conditions forward honestly.\n\n## Preserve the record after supervision\n\nReview the portfolio preview before exporting or assembling the Word fallback. Check the current version, date, references and personal or practice-only mode. The cover should identify the learner, export date, course version and current topic version. Keep a copy that you can read independently of the platform.\n\nAfter supervision, record the discussion, distinguish decisions from suggestions and revise affected entries with reasons. Preserve earlier versions so the development remains visible. You finish with a repeatable process for developing and reviewing an inquiry. Further reading and feedback can strengthen it beyond this course; the working title remains open to justified change.",
           "practice": {
-            "question": "A learner completes all activities but still lacks essential data access. Which end message is accurate?\n\nA. Research approved.\n\nB. Course requirements completed; access issue and next action remain in the portfolio.\n\nC. All readiness concerns automatically resolved."
+            "question": "A learner completes all activities but still lacks essential data access. Which end message is accurate?",
+            "options": [
+              "Research approved.",
+              "Course requirements completed; access issue and next action remain in the portfolio.",
+              "All readiness concerns automatically resolved."
+            ]
           },
           "applyTask": "Save three actions with dates, three supervision questions, evidence to bring and the priority unresolved issue. Complete your final reflection and review the portfolio before export or manual assembly. Check the course completion requirements separately from research readiness.",
           "review": "I have an accurate portfolio and a concrete agenda for discussion. Generate portfolio, then view completion status.\n\nUse T11 Supervisor Preparation; T12 Portfolio. Record your practice response and personal work in U08_Learner_Workbook.docx or the matching course working area.\n\nComplete the separate Unit 8 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Review the final course requirements and preserve your portfolio for the next discussion."

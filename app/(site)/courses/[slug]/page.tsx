@@ -13,7 +13,7 @@ import { formatPrice, paymentsEnabled } from "@/lib/payments/payfast";
 import { JsonLd } from "@/components/seo/json-ld";
 import { markdownToHtml } from "@/lib/email";
 import { Book, Check, Clock, Lock, Play } from "@/components/ui/icons";
-import { absoluteUrl, siteUrl } from "@/lib/utils";
+import { absoluteUrl, siteUrl, moduleLabel } from "@/lib/utils";
 
 const levelLabel: Record<string, string> = { all: "All levels", beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced" };
 
@@ -47,6 +47,10 @@ async function CourseDetail({ params }: Pick<PageProps<"/courses/[slug]">, "para
   const lessonCount = modules.reduce((n, m) => n + m.lessons.length, 0);
   const minutes = modules.reduce((n, m) => n + m.lessons.reduce((k, l) => k + (l.durationMinutes ?? 0), 0), 0);
   const soon = c.status === "coming_soon";
+  // Lesson titles are course material, so they are for people with an account.
+  // What each unit leaves you able to do stays public, because that is what
+  // helps somebody decide whether the course is for them.
+  const user = await getCurrentUser();
 
   return (
     <>
@@ -102,22 +106,37 @@ async function CourseDetail({ params }: Pick<PageProps<"/courses/[slug]">, "para
                 <ol className="mt-6 space-y-4">
                   {modules.map((mod, i) => (
                     <li key={mod.id} className="overflow-hidden rounded-[1.25rem] ring-1 ring-line">
-                      <div className="flex items-center justify-between gap-4 bg-mist px-5 py-4">
-                        <p className="font-semibold text-ink">
-                          <span className="mr-2 text-blue">Module {i + 1}</span>
-                          {mod.title}
-                        </p>
-                        <span className="shrink-0 text-sm text-muted">{mod.lessons.length} lesson{mod.lessons.length === 1 ? "" : "s"}</span>
+                      <div className="border-b border-line bg-mist px-5 py-4">
+                        <div className="flex items-baseline justify-between gap-4">
+                          <p className="font-semibold text-ink">
+                            <span className="mr-2 text-blue">{moduleLabel(mod.title, i).label}</span>
+                            {moduleLabel(mod.title, i).title}
+                          </p>
+                          <span className="shrink-0 text-sm text-muted">{mod.lessons.length} lesson{mod.lessons.length === 1 ? "" : "s"}</span>
+                        </div>
+                        {/* What this unit leaves you able to do. The strongest thing
+                            on a course page, so it is shown before the lesson titles. */}
+                        {mod.outcome ? <p className="mt-1.5 max-w-prose text-sm leading-relaxed text-muted">{mod.outcome}</p> : null}
                       </div>
-                      <ul className="divide-y divide-line">
-                        {mod.lessons.map((l) => (
+                      {!user ? (
+                        <p className="px-5 py-4 text-sm text-muted">
+                          {mod.lessons.length} lesson{mod.lessons.length === 1 ? "" : "s"} in this unit.{" "}
+                          <Link href={`/register?next=${encodeURIComponent(`/courses/${c.slug}`)}`} className="font-semibold text-blue hover:underline">
+                            Create a free account
+                          </Link>{" "}
+                          to see them.
+                        </p>
+                      ) : null}
+                      <ul className={user ? "divide-y divide-line" : "hidden"}>
+                        {mod.lessons.map((l, n) => (
                           <li key={l.id} className="flex items-center gap-3 px-5 py-3.5 text-[0.95rem]">
-                            {l.isPreview ? <Play size={16} className="text-blue" /> : <Lock size={16} className="text-muted" />}
+                            <span className="w-5 shrink-0 text-sm tabular-nums text-muted">{n + 1}</span>
+                            {l.isPreview ? <Play size={15} className="shrink-0 text-blue" /> : <Lock size={15} className="shrink-0 text-muted" />}
                             <span className="flex-1 text-ink/85">{l.title}</span>
                             {l.isPreview && !soon ? (
-                              <Link href={`/learn/${c.slug}/${l.id}`} className="text-sm font-semibold text-blue hover:underline">Preview</Link>
+                              <Link href={`/learn/${c.slug}/${l.id}`} className="rounded-full bg-blue-50 px-3 py-1 text-sm font-semibold text-blue hover:bg-blue hover:text-white">Preview</Link>
                             ) : null}
-                            {l.durationMinutes ? <span className="text-sm text-muted">{l.durationMinutes} min</span> : null}
+                            {l.durationMinutes ? <span className="w-14 shrink-0 text-right text-sm text-muted">{l.durationMinutes} min</span> : null}
                           </li>
                         ))}
                       </ul>

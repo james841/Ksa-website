@@ -134,6 +134,13 @@ export default async function EditLesson({ params }: PageProps<"/admin/courses/[
                     Leave this empty and the learner answers in their own words, which is saved either way. Fill it in and they tick one.
                   </p>
                 </div>
+                <div>
+                  <label className="field-label" htmlFor="l-pt">
+                    What to do with the choice <span className="font-normal text-muted">(optional)</span>
+                  </label>
+                  <input suppressHydrationWarning id="l-pt" name="practiceTask" defaultValue={lesson.practice?.task ?? ""} className="field" placeholder="Choose the most focused question and explain why." />
+                  <p className="mt-1.5 text-xs text-muted">Shown under the options, so the instruction does not get mistaken for one of the choices.</p>
+                </div>
                 <div className="grid gap-4 sm:grid-cols-[160px_1fr]">
                   <div>
                     <label className="field-label" htmlFor="l-pa">

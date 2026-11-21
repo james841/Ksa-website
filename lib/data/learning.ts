@@ -65,7 +65,7 @@ export async function getLessonContent(lessonId: string, userId?: string) {
   // What this person wrote last time they attempted the practice question.
   const [answer] = userId
     ? await db
-        .select({ answer: schema.lessonAnswers.answer, choice: schema.lessonAnswers.choice })
+        .select({ answer: schema.lessonAnswers.answer, choice: schema.lessonAnswers.choice, fields: schema.lessonAnswers.fields })
         .from(schema.lessonAnswers)
         .where(and(eq(schema.lessonAnswers.lessonId, lessonId), eq(schema.lessonAnswers.userId, userId)))
         .limit(1)

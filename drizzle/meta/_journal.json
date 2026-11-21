@@ -57,6 +57,13 @@
       "when": 1795009398793,
       "tag": "0007_lesson_structure",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795269595339,
+      "tag": "0008_learner_workbook",
+      "breakpoints": true
     }
   ]
 }

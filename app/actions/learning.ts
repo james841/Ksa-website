@@ -251,3 +251,45 @@ export async function saveLessonAnswer(_prev: ActionState | null, fd: FormData):
 
   return { ok: true, message: "Saved.", answer };
 }
+
+/**
+ * Saves the learner's workbook for one lesson.
+ *
+ * Only keys the lesson actually defines are kept, so a tampered form cannot put
+ * anything else in the record, and an empty field is stored as an empty string
+ * rather than dropped, which keeps the generated document's layout stable.
+ */
+export async function saveLessonWorkbook(_prev: ActionState | null, fd: FormData): Promise<ActionState> {
+  const user = await getCurrentUser();
+  if (!user) return { ok: false, message: "Please log in again to save your workbook." };
+
+  const lessonId = String(fd.get("lessonId") ?? "");
+  const [lesson] = await db
+    .select({ id: schema.lessons.id, courseId: schema.lessons.courseId, workbook: schema.lessons.workbook })
+    .from(schema.lessons)
+    .where(eq(schema.lessons.id, lessonId))
+    .limit(1);
+  if (!lesson) return { ok: false, message: "That lesson could not be found." };
+
+  const [enrolled] = await db
+    .select({ id: schema.enrollments.id })
+    .from(schema.enrollments)
+    .where(and(eq(schema.enrollments.courseId, lesson.courseId), eq(schema.enrollments.userId, user.id)))
+    .limit(1);
+  if (!enrolled) return { ok: false, message: "Enrol on this course to save your workbook." };
+
+  const fields: Record<string, string> = {};
+  for (const f of lesson.workbook?.fields ?? []) {
+    fields[f.key] = String(fd.get(`wb_${f.key}`) ?? "").slice(0, 8000);
+  }
+
+  await db
+    .insert(schema.lessonAnswers)
+    .values({ userId: user.id, lessonId, courseId: lesson.courseId, fields })
+    .onConflictDoUpdate({
+      target: [schema.lessonAnswers.userId, schema.lessonAnswers.lessonId],
+      set: { fields, updatedAt: new Date() },
+    });
+
+  return { ok: true, message: "Saved." };
+}

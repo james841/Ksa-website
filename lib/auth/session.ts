@@ -20,8 +20,12 @@ const SESSION_DAYS = 30;
  *
  * A session lasts 30 days, but it also has to be used. Go quiet for longer than
  * the window below and the session is ended on the next request, whoever you are
- * and whatever the cookie says. Staff get a shorter window than learners because
- * an admin screen left open in a shared office is the bigger risk.
+ * and whatever the cookie says.
+ *
+ * Thirty minutes either way. Paid course material is the thing being protected,
+ * and a lesson left open on a shared or borrowed computer is how that material
+ * walks. Moving the mouse, scrolling or typing counts as being there, so the
+ * window only runs down when nobody is using the page.
  *
  * Both can be changed with SESSION_IDLE_MINUTES and STAFF_IDLE_MINUTES.
  */
@@ -29,7 +33,7 @@ const minutes = (v: string | undefined, fallback: number) => {
   const n = Number.parseInt(v ?? "", 10);
   return Number.isFinite(n) && n >= 5 ? n : fallback;
 };
-export const IDLE_MINUTES = minutes(process.env.SESSION_IDLE_MINUTES, 120);
+export const IDLE_MINUTES = minutes(process.env.SESSION_IDLE_MINUTES, 30);
 export const STAFF_IDLE_MINUTES = minutes(process.env.STAFF_IDLE_MINUTES, 30);
 /** Only write "last seen" again after this long, so a busy page is not a write per click. */
 const TOUCH_AFTER_MS = 2 * 60 * 1000;

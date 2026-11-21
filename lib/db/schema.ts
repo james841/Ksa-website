@@ -341,9 +341,36 @@ export const courseModules = pgTable(
  * with instant feedback; leave them out and the learner answers in their own
  * words. Nothing here invents an answer the author did not give.
  */
+/**
+ * The "Develop your own inquiry" part of a lesson: the learner's own workbook.
+ *
+ * The client writes these as Word documents, one per unit. Rather than have a
+ * learner download a blank file, type into it and try not to lose it, the same
+ * fields are filled in on the lesson page and the finished Word document is
+ * generated from what they wrote. The labels and help text are the author's.
+ */
+export type WorkbookField = {
+  key: string;
+  label: string;
+  /** long: a paragraph. choice: one of `choices`. records: repeating entries. */
+  kind: "long" | "choice" | "records";
+  help?: string;
+  choices?: string[];
+};
+
+export type LessonWorkbook = {
+  intro?: string;
+  fields: WorkbookField[];
+  /** The "I can…" line the learner confirms before moving on. */
+  review?: string;
+  confirm?: string;
+};
+
 export type LessonPractice = {
   question: string;
   options?: string[];
+  /** What to do with the choice: "Choose one and explain why", and so on. */
+  task?: string;
   answerIndex?: number;
   explanation?: string;
 };
@@ -382,6 +409,7 @@ export const lessons = pgTable(
     videoNote: text("video_note"),
     body: text("body").notNull().default(""),
     practice: jsonb("practice").$type<LessonPractice | null>(),
+    workbook: jsonb("workbook").$type<LessonWorkbook | null>(),
     applyTask: text("apply_task"),
     review: text("review"),
     durationMinutes: integer("duration_minutes"),
@@ -450,6 +478,9 @@ export const lessonAnswers = pgTable(
     choice: integer("choice"),
     // What they typed, for a question answered in their own words.
     answer: text("answer").notNull().default(""),
+    // Their workbook for this lesson: one entry per field key. This is what the
+    // downloadable Word document is built from.
+    fields: jsonb("fields").$type<Record<string, string> | null>(),
     ...timestamps,
   },
   (t) => [primaryKey({ columns: [t.userId, t.lessonId] }), index("lesson_answers_course_idx").on(t.courseId)],

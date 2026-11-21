@@ -8,19 +8,24 @@ import { Check } from "@/components/ui/icons";
 /*
  * "Pause and practise": one question, attempted before moving on.
  *
- * Two shapes, decided by the content, never guessed:
+ * The question is shown the way a question normally is: the question itself,
+ * then the choices, each one its own box you can tick. The author's wording is
+ * never changed, only laid out.
  *
- *   The author gave options and marked the right one → tick one, and the
- *   answer is checked on screen with the author's own explanation.
+ * Three shapes, decided by the content and never guessed:
  *
- *   The author only wrote a question → the learner answers in their own
- *   words and it is saved. No score is invented, because the course author
- *   did not supply one, and a made-up "correct answer" would be worse than
- *   none at all.
+ *   Choices with a marked answer  → tick one, then check it, with the author's
+ *                                   own explanation.
+ *   Choices with no marked answer → tick one and say why. The choice is saved,
+ *                                   and nothing is marked right or wrong,
+ *                                   because the course author did not say which
+ *                                   is right and an invented answer teaches the
+ *                                   wrong thing.
+ *   No choices                    → answer in your own words.
  *
- * Either way the attempt is kept, so coming back to the lesson shows what
- * they said last time. These attempts are the start of the portfolio the
- * course builds towards.
+ * Either way the attempt is kept, so returning to the lesson shows what they
+ * said last time. These attempts are the start of the portfolio the course
+ * builds towards.
  */
 export function PracticeBox({
   lessonId,
@@ -35,125 +40,150 @@ export function PracticeBox({
   savedChoice: number | null;
   canSave: boolean;
 }) {
-  const hasOptions = Array.isArray(practice.options) && practice.options.length > 0;
+  const options = practice.options ?? [];
+  const hasOptions = options.length > 0;
   const marked = typeof practice.answerIndex === "number";
   const [picked, setPicked] = useState<number | null>(savedChoice);
-  const [checked, setChecked] = useState(savedChoice !== null);
+  const [checked, setChecked] = useState(savedChoice !== null && marked);
   const [state, action, pending] = useActionState(saveLessonAnswer, null);
   const stored = state?.ok ? state.answer : saved;
+  const right = marked && picked === practice.answerIndex;
 
   return (
-    <section aria-labelledby="practice-title" className="mt-10 overflow-hidden rounded-[1.25rem] border border-blue/30">
-      <h2 id="practice-title" className="flex items-center gap-2.5 border-b border-blue/20 bg-blue-50 px-6 py-4 font-display text-lg text-ink">
-        <span aria-hidden className="grid size-7 place-items-center rounded-full bg-blue text-sm font-bold text-white">?</span>
-        Pause and practise
-      </h2>
+    <section aria-labelledby="practice-title" className="mt-12 overflow-hidden rounded-2xl border border-line bg-white">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line bg-mist px-5 py-4 sm:px-6">
+        <h2 id="practice-title" className="font-display text-lg text-ink">
+          Pause and practise
+        </h2>
+        <span className="text-sm text-muted">{hasOptions ? "Pick one" : "Write your answer"}</span>
+      </div>
 
-      <div className="space-y-5 px-6 py-6">
-        <div className="prose-ksa prose-sm" dangerouslySetInnerHTML={{ __html: questionHtml(practice.question) }} />
+      <form action={action} className="px-5 py-6 sm:px-6">
+        <input type="hidden" name="lessonId" value={lessonId} />
+        <input type="hidden" name="choice" value={picked ?? ""} />
+
+        <div className="prose-ksa prose-sm text-ink" dangerouslySetInnerHTML={{ __html: paragraphs(practice.question) }} />
 
         {hasOptions ? (
-          <div className="space-y-2.5">
-            {practice.options!.map((opt, i) => {
-              const right = marked && i === practice.answerIndex;
+          <ul className="mt-5 space-y-2.5">
+            {options.map((opt, i) => {
               const chosen = picked === i;
-              const tone = !checked
-                ? chosen
-                  ? "border-blue bg-blue-50"
-                  : "border-line hover:border-blue/50"
-                : right
-                  ? "border-success bg-[#e8f5ee]"
+              const isAnswer = marked && i === practice.answerIndex;
+              // Before checking, only the learner's own choice is highlighted.
+              // After checking, the marked answer is named and a wrong pick is
+              // shown as wrong. With no marked answer nothing is ever reddened.
+              const tone = checked
+                ? isAnswer
+                  ? "border-success bg-[#edf7f1]"
                   : chosen
-                    ? "border-[#e4b9b9] bg-[#fdf4f4]"
-                    : "border-line opacity-60";
+                    ? "border-[#e0b4b4] bg-[#fdf5f5]"
+                    : "border-line opacity-55"
+                : chosen
+                  ? "border-blue bg-blue-50 ring-1 ring-blue"
+                  : "border-line bg-white hover:border-blue/45 hover:bg-blue-50/40";
               return (
-                <label key={i} className={`flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 transition-colors ${tone}`}>
-                  <input
-                    type="radio"
-                    name="practice-option"
-                    className="mt-1 size-4 accent-[var(--color-blue)]"
-                    checked={chosen}
-                    onChange={() => {
-                      setPicked(i);
-                      setChecked(false);
-                    }}
-                  />
-                  <span className="flex-1 text-ink">
-                    <strong className="mr-1.5 font-display">{String.fromCharCode(65 + i)}.</strong>
-                    {opt}
-                  </span>
-                  {checked && right ? <Check size={18} className="mt-0.5 shrink-0 text-success" /> : null}
-                </label>
+                <li key={i}>
+                  <label
+                    className={`flex cursor-pointer items-start gap-3.5 rounded-xl border p-3.5 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue ${tone}`}
+                  >
+                    <input
+                      type="radio"
+                      name="practice-option"
+                      className="sr-only"
+                      checked={chosen}
+                      onChange={() => {
+                        setPicked(i);
+                        setChecked(false);
+                      }}
+                    />
+                    <span
+                      aria-hidden
+                      className={`grid size-7 shrink-0 place-items-center rounded-lg border text-sm font-bold transition-colors ${
+                        chosen ? "border-blue bg-blue text-white" : "border-line bg-white text-muted"
+                      }`}
+                    >
+                      {checked && isAnswer ? <Check size={15} /> : String.fromCharCode(65 + i)}
+                    </span>
+                    <span className="flex-1 pt-0.5 leading-relaxed text-ink">{opt}</span>
+                  </label>
+                </li>
               );
             })}
-
-            {marked ? (
-              <>
-                <button type="button" onClick={() => setChecked(true)} disabled={picked === null} className="btn btn-primary btn-sm mt-1 disabled:opacity-50">
-                  Check my answer
-                </button>
-                {checked ? (
-                  <p className={`mt-3 rounded-xl px-4 py-3 text-sm ${picked === practice.answerIndex ? "bg-[#e8f5ee] text-success" : "bg-mist text-ink"}`}>
-                    {picked === practice.answerIndex ? "That is the one. " : "Not that one. "}
-                    {practice.explanation ?? (picked === practice.answerIndex ? "" : `The intended answer is ${String.fromCharCode(65 + practice.answerIndex!)}.`)}
-                  </p>
-                ) : null}
-              </>
-            ) : null}
-          </div>
+          </ul>
         ) : null}
 
-        {/* Answering in your own words. Always offered: even a tick-one question
-            is worth a sentence of reasoning, which is the actual skill here. */}
-        {canSave ? (
-          <form action={action} className="space-y-3">
-            <input type="hidden" name="lessonId" value={lessonId} />
-            <input type="hidden" name="choice" value={picked ?? ""} />
-            <label className="block">
-              <span className="field-label">{hasOptions ? "Why did you choose that? (saved to your course record)" : "Your answer (saved to your course record)"}</span>
-              <textarea
-                name="answer"
-                rows={hasOptions ? 3 : 5}
-                defaultValue={stored}
-                className="field"
-                placeholder="Write as much or as little as you want. You can come back and change it."
-              />
-            </label>
-            <div className="flex items-center gap-3">
+        {/* What to do with the choice, in the author's words. */}
+        {practice.task ? <p className="mt-4 leading-relaxed text-ink">{practice.task}</p> : null}
+
+        {marked && hasOptions ? (
+          <>
+            <button type="button" onClick={() => setChecked(true)} disabled={picked === null} className="btn btn-ghost btn-sm mt-4 disabled:opacity-45">
+              Check my answer
+            </button>
+            {checked ? (
+              <p className={`mt-3 rounded-xl px-4 py-3 text-sm leading-relaxed ${right ? "bg-[#edf7f1] text-success" : "bg-mist text-ink"}`}>
+                <strong className="font-semibold">{right ? "That is the one. " : "Not that one. "}</strong>
+                {practice.explanation ?? (right ? "" : `The intended answer is ${String.fromCharCode(65 + practice.answerIndex!)}.`)}
+              </p>
+            ) : null}
+          </>
+        ) : null}
+
+        {/* Writing it out is the actual skill, so the box is offered either way. */}
+        <div className="mt-6 border-t border-line pt-5">
+          <label className="block">
+            <span className="field-label">{hasOptions ? "Why that one?" : "Your answer"}</span>
+            <textarea
+              name="answer"
+              rows={hasOptions ? 3 : 6}
+              defaultValue={stored}
+              disabled={!canSave}
+              className="field disabled:bg-mist disabled:text-muted"
+              placeholder={canSave ? "As much or as little as you want. You can come back and change it." : "Enrol to write and save your answer."}
+            />
+          </label>
+
+          {canSave ? (
+            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
               <button className="btn btn-dark btn-sm" disabled={pending}>
                 {pending ? "Saving…" : "Save my answer"}
               </button>
               {state?.ok ? (
                 <span className="flex items-center gap-1.5 text-sm text-success">
-                  <Check size={16} /> Saved
+                  <Check size={16} /> Saved to your portfolio
                 </span>
-              ) : null}
+              ) : (
+                <span className="text-sm text-muted">Kept in your course record. Not marked.</span>
+              )}
               {state && !state.ok ? <span className="text-sm text-ink">{state.message}</span> : null}
             </div>
-          </form>
-        ) : (
-          <p className="rounded-xl bg-mist px-4 py-3 text-sm text-muted">Enrol on the course to save your answers and build your portfolio.</p>
-        )}
-      </div>
+          ) : (
+            <p className="mt-3 text-sm text-muted">Enrol on the course to save your answers and build your portfolio.</p>
+          )}
+        </div>
+      </form>
     </section>
   );
 }
 
-/**
- * The question as the author typed it. Lines that begin "A." or "1." become a
- * list so the choices are readable, and nothing else is touched.
- */
-function questionHtml(q: string) {
+/** The author's question, as paragraphs. Lines beginning "- " become a list. */
+function paragraphs(q: string) {
   const escape = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   return q
     .split(/\n{2,}/)
     .map((para) => {
       const line = para.trim();
-      const option = /^([A-F]|\d+)\.\s+([\s\S]*)$/.exec(line);
-      if (option) return `<p class="pl-5 -indent-5"><strong>${escape(option[1])}.</strong> ${escape(option[2])}</p>`;
+      if (!line) return "";
       if (line.startsWith("- ")) {
-        const items = line.split(/\n- /).map((i) => `<li>${escape(i.replace(/^- /, ""))}</li>`).join("");
+        const items = line
+          .split(/\n- /)
+          .map((i) => `<li>${escape(i.replace(/^- /, ""))}</li>`)
+          .join("");
         return `<ul>${items}</ul>`;
+      }
+      // A numbered list of things to work through, kept as the author typed it.
+      if (/^\d+\.\s/.test(line)) {
+        return `<p class="pl-6 -indent-6">${escape(line).replace(/\n/g, "<br />")}</p>`;
       }
       return `<p>${escape(line)}</p>`;
     })

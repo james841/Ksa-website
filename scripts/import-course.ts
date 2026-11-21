@@ -17,11 +17,15 @@ import { and, eq, isNull } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as schema from "../lib/db/schema";
+import type { LessonWorkbook } from "../lib/db/schema";
 
 // Its own connection: the one the website uses is server-only and refuses to
-// load in a plain script.
+// load in a plain script. DIRECT_DATABASE_URL comes first because this writes a
+// few hundred rows in a row, which is what a direct connection is for; the
+// pooled one the website uses is built for short requests.
+const connectionString = process.env.DIRECT_DATABASE_URL || process.env.DATABASE_URL;
 const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  connectionString,
   ssl: process.env.DATABASE_SSL === "true" ? { rejectUnauthorized: false } : undefined,
 });
 const db = drizzle(pool, { schema });
@@ -33,7 +37,8 @@ type Lesson = {
   prompt?: string;
   videoNote?: string;
   body: string;
-  practice?: { question: string; options?: string[]; answerIndex?: number; explanation?: string };
+  practice?: { question: string; options?: string[]; task?: string; answerIndex?: number; explanation?: string };
+  workbook?: LessonWorkbook;
   applyTask?: string;
   review?: string;
 };
@@ -55,8 +60,23 @@ const minutesFor = (l: Lesson) => {
 };
 
 async function main() {
+  if (!connectionString) {
+    console.log("✗ No database address. Set DATABASE_URL in .env (and DATABASE_SSL=true for Supabase).");
+    process.exit(1);
+  }
+  // Which database this is about to write to. There is more than one (your
+  // computer and the live site), and content put in one is not in the other.
+  const host = (() => {
+    try {
+      return new URL(connectionString).host;
+    } catch {
+      return "the address in .env";
+    }
+  })();
+
   const data = JSON.parse(readFileSync(path, "utf8")) as File;
   const lessonCount = data.units.reduce((a, u) => a + u.lessons.length, 0);
+  console.log(`Writing to ${host}`);
   console.log(`Reading ${path}`);
   console.log(`"${data.course.title}": ${data.units.length} units, ${lessonCount} lessons\n`);
   if (!go) console.log("DRY RUN. Nothing is written. Add -- --go when the summary below looks right.\n");
@@ -119,6 +139,7 @@ async function main() {
         videoNote: lesson.videoNote ?? null,
         body: lesson.body,
         practice: lesson.practice ?? null,
+        workbook: lesson.workbook ?? null,
         applyTask: lesson.applyTask ?? null,
         review: lesson.review ?? null,
         position: i,

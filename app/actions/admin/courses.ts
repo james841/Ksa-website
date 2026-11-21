@@ -196,6 +196,7 @@ function practiceFrom(fd: FormData) {
   return {
     question,
     ...(options.length ? { options } : {}),
+    ...(optional(fd, "practiceTask") ? { task: optional(fd, "practiceTask")! } : {}),
     ...(answerIndex !== undefined ? { answerIndex } : {}),
     ...(optional(fd, "practiceExplanation") ? { explanation: optional(fd, "practiceExplanation")! } : {}),
   };

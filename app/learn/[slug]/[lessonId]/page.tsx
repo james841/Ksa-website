@@ -1,14 +1,16 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { getCurrentUser } from "@/lib/auth/session";
+import { getCurrentUser, IDLE_MINUTES } from "@/lib/auth/session";
+import { IdleGuard } from "@/components/auth/idle-guard";
 import { getCourseForLearner, getLessonContent } from "@/lib/data/learning";
 import { markdownToHtml } from "@/lib/email";
-import { toEmbedUrl, cn } from "@/lib/utils";
+import { toEmbedUrl, cn, moduleLabel } from "@/lib/utils";
 import { Logo } from "@/components/layout/logo";
 import { LessonCompleteButton } from "@/components/courses/lesson-complete";
 import { LessonVideo } from "@/components/courses/lesson-video";
 import { PracticeBox } from "@/components/courses/practice-box";
+import { WorkbookForm } from "@/components/courses/workbook-form";
 import { DataSaverToggle } from "@/components/ui/data-saver-toggle";
 import { ArrowLeft, ArrowRight, Check, Download, File, Lock, Play, X } from "@/components/ui/icons";
 
@@ -60,6 +62,10 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
 
   return (
     <div className="flex min-h-dvh flex-col">
+      {/* The course player is where a learner actually sits, so the idle warning
+          belongs here too. Without it they could leave a lesson open on a shared
+          computer and walk away with the course still on screen. */}
+      <IdleGuard minutes={IDLE_MINUTES} />
       <header className="sticky top-0 z-40 border-b border-line bg-white">
         <div className="flex h-16 items-center gap-4 px-4 sm:px-6">
           <Logo className="hidden h-7 w-auto sm:block" />
@@ -85,7 +91,7 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
           {data.modules.map((mod, i) => (
             <div key={mod.id} className="border-b border-line">
               <p className="bg-mist px-5 py-3 text-sm font-semibold text-ink">
-                <span className="text-blue">Module {i + 1}.</span> {mod.title}
+                <span className="text-blue">{moduleLabel(mod.title, i).label}.</span> {moduleLabel(mod.title, i).title}
               </p>
               <ul>
                 {mod.lessons.map((l) => {
@@ -121,13 +127,6 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
         </nav>
 
         <main id="main" className="order-1 lg:order-2">
-          {embed ? (
-            <div className="bg-coal">
-              <div className="mx-auto aspect-video max-w-5xl">
-                <LessonVideo embed={embed} title={lesson.title} minutes={meta.durationMinutes ?? null} hasLightOption={audio.length > 0 || words > 80} />
-              </div>
-            </div>
-          ) : null}
           <article className="mx-auto max-w-3xl px-5 py-10 sm:px-8">
             {!data.hasAccess ? (
               <p className="mb-6 rounded-xl bg-blue-50 px-4 py-3 text-sm text-blue">
@@ -193,6 +192,19 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
 
             {lesson.body ? <div className="prose-ksa mt-8" dangerouslySetInnerHTML={{ __html: markdownToHtml(lesson.body) }} /> : null}
 
+            {/* The video sits here, between the reading and the question, because
+                it is the worked example: read the idea, watch it done, then try
+                it yourself. At the top it was something to get past before the
+                lesson started. */}
+            {embed ? (
+              <div className="mt-10">
+                <h2 className="font-display text-lg text-ink">Watch the example</h2>
+                <div className="mt-3 aspect-video overflow-hidden rounded-2xl bg-coal">
+                  <LessonVideo embed={embed} title={lesson.title} minutes={meta.durationMinutes ?? null} hasLightOption={audio.length > 0 || words > 80} />
+                </div>
+              </div>
+            ) : null}
+
             {/* Attempt it, then apply it, then check yourself. The same three
                 steps close every lesson, so the rhythm is learnable. */}
             {lesson.practice?.question ? (
@@ -202,6 +214,19 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
                 saved={answer?.answer ?? ""}
                 savedChoice={answer?.choice ?? null}
                 canSave={Boolean(data.enrollment)}
+              />
+            ) : null}
+
+            {/* Their own workbook for this lesson, which becomes the Word
+                document they download at the end. */}
+            {lesson.workbook?.fields?.length ? (
+              <WorkbookForm
+                lessonId={lesson.id}
+                workbook={lesson.workbook}
+                saved={answer?.fields ?? {}}
+                canSave={Boolean(data.enrollment)}
+                downloadHref={`/api/workbook/${data.course.id}?lesson=${lesson.id}`}
+                portfolioHref={`/learn/${slug}/workbook`}
               />
             ) : null}
 

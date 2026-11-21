@@ -173,14 +173,53 @@ time, and what lets the practice question actually be answered.
 place when there is no video or the connection is too slow for one. A learner on mobile data in
 Lagos or Gqeberha gets the whole lesson from the text. Write it for them.
 
-**The practice question has two modes.** Leave the options empty and the learner answers in their
-own words, which is saved to their course record and is still there when they come back. Fill in
-the options, one per line, and mark the correct one, and it becomes a tick-one question that
-checks itself on screen with your explanation.
+**The practice question has three shapes**, and the content decides which:
+
+| What you fill in | What the learner sees |
+| --- | --- |
+| Question only | A box to answer in their own words |
+| Question and options | The question, then each option as a box to tick, plus room to say why |
+| Question, options and a correct one | The same, plus a **Check my answer** button and your explanation |
+
+Options go in one per line, without the "A." in front: the page adds the letters. Keep the
+instruction ("Choose the most focused one and explain why") out of the last option and in the
+**What to do with the choice** field instead, or it reads as one of the choices.
 
 Only mark an answer when the course author actually gave one. The site never invents a correct
 answer, because a made-up one teaches the wrong thing. Where the author supplied no answer key,
-the learner's own reasoning is the point, and that is what gets saved.
+nothing is scored and nothing turns red: the learner's choice and their reasoning are saved, and
+that reasoning is the point.
+
+### The learner workbook
+
+The client writes a workbook per unit as a Word document: a labelled field and a
+"[Type your response here]" slot under each one. Handing a learner a blank file to download, fill
+in and keep track of is how work gets lost, so the site turns it inside out.
+
+**The lesson page is the workbook.** Every field from the Word file appears under the lesson, in
+the same order, with the author's own labels and help text. What the learner types is saved to
+their account a few seconds after they stop typing, so it survives a closed tab, and it follows
+them to any device they sign in on.
+
+**The download is generated from what they wrote.** Three ways out:
+
+| Where | What you get |
+| --- | --- |
+| "This lesson" on any lesson | A Word file for that lesson |
+| "Whole portfolio" | Every lesson on one page, at `/learn/<course>/workbook` |
+| On that page: Word, or Save as PDF | The whole Topic Development Portfolio |
+
+A field nobody has filled in yet still prints, with ruled lines where the answer goes, so a
+half-finished workbook is a usable paper worksheet rather than a document full of holes.
+
+**Why the PDF comes from the browser's print dialogue** rather than from the server: Vercel has no
+Word and no LibreOffice to convert a document with, and every browser and phone already offers
+"Save as PDF" when printing. The page has print styles so it comes out looking like a document.
+The Word file is generated properly in code (`lib/workbook/docx.ts`), so that one is a real .docx.
+
+**Adding the other units.** The fields live in the course content file, one `workbook` block per
+lesson, so when the client sends the next unit's Word document it is parsed into that file and
+loaded with the same `npm run course:import` as everything else. Nothing is typed in by hand.
 
 ### Loading a whole course from a file
 
@@ -263,12 +302,19 @@ person can set one later with "forgot password" if they want to.
 ### Signing out people who go idle
 
 A session lasts 30 days, but it also has to be used. Go quiet for longer than the window and the
-session ends on the next request: **30 minutes for staff**, **2 hours for learners**. Change
-either with `STAFF_IDLE_MINUTES` and `SESSION_IDLE_MINUTES`.
+session ends on the next request: **30 minutes**, for staff and learners alike. Change either with
+`STAFF_IDLE_MINUTES` and `SESSION_IDLE_MINUTES`.
+
+Learners used to get two hours. Thirty minutes is deliberate now: paid course material is what is
+being protected, and a lesson left open on a borrowed laptop is how that material walks.
+
+"Quiet" means nothing at all: no mouse, keyboard, scroll or touch. Reading a long lesson does not
+sign anyone out, because any of those resets the clock.
 
 The server is what enforces this, so a tab left open all night is signed out whether or not the
-page noticed. On top of that, admin and dashboard pages show a one-minute warning with a "Stay
-signed in" button, and the login page explains why they are back there.
+page noticed. On top of that, the admin, the dashboard **and the course player** show a
+one-minute warning with a "Stay signed in" button, and the login page explains why they are back
+there.
 
 ### Dark mode in the admin
 

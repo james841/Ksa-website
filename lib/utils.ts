@@ -49,6 +49,20 @@ export function initials(name: string) {
     .join("");
 }
 
+/**
+ * How to label a module in a list of them.
+ *
+ * Courses loaded from a content file carry the author's own numbering in the
+ * title ("Unit 1: Finding a starting point"). Printing "Module 1." in front of
+ * that gives "Module 1. Unit 1: …", so the author's label is used when there is
+ * one and a plain "Module n" only when there is not.
+ */
+export function moduleLabel(title: string, index: number) {
+  const m = /^(Unit|Module|Part|Section|Week|Day)\s*(\d+)\s*[:.–-]\s*(.+)$/i.exec(title.trim());
+  if (m) return { label: `${m[1][0].toUpperCase()}${m[1].slice(1).toLowerCase()} ${m[2]}`, title: m[3] };
+  return { label: `Module ${index + 1}`, title };
+}
+
 export function toInt(v: unknown, fallback = 0) {
   const n = Number.parseInt(String(v ?? ""), 10);
   return Number.isFinite(n) ? n : fallback;
