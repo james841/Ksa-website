@@ -51,6 +51,10 @@ async function CourseDetail({ params }: Pick<PageProps<"/courses/[slug]">, "para
   // What each unit leaves you able to do stays public, because that is what
   // helps somebody decide whether the course is for them.
   const user = await getCurrentUser();
+  // "Each unit contains 3 lessons" is only true when they all do, so it is only
+  // said when it is true.
+  const counts = new Set(modules.map((m) => m.lessons.length));
+  const lessonsPerUnit = counts.size === 1 ? [...counts][0] : null;
 
   return (
     <>
@@ -101,45 +105,70 @@ async function CourseDetail({ params }: Pick<PageProps<"/courses/[slug]">, "para
               </div>
             ) : null}
             <div>
-              <h2 className="font-display text-3xl text-ink">Course content</h2>
+              <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+                <h2 className="font-display text-3xl text-reading">Course content</h2>
+                {modules.length ? (
+                  <p className="text-sm text-muted">
+                    {modules.length} unit{modules.length === 1 ? "" : "s"} · {lessonCount} lesson{lessonCount === 1 ? "" : "s"}
+                  </p>
+                ) : null}
+              </div>
+
+              {/* Said once, at the top. It used to repeat under all eight units,
+                  which read as eight separate walls rather than one. */}
+              {modules.length && !user ? (
+                <p className="mt-4 rounded-xl border border-blue/25 bg-blue-50 px-4 py-3 text-sm leading-relaxed text-reading">
+                  {lessonsPerUnit ? `Each unit contains ${lessonsPerUnit} lessons.` : "Lesson titles are part of the course."}{" "}
+                  <Link href={`/register?next=${encodeURIComponent(`/courses/${c.slug}`)}`} className="font-semibold text-blue hover:underline">
+                    Create a free account
+                  </Link>{" "}
+                  to see them.
+                </p>
+              ) : null}
+
               {modules.length ? (
-                <ol className="mt-6 space-y-4">
+                <ol className="mt-6 space-y-3">
                   {modules.map((mod, i) => (
-                    <li key={mod.id} className="overflow-hidden rounded-[1.25rem] ring-1 ring-line">
-                      <div className="border-b border-line bg-mist px-5 py-4">
-                        <div className="flex items-baseline justify-between gap-4">
-                          <p className="font-semibold text-ink">
-                            <span className="mr-2 text-blue">{moduleLabel(mod.title, i).label}</span>
-                            {moduleLabel(mod.title, i).title}
-                          </p>
-                          <span className="shrink-0 text-sm text-muted">{mod.lessons.length} lesson{mod.lessons.length === 1 ? "" : "s"}</span>
+                    <li key={mod.id} className="overflow-hidden rounded-2xl bg-white ring-1 ring-line transition-shadow hover:shadow-soft">
+                      <div className="flex gap-4 px-5 py-4 sm:px-6">
+                        {/* The unit number as a mark you can scan down the page,
+                            instead of a word repeated eight times. */}
+                        <span aria-hidden className="mt-0.5 grid size-9 shrink-0 place-items-center rounded-xl bg-blue-50 font-display text-sm font-bold text-blue">
+                          {i + 1}
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                            <p className="font-display text-lg leading-snug text-reading">{moduleLabel(mod.title, i).title}</p>
+                            <span className="shrink-0 text-sm text-muted">
+                              {mod.lessons.length} lesson{mod.lessons.length === 1 ? "" : "s"}
+                            </span>
+                          </div>
+                          {/* What this unit leaves you able to do. The strongest thing
+                              on a course page, so it is shown before the lesson titles. */}
+                          {mod.outcome ? <p className="mt-1.5 max-w-prose leading-relaxed text-muted">{mod.outcome}</p> : null}
                         </div>
-                        {/* What this unit leaves you able to do. The strongest thing
-                            on a course page, so it is shown before the lesson titles. */}
-                        {mod.outcome ? <p className="mt-1.5 max-w-prose text-sm leading-relaxed text-muted">{mod.outcome}</p> : null}
                       </div>
-                      {!user ? (
-                        <p className="px-5 py-4 text-sm text-muted">
-                          {mod.lessons.length} lesson{mod.lessons.length === 1 ? "" : "s"} in this unit.{" "}
-                          <Link href={`/register?next=${encodeURIComponent(`/courses/${c.slug}`)}`} className="font-semibold text-blue hover:underline">
-                            Create a free account
-                          </Link>{" "}
-                          to see them.
-                        </p>
+
+                      {user ? (
+                        <ul className="divide-y divide-line border-t border-line bg-mist/40">
+                          {mod.lessons.map((l, n) => (
+                            <li key={l.id} className="flex items-center gap-3 py-3 pl-5 pr-5 sm:pl-[4.75rem] sm:pr-6">
+                              <span className="w-5 shrink-0 text-sm tabular-nums text-muted">{n + 1}</span>
+                              {l.isPreview ? <Play size={15} className="shrink-0 text-blue" /> : <Lock size={14} className="shrink-0 text-muted" />}
+                              <span className="flex-1 leading-snug text-reading">{l.title}</span>
+                              {l.isPreview && !soon ? (
+                                <Link
+                                  href={`/learn/${c.slug}/${l.id}`}
+                                  className="shrink-0 rounded-full bg-blue-50 px-3 py-1 text-sm font-semibold text-blue hover:bg-blue hover:text-white"
+                                >
+                                  Preview
+                                </Link>
+                              ) : null}
+                              {l.durationMinutes ? <span className="w-14 shrink-0 text-right text-sm text-muted">{l.durationMinutes} min</span> : null}
+                            </li>
+                          ))}
+                        </ul>
                       ) : null}
-                      <ul className={user ? "divide-y divide-line" : "hidden"}>
-                        {mod.lessons.map((l, n) => (
-                          <li key={l.id} className="flex items-center gap-3 px-5 py-3.5 text-[0.95rem]">
-                            <span className="w-5 shrink-0 text-sm tabular-nums text-muted">{n + 1}</span>
-                            {l.isPreview ? <Play size={15} className="shrink-0 text-blue" /> : <Lock size={15} className="shrink-0 text-muted" />}
-                            <span className="flex-1 text-ink/85">{l.title}</span>
-                            {l.isPreview && !soon ? (
-                              <Link href={`/learn/${c.slug}/${l.id}`} className="rounded-full bg-blue-50 px-3 py-1 text-sm font-semibold text-blue hover:bg-blue hover:text-white">Preview</Link>
-                            ) : null}
-                            {l.durationMinutes ? <span className="w-14 shrink-0 text-right text-sm text-muted">{l.durationMinutes} min</span> : null}
-                          </li>
-                        ))}
-                      </ul>
                     </li>
                   ))}
                 </ol>

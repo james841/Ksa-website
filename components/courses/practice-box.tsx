@@ -1,31 +1,24 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { saveLessonAnswer } from "@/app/actions/learning";
 import type { LessonPractice } from "@/lib/db/schema";
-import { Check } from "@/components/ui/icons";
+import { Check, X } from "@/components/ui/icons";
 
 /*
  * "Pause and practise": one question, attempted before moving on.
  *
- * The question is shown the way a question normally is: the question itself,
- * then the choices, each one its own box you can tick. The author's wording is
- * never changed, only laid out.
+ * Picking an option answers it. There is no second button to press: the choice
+ * is saved and the course author's explanation opens underneath straight away,
+ * which is the whole point of practice before feedback. Learners who had to
+ * pick, then press "check", then read, mostly picked and moved on.
  *
- * Three shapes, decided by the content and never guessed:
+ * Where the author marked a correct option the choice is marked right or wrong.
+ * Where they did not, the explanation still opens and nothing is scored,
+ * because inventing a right answer teaches the wrong thing.
  *
- *   Choices with a marked answer  → tick one, then check it, with the author's
- *                                   own explanation.
- *   Choices with no marked answer → tick one and say why. The choice is saved,
- *                                   and nothing is marked right or wrong,
- *                                   because the course author did not say which
- *                                   is right and an invented answer teaches the
- *                                   wrong thing.
- *   No choices                    → answer in your own words.
- *
- * Either way the attempt is kept, so returning to the lesson shows what they
- * said last time. These attempts are the start of the portfolio the course
- * builds towards.
+ * Questions with no options are answered in writing, and the explanation opens
+ * once the answer is saved, so nobody reads the model answer before trying.
  */
 export function PracticeBox({
   lessonId,
@@ -44,67 +37,75 @@ export function PracticeBox({
   const hasOptions = options.length > 0;
   const marked = typeof practice.answerIndex === "number";
   const [picked, setPicked] = useState<number | null>(savedChoice);
-  const [checked, setChecked] = useState(savedChoice !== null && marked);
   const [state, action, pending] = useActionState(saveLessonAnswer, null);
-  const stored = state?.ok ? state.answer : saved;
+  const formRef = useRef<HTMLFormElement>(null);
+  const choiceRef = useRef<HTMLInputElement>(null);
+
+  // Written answers reveal the explanation once saved; a choice reveals it the
+  // moment it is made, including one restored from a previous visit.
+  const answered = hasOptions ? picked !== null : Boolean(state?.ok || saved.trim());
   const right = marked && picked === practice.answerIndex;
+
+  // Saving the choice is the form's job, so the hidden field has to carry the
+  // new value before the submit rather than on the next render.
+  useEffect(() => {
+    if (!hasOptions || picked === null || !canSave) return;
+    if (choiceRef.current) choiceRef.current.value = String(picked);
+    formRef.current?.requestSubmit();
+  }, [picked, hasOptions, canSave]);
 
   return (
     <section aria-labelledby="practice-title" className="mt-12 overflow-hidden rounded-2xl border border-line bg-white">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line bg-mist px-5 py-4 sm:px-6">
-        <h2 id="practice-title" className="font-display text-lg text-ink">
+        <h2 id="practice-title" className="font-display text-lg text-reading">
           Pause and practise
         </h2>
-        <span className="text-sm text-muted">{hasOptions ? "Pick one" : "Write your answer"}</span>
+        <span className="text-sm text-muted">{hasOptions ? "Pick one to see the answer" : "Write your answer to see the feedback"}</span>
       </div>
 
-      <form action={action} className="px-5 py-6 sm:px-6">
+      <form ref={formRef} action={action} className="px-5 py-6 sm:px-6">
         <input type="hidden" name="lessonId" value={lessonId} />
-        <input type="hidden" name="choice" value={picked ?? ""} />
+        <input ref={choiceRef} type="hidden" name="choice" defaultValue={savedChoice ?? ""} />
 
-        <div className="prose-ksa prose-sm text-ink" dangerouslySetInnerHTML={{ __html: paragraphs(practice.question) }} />
+        <div className="prose-ksa prose-sm" dangerouslySetInnerHTML={{ __html: paragraphs(practice.question) }} />
 
         {hasOptions ? (
           <ul className="mt-5 space-y-2.5">
             {options.map((opt, i) => {
               const chosen = picked === i;
               const isAnswer = marked && i === practice.answerIndex;
-              // Before checking, only the learner's own choice is highlighted.
-              // After checking, the marked answer is named and a wrong pick is
-              // shown as wrong. With no marked answer nothing is ever reddened.
-              const tone = checked
-                ? isAnswer
+              const tone = !answered
+                ? "border-line bg-white hover:border-blue/45 hover:bg-blue-50/40"
+                : isAnswer
                   ? "border-success bg-[#edf7f1]"
                   : chosen
                     ? "border-[#e0b4b4] bg-[#fdf5f5]"
-                    : "border-line opacity-55"
-                : chosen
-                  ? "border-blue bg-blue-50 ring-1 ring-blue"
-                  : "border-line bg-white hover:border-blue/45 hover:bg-blue-50/40";
+                    : marked
+                      ? "border-line opacity-55"
+                      : chosen
+                        ? "border-blue bg-blue-50"
+                        : "border-line opacity-70";
               return (
                 <li key={i}>
                   <label
                     className={`flex cursor-pointer items-start gap-3.5 rounded-xl border p-3.5 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue ${tone}`}
                   >
-                    <input
-                      type="radio"
-                      name="practice-option"
-                      className="sr-only"
-                      checked={chosen}
-                      onChange={() => {
-                        setPicked(i);
-                        setChecked(false);
-                      }}
-                    />
+                    <input type="radio" name="practice-option" className="sr-only" checked={chosen} onChange={() => setPicked(i)} />
                     <span
                       aria-hidden
                       className={`grid size-7 shrink-0 place-items-center rounded-lg border text-sm font-bold transition-colors ${
-                        chosen ? "border-blue bg-blue text-white" : "border-line bg-white text-muted"
+                        answered && isAnswer
+                          ? "border-success bg-success text-white"
+                          : chosen
+                            ? marked
+                              ? "border-[#c0362c] bg-[#c0362c] text-white"
+                              : "border-blue bg-blue text-white"
+                            : "border-line bg-white text-muted"
                       }`}
                     >
-                      {checked && isAnswer ? <Check size={15} /> : String.fromCharCode(65 + i)}
+                      {answered && isAnswer ? <Check size={15} /> : answered && chosen && marked ? <X size={15} /> : String.fromCharCode(65 + i)}
                     </span>
-                    <span className="flex-1 pt-0.5 leading-relaxed text-ink">{opt}</span>
+                    <span className="flex-1 pt-0.5 leading-relaxed text-reading">{opt}</span>
                   </label>
                 </li>
               );
@@ -112,55 +113,51 @@ export function PracticeBox({
           </ul>
         ) : null}
 
-        {/* What to do with the choice, in the author's words. */}
-        {practice.task ? <p className="mt-4 leading-relaxed text-ink">{practice.task}</p> : null}
+        {practice.task ? <p className="mt-4 leading-relaxed text-reading">{practice.task}</p> : null}
 
-        {marked && hasOptions ? (
-          <>
-            <button type="button" onClick={() => setChecked(true)} disabled={picked === null} className="btn btn-ghost btn-sm mt-4 disabled:opacity-45">
-              Check my answer
-            </button>
-            {checked ? (
-              <p className={`mt-3 rounded-xl px-4 py-3 text-sm leading-relaxed ${right ? "bg-[#edf7f1] text-success" : "bg-mist text-ink"}`}>
-                <strong className="font-semibold">{right ? "That is the one. " : "Not that one. "}</strong>
-                {practice.explanation ?? (right ? "" : `The intended answer is ${String.fromCharCode(65 + practice.answerIndex!)}.`)}
-              </p>
-            ) : null}
-          </>
+        {/* Written answers only. A choice needs no second field: asking "why did
+            you pick that?" after every question was friction, not learning. */}
+        {!hasOptions ? (
+          <div className="mt-5">
+            <label className="block">
+              <span className="field-label text-reading">Your answer</span>
+              <textarea
+                name="answer"
+                rows={6}
+                defaultValue={state?.ok ? state.answer : saved}
+                disabled={!canSave}
+                className="field disabled:bg-mist disabled:text-muted"
+                placeholder={canSave ? "As much or as little as you want. You can come back and change it." : "Enrol to write and save your answer."}
+              />
+            </label>
+            {canSave ? (
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+                <button className="btn btn-dark btn-sm" disabled={pending}>
+                  {pending ? "Saving…" : answered ? "Save changes" : "Save and see the answer"}
+                </button>
+                {state?.ok ? (
+                  <span className="flex items-center gap-1.5 text-sm text-success">
+                    <Check size={16} /> Saved
+                  </span>
+                ) : null}
+                {state && !state.ok ? <span className="text-sm text-reading">{state.message}</span> : null}
+              </div>
+            ) : (
+              <p className="mt-3 text-sm text-muted">Enrol on the course to save your answers and build your portfolio.</p>
+            )}
+          </div>
         ) : null}
 
-        {/* Writing it out is the actual skill, so the box is offered either way. */}
-        <div className="mt-6 border-t border-line pt-5">
-          <label className="block">
-            <span className="field-label">{hasOptions ? "Why that one?" : "Your answer"}</span>
-            <textarea
-              name="answer"
-              rows={hasOptions ? 3 : 6}
-              defaultValue={stored}
-              disabled={!canSave}
-              className="field disabled:bg-mist disabled:text-muted"
-              placeholder={canSave ? "As much or as little as you want. You can come back and change it." : "Enrol to write and save your answer."}
-            />
-          </label>
+        {answered && practice.explanation ? (
+          <div className={`mt-5 rounded-xl px-4 py-4 ${marked ? (right ? "bg-[#edf7f1]" : "bg-[#fdf5f5]") : "bg-blue-50"}`}>
+            <p className="font-display text-sm font-semibold text-reading">
+              {marked ? (right ? "Correct." : `Not quite. The answer is ${String.fromCharCode(65 + practice.answerIndex!)}.`) : "The answer"}
+            </p>
+            <p className="mt-1.5 leading-relaxed text-reading">{practice.explanation}</p>
+          </div>
+        ) : null}
 
-          {canSave ? (
-            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-              <button className="btn btn-dark btn-sm" disabled={pending}>
-                {pending ? "Saving…" : "Save my answer"}
-              </button>
-              {state?.ok ? (
-                <span className="flex items-center gap-1.5 text-sm text-success">
-                  <Check size={16} /> Saved to your portfolio
-                </span>
-              ) : (
-                <span className="text-sm text-muted">Kept in your course record. Not marked.</span>
-              )}
-              {state && !state.ok ? <span className="text-sm text-ink">{state.message}</span> : null}
-            </div>
-          ) : (
-            <p className="mt-3 text-sm text-muted">Enrol on the course to save your answers and build your portfolio.</p>
-          )}
-        </div>
+        {hasOptions && !canSave ? <p className="mt-4 text-sm text-muted">Enrol on the course to keep a record of your answers.</p> : null}
       </form>
     </section>
   );
@@ -181,7 +178,6 @@ function paragraphs(q: string) {
           .join("");
         return `<ul>${items}</ul>`;
       }
-      // A numbered list of things to work through, kept as the author typed it.
       if (/^\d+\.\s/.test(line)) {
         return `<p class="pl-6 -indent-6">${escape(line).replace(/\n/g, "<br />")}</p>`;
       }

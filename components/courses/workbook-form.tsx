@@ -25,14 +25,12 @@ export function WorkbookForm({
   workbook,
   saved,
   canSave,
-  downloadHref,
   portfolioHref,
 }: {
   lessonId: string;
   workbook: LessonWorkbook;
   saved: Record<string, string>;
   canSave: boolean;
-  downloadHref: string;
   portfolioHref: string;
 }) {
   const [state, action, pending] = useActionState(saveLessonWorkbook, null);
@@ -52,20 +50,14 @@ export function WorkbookForm({
   return (
     <section aria-labelledby="workbook-title" className="mt-6 overflow-hidden rounded-2xl border border-line bg-white">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line bg-mist px-5 py-4 sm:px-6">
-        <div>
-          <h2 id="workbook-title" className="font-display text-lg text-ink">
-            Develop your own inquiry
-          </h2>
-          {workbook.intro ? <p className="mt-0.5 max-w-prose text-sm leading-relaxed text-muted">{workbook.intro}</p> : null}
-        </div>
-        <div className="flex shrink-0 gap-2">
-          <a href={downloadHref} className="btn btn-ghost btn-sm">
-            <Download size={15} /> This lesson
-          </a>
-          <a href={portfolioHref} className="btn btn-ghost btn-sm">
-            Whole portfolio
-          </a>
-        </div>
+        <h2 id="workbook-title" className="font-display text-lg text-reading">
+          Develop your own inquiry
+        </h2>
+        {/* One way out, not two. A per-lesson download produced a drawer full of
+            near-identical files; the portfolio is the thing worth keeping. */}
+        <a href={portfolioHref} className="btn btn-ghost btn-sm shrink-0">
+          <Download size={15} /> Review your current portfolio status
+        </a>
       </div>
 
       <form ref={formRef} action={action} onInput={() => setDirty(true)} className="space-y-5 px-5 py-6 sm:px-6">
@@ -73,7 +65,7 @@ export function WorkbookForm({
 
         {workbook.fields.map((f) => (
           <div key={f.key}>
-            <label className="field-label" htmlFor={`wb_${f.key}`}>
+            <label className="field-label text-reading" htmlFor={`wb_${f.key}`}>
               {f.label}
             </label>
             {f.help ? <p className="mb-1.5 max-w-prose text-sm leading-relaxed text-muted">{f.help}</p> : null}
@@ -100,14 +92,6 @@ export function WorkbookForm({
             )}
           </div>
         ))}
-
-        {/* The author's own "I can…" line, which is the point of the lesson. */}
-        {workbook.review ? (
-          <p className="rounded-xl bg-blue-50 px-4 py-3 leading-relaxed text-ink">
-            <span className="mr-2 font-semibold text-blue">Check yourself</span>
-            {workbook.review}
-          </p>
-        ) : null}
 
         {canSave ? (
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line pt-5">

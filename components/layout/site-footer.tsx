@@ -124,9 +124,14 @@ export async function SiteFooter() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col items-start justify-between gap-3 py-6 text-sm text-white/55 sm:flex-row sm:items-center">
-          <p>
-            © <Year /> Knowledge Space Academy. Research. Insight. Impact.
-          </p>
+          <div>
+            <p>
+              © <Year /> Knowledge Space Academy. Research. Insight. Impact.
+            </p>
+            {/* The operating entity. It belongs next to the copyright line
+                rather than buried in the link columns. */}
+            <p className="mt-1">Knowledge Space Academy is a social-impact initiative operated by Josance Edge Alliance (Pty).</p>
+          </div>
           <ul className="flex flex-wrap items-center gap-5">
             <li>
               <DataSaverToggle />

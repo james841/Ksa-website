@@ -74,8 +74,12 @@ function lessonBlock(l: WorkbookLesson) {
       );
     });
     if (l.task) out.push(body(l.task));
-    out.push(label("Your answer and reasoning"));
-    out.push(...response(l.answer));
+    // A multiple-choice question is answered by the tick above. Only a written
+    // question needs space for prose, so only that one gets it.
+    if (!l.options.length || l.answer.trim()) {
+      out.push(label("Your answer"));
+      out.push(...response(l.answer));
+    }
   }
 
   if (l.fields.length) {

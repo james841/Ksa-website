@@ -137,7 +137,7 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
               {lesson.code ? <span className="font-semibold text-blue">{lesson.code}</span> : null}
               {lesson.code ? " · " : ""}Lesson {idx + 1} of {total}
             </p>
-            <h1 className="mt-2 text-[clamp(1.9rem,4vw,2.8rem)] leading-tight text-ink">{lesson.title}</h1>
+            <h1 className="mt-2 text-[clamp(1.9rem,4vw,2.8rem)] leading-tight text-reading">{lesson.title}</h1>
             {words ? (
               <p className="mt-3 text-sm text-muted">
                 {Math.max(1, Math.round(words / 200))} min read · text notes use almost no data
@@ -146,7 +146,7 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
 
             {/* What you should be able to do afterwards, before anything else. */}
             {lesson.outcome ? (
-              <p className="mt-6 border-l-2 border-blue pl-4 text-ink">
+              <p className="mt-6 border-l-2 border-blue pl-4 text-reading">
                 <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-blue">Learning outcome</span>
                 <span className="mt-1 block leading-relaxed">{lesson.outcome}</span>
               </p>
@@ -198,7 +198,7 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
                 lesson started. */}
             {embed ? (
               <div className="mt-10">
-                <h2 className="font-display text-lg text-ink">Watch the example</h2>
+                <h2 className="font-display text-lg text-reading">Watch the example</h2>
                 <div className="mt-3 aspect-video overflow-hidden rounded-2xl bg-coal">
                   <LessonVideo embed={embed} title={lesson.title} minutes={meta.durationMinutes ?? null} hasLightOption={audio.length > 0 || words > 80} />
                 </div>
@@ -225,14 +225,13 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
                 workbook={lesson.workbook}
                 saved={answer?.fields ?? {}}
                 canSave={Boolean(data.enrollment)}
-                downloadHref={`/api/workbook/${data.course.id}?lesson=${lesson.id}`}
                 portfolioHref={`/learn/${slug}/workbook`}
               />
             ) : null}
 
             {lesson.applyTask ? (
               <section aria-labelledby="apply-title" className="mt-6 rounded-[1.25rem] border border-line p-6">
-                <h2 id="apply-title" className="flex items-center gap-2.5 font-display text-lg text-ink">
+                <h2 id="apply-title" className="flex items-center gap-2.5 font-display text-lg text-reading">
                   <span aria-hidden className="grid size-7 place-items-center rounded-full bg-ink text-sm font-bold text-white">→</span>
                   Apply it to your inquiry
                 </h2>
@@ -251,7 +250,7 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
 
             {files.length && data.hasAccess ? (
               <div className="mt-10 rounded-[1.25rem] bg-white p-6 ring-1 ring-line">
-                <p className="font-semibold text-ink">Lesson resources</p>
+                <p className="font-semibold text-reading">Lesson resources</p>
                 <ul className="mt-4 space-y-2">
                   {files.map((r) => (
                     <li key={r.id}>
@@ -267,21 +266,67 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
               </div>
             ) : null}
 
-            <div className="mt-12 flex flex-col-reverse items-stretch justify-between gap-4 border-t border-line pt-8 sm:flex-row sm:items-center">
-              {prev && canOpen(prev) ? (
-                <Link href={`/learn/${slug}/${prev.id}`} className="btn btn-ghost">
-                  <ArrowLeft size={17} /> Previous
-                </Link>
-              ) : (
-                <span />
-              )}
+            {/* Marking a lesson complete and moving to the next one are two
+                different intentions. Next used to be hidden inside the complete
+                button, so anyone who had not finished had no way forward. */}
+            <div className="mt-12 border-t border-line pt-8">
               {data.hasAccess && data.enrollment ? (
-                <LessonCompleteButton lessonId={lesson.id} done={data.completed.has(lesson.id)} nextHref={next ? `/learn/${slug}/${next.id}` : null} />
-              ) : next && canOpen(next) ? (
-                <Link href={`/learn/${slug}/${next.id}`} className="btn btn-primary">
-                  Next lesson <ArrowRight size={17} />
-                </Link>
+                <div className="flex justify-center">
+                  <LessonCompleteButton lessonId={lesson.id} done={data.completed.has(lesson.id)} nextHref={next ? `/learn/${slug}/${next.id}` : null} />
+                </div>
               ) : null}
+
+              <nav aria-label="Lessons" className="mt-6 grid gap-3 sm:grid-cols-2">
+                {prev && canOpen(prev) ? (
+                  <Link
+                    href={`/learn/${slug}/${prev.id}`}
+                    className="group flex items-center gap-3 rounded-2xl border border-line px-4 py-3.5 transition-colors hover:border-blue/50 hover:bg-blue-50/50"
+                  >
+                    <ArrowLeft size={18} className="shrink-0 text-blue" />
+                    <span className="min-w-0">
+                      <span className="block text-xs font-semibold uppercase tracking-wide text-muted">Previous</span>
+                      <span className="block truncate text-reading">{prev.title}</span>
+                    </span>
+                  </Link>
+                ) : (
+                  <span className="hidden sm:block" />
+                )}
+
+                {next && canOpen(next) ? (
+                  <Link
+                    href={`/learn/${slug}/${next.id}`}
+                    className="group flex items-center justify-end gap-3 rounded-2xl border border-line px-4 py-3.5 text-right transition-colors hover:border-blue/50 hover:bg-blue-50/50"
+                  >
+                    <span className="min-w-0">
+                      <span className="block text-xs font-semibold uppercase tracking-wide text-muted">Next</span>
+                      <span className="block truncate text-reading">{next.title}</span>
+                    </span>
+                    <ArrowRight size={18} className="shrink-0 text-blue" />
+                  </Link>
+                ) : next ? (
+                  <Link
+                    href={`/courses/${slug}`}
+                    className="flex items-center justify-end gap-3 rounded-2xl border border-line px-4 py-3.5 text-right transition-colors hover:border-blue/50 hover:bg-blue-50/50"
+                  >
+                    <span>
+                      <span className="block text-xs font-semibold uppercase tracking-wide text-muted">Next</span>
+                      <span className="block text-reading">Enrol to continue</span>
+                    </span>
+                    <ArrowRight size={18} className="shrink-0 text-blue" />
+                  </Link>
+                ) : (
+                  <Link
+                    href={`/learn/${slug}/workbook`}
+                    className="flex items-center justify-end gap-3 rounded-2xl border border-line px-4 py-3.5 text-right transition-colors hover:border-blue/50 hover:bg-blue-50/50"
+                  >
+                    <span>
+                      <span className="block text-xs font-semibold uppercase tracking-wide text-muted">Last lesson</span>
+                      <span className="block text-reading">Review your portfolio</span>
+                    </span>
+                    <ArrowRight size={18} className="shrink-0 text-blue" />
+                  </Link>
+                )}
+              </nav>
             </div>
           </article>
         </main>

@@ -50,7 +50,7 @@ export default async function WorkbookPage({ params }: PageProps<"/learn/[slug]/
         <article className="mt-5 rounded-2xl bg-white p-7 ring-1 ring-line sm:p-10 print:rounded-none print:p-0 print:ring-0">
           <header className="border-b border-line pb-6 text-center">
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-blue">Knowledge Space Academy</p>
-            <h1 className="mt-2 font-display text-3xl text-ink">{doc.courseTitle}</h1>
+            <h1 className="mt-2 font-display text-3xl text-reading">{doc.courseTitle}</h1>
             <p className="mt-2 text-sm text-muted">
               Topic Development Portfolio · {doc.learner} ·{" "}
               {new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
@@ -63,7 +63,7 @@ export default async function WorkbookPage({ params }: PageProps<"/learn/[slug]/
           {doc.lessons.map((l) => (
             <section key={`${l.code}-${l.title}`} className="break-inside-avoid border-b border-line py-7 last:border-0">
               <p className="text-sm text-muted">{l.unit}</p>
-              <h2 className="mt-1 font-display text-xl text-ink">
+              <h2 className="mt-1 font-display text-xl text-reading">
                 {l.code ? <span className="mr-2 text-blue">{l.code}</span> : null}
                 {l.title}
               </h2>
@@ -71,26 +71,26 @@ export default async function WorkbookPage({ params }: PageProps<"/learn/[slug]/
 
               {l.question ? (
                 <div className="mt-5">
-                  <p className="font-semibold text-ink">Practice before feedback</p>
-                  <p className="mt-1.5 whitespace-pre-line leading-relaxed text-ink">{l.question}</p>
+                  <p className="font-semibold text-reading">Practice before feedback</p>
+                  <p className="mt-1.5 whitespace-pre-line leading-relaxed text-reading">{l.question}</p>
                   {l.options.length ? (
                     <ul className="mt-2 space-y-1">
                       {l.options.map((o, i) => (
-                        <li key={i} className={l.choice === i ? "font-semibold text-ink" : "text-muted"}>
+                        <li key={i} className={l.choice === i ? "font-semibold text-reading" : "text-muted"}>
                           <span className="mr-2">{l.choice === i ? "☒" : "☐"}</span>
                           {String.fromCharCode(65 + i)}. {o}
                         </li>
                       ))}
                     </ul>
                   ) : null}
-                  {l.task ? <p className="mt-2 leading-relaxed text-ink">{l.task}</p> : null}
-                  <Answer value={l.answer} label="Your answer and reasoning" />
+                  {l.task ? <p className="mt-2 leading-relaxed text-reading">{l.task}</p> : null}
+                  {!l.options.length || l.answer.trim() ? <Answer value={l.answer} label="Your answer" /> : null}
                 </div>
               ) : null}
 
               {l.fields.length ? (
                 <div className="mt-6">
-                  <p className="font-semibold text-ink">Develop your own inquiry</p>
+                  <p className="font-semibold text-reading">Develop your own inquiry</p>
                   {l.fields.map((f) => (
                     <div key={f.label} className="mt-3">
                       <Answer value={f.value} label={f.label} help={f.help} />
@@ -113,10 +113,10 @@ function Answer({ value, label, help }: { value: string; label: string; help?: s
   const written = value.trim();
   return (
     <div className="mt-3">
-      <p className="text-sm font-semibold text-ink">{label}</p>
+      <p className="text-sm font-semibold text-reading">{label}</p>
       {help ? <p className="mt-0.5 text-sm italic leading-relaxed text-muted">{help}</p> : null}
       {written ? (
-        <p className="mt-1.5 whitespace-pre-line leading-relaxed text-ink">{written}</p>
+        <p className="mt-1.5 whitespace-pre-line leading-relaxed text-reading">{written}</p>
       ) : (
         <div className="mt-2 space-y-5" aria-label="Not filled in yet">
           {[0, 1, 2].map((i) => (

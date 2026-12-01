@@ -5,7 +5,14 @@
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-poppins), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
-  --color-ink: #0b1433; /* deep navy from the logo, used as "black" for text */
+  --color-ink: #0b1433; /* deep navy from the logo: headings, dark panels, buttons */
+  /*
+   * Course material is read for an hour at a time, often on a cheap phone screen
+   * in daylight, so it is set in true black rather than the brand navy. Navy is
+   * still right for headings and chrome; it is not right for a page of body text
+   * somebody has to concentrate on.
+   */
+  --color-reading: #000000;
   --color-ink-700: #1f2b5e;
   --color-blue: #2347e0;
   --color-blue-50: #eef2ff;
@@ -302,7 +309,7 @@
 
   .prose-ksa {
     line-height: 1.75;
-    color: #29304f;
+    color: var(--color-reading);
   }
   /* The same rhythm on a dark panel: used by the lesson's closing review. */
   .prose-on-dark {
@@ -324,12 +331,12 @@
   .prose-ksa h2 {
     font-size: 1.6rem;
     margin-top: 1.8em;
-    color: var(--color-ink);
+    color: var(--color-reading);
   }
   .prose-ksa h3 {
     font-size: 1.25rem;
     margin-top: 1.5em;
-    color: var(--color-ink);
+    color: var(--color-reading);
   }
   .prose-ksa ul {
     list-style: disc;
