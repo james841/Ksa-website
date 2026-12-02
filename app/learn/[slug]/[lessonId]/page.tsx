@@ -191,7 +191,7 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
                   ) : null}
                   {embed ? (
                     <div className={`aspect-video overflow-hidden rounded-xl bg-coal ${lesson.videoNote ? "mt-5" : ""}`}>
-                      <LessonVideo embed={embed} title={lesson.title} minutes={meta.durationMinutes ?? null} hasLightOption={audio.length > 0 || words > 80} />
+                      <LessonVideo key={lesson.id} embed={embed} title={lesson.title} minutes={meta.durationMinutes ?? null} hasLightOption={audio.length > 0 || words > 80} />
                     </div>
                   ) : null}
                 </div>
