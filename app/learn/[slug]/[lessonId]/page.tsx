@@ -152,22 +152,6 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
               </p>
             ) : null}
 
-            {/* The author's short opening, set apart from the teaching. */}
-            {lesson.prompt ? <p className="mt-6 text-lg italic leading-relaxed text-muted">{lesson.prompt}</p> : null}
-
-            {/* What the video shows, in words. It sits here whether or not a video
-                is attached, so the lesson still works on a slow connection and for
-                anyone who would rather read. */}
-            {lesson.videoNote ? (
-              <div className="mt-8 rounded-[1.25rem] bg-mist p-5 sm:p-6">
-                <p className="flex items-center gap-2 font-semibold text-ink">
-                  <Play size={15} className="text-blue" />
-                  {embed ? "What the video shows" : "The visual example, in words"}
-                </p>
-                <p className="mt-2 leading-relaxed text-muted">{lesson.videoNote}</p>
-              </div>
-            ) : null}
-
             {audio.length ? (
               <div className="mt-8 space-y-3 rounded-[1.25rem] bg-white p-5 ring-1 ring-line">
                 <p className="font-semibold text-ink">Listen to this lesson</p>
@@ -192,15 +176,24 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
 
             {lesson.body ? <div className="prose-ksa mt-8" dangerouslySetInnerHTML={{ __html: markdownToHtml(lesson.body) }} /> : null}
 
-            {/* The video sits here, between the reading and the question, because
-                it is the worked example: read the idea, watch it done, then try
-                it yourself. At the top it was something to get past before the
-                lesson started. */}
-            {embed ? (
-              <div className="mt-10">
-                <h2 className="font-display text-lg text-reading">Watch the example</h2>
-                <div className="mt-3 aspect-video overflow-hidden rounded-2xl bg-coal">
-                  <LessonVideo embed={embed} title={lesson.title} minutes={meta.durationMinutes ?? null} hasLightOption={audio.length > 0 || words > 80} />
+            {/* The example sits between the reading and the question: read the
+                idea, see it done, then try it. The written description lives
+                here too rather than higher up the page, because it describes
+                this video, and on a slow connection it replaces it. */}
+            {embed || lesson.videoNote ? (
+              <div className="mt-10 overflow-hidden rounded-2xl border border-line">
+                <h2 className="border-b border-line bg-mist px-5 py-3.5 font-display text-lg text-reading sm:px-6">
+                  {embed ? "Watch the example" : "The example, in words"}
+                </h2>
+                <div className="p-5 sm:p-6">
+                  {lesson.videoNote ? (
+                    <p className="leading-relaxed text-reading">{lesson.videoNote}</p>
+                  ) : null}
+                  {embed ? (
+                    <div className={`aspect-video overflow-hidden rounded-xl bg-coal ${lesson.videoNote ? "mt-5" : ""}`}>
+                      <LessonVideo embed={embed} title={lesson.title} minutes={meta.durationMinutes ?? null} hasLightOption={audio.length > 0 || words > 80} />
+                    </div>
+                  ) : null}
                 </div>
               </div>
             ) : null}
@@ -229,22 +222,12 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
               />
             ) : null}
 
-            {lesson.applyTask ? (
-              <section aria-labelledby="apply-title" className="mt-6 rounded-[1.25rem] border border-line p-6">
-                <h2 id="apply-title" className="flex items-center gap-2.5 font-display text-lg text-reading">
-                  <span aria-hidden className="grid size-7 place-items-center rounded-full bg-ink text-sm font-bold text-white">→</span>
-                  Apply it to your inquiry
-                </h2>
-                <p className="mt-3 leading-relaxed text-muted">{lesson.applyTask}</p>
-              </section>
-            ) : null}
-
             {lesson.review ? (
-              <section aria-labelledby="review-title" className="mt-6 rounded-[1.25rem] bg-ink p-6 text-white">
-                <h2 id="review-title" className="font-display text-lg">
-                  Review and continue
+              <section aria-labelledby="review-title" className="mt-6 rounded-2xl border border-line bg-mist p-6">
+                <h2 id="review-title" className="font-display text-lg text-reading">
+                  Before you move on
                 </h2>
-                <div className="prose-on-dark mt-3 text-white/80" dangerouslySetInnerHTML={{ __html: markdownToHtml(lesson.review) }} />
+                <div className="prose-ksa prose-sm mt-3" dangerouslySetInnerHTML={{ __html: markdownToHtml(lesson.review) }} />
               </section>
             ) : null}
 

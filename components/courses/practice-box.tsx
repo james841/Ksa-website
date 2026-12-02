@@ -56,11 +56,10 @@ export function PracticeBox({
 
   return (
     <section aria-labelledby="practice-title" className="mt-12 overflow-hidden rounded-2xl border border-line bg-white">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line bg-mist px-5 py-4 sm:px-6">
+      <div className="border-b border-line bg-mist px-5 py-4 sm:px-6">
         <h2 id="practice-title" className="font-display text-lg text-reading">
           Pause and practise
         </h2>
-        <span className="text-sm text-muted">{hasOptions ? "Pick one to see the answer" : "Write your answer to see the feedback"}</span>
       </div>
 
       <form ref={formRef} action={action} className="px-5 py-6 sm:px-6">

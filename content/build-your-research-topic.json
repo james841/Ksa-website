@@ -32,7 +32,7 @@
             "answerIndex": 1
           },
           "applyTask": "Record your qualification, discipline, starting stage, available study time and programme requirements. Mark unverified requirements as \"To check.\" If you already have a title, preserve it as your starting version before making changes.",
-          "review": "I can explain what this course produces and name one programme requirement to verify.\n\nUse T01 Interest Discovery; T02 Academic Level Planning.\n\nRecord your practice response and personal work in U01_Learner_Workbook.docx or the matching course working area.\n\nContinue to U01L02. Keep a note of any pending decisions and their next actions.",
+          "review": "",
           "workbook": {
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
@@ -89,7 +89,7 @@
             "explanation": "Suggested matches: 1 observation; 2 reading and curiosity; 3 frustration and experience; 4 social concern; 5 experience and curiosity; 6 curiosity. Other combinations can be reasonable. The important distinction is between what prompted the idea and what evidence would later support an argument."
           },
           "applyTask": "Save at least one journal entry. Record what you noticed or read, the source of the interest, what it made you wonder, your immediate assumption and another possible interpretation. Add further entries as your exploration develops.",
-          "review": "My entry describes the starting experience and keeps its explanation open.\n\nUse T01 Interest Discovery; T02 Academic Level Planning. Record your practice response and personal work in U01_Learner_Workbook.docx or the matching course working area.\n\nContinue to U01L03. Keep a note of any pending decisions and their next actions.",
+          "review": "",
           "workbook": {
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
@@ -122,7 +122,7 @@
             "answerIndex": 1
           },
           "applyTask": "Record three interests, one provisional selection, why it matters to you, what you want to understand and an assumption you are prepared to reconsider. If you are still exploring, record that status and a concrete next action.",
-          "review": "I have one provisional direction or an explicit exploration plan. Complete Unit 1 check next.\n\nUse T01 Interest Discovery; T02 Academic Level Planning. Record your practice response and personal work in U01_Learner_Workbook.docx or the matching course working area.\n\nComplete the separate Unit 1 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Then continue to U02L01.",
+          "review": "Complete the separate Unit 1 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Then continue to U02L01.",
           "workbook": {
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
@@ -223,7 +223,7 @@
             "explanation": "1 and 6 describe conditions in the case; 2 proposes an explanation; 3 proposes a consequence; 4 prescribes an intervention; 5 is an unsupported explanation with blame. An observation still needs credible support. A possible explanation should remain labelled as possible."
           },
           "applyTask": "Reopen your selected interest. Describe the apparent condition, record the evidence or indication, identify what remains uncertain and question your immediate explanation. Save a preliminary research concern in one or two sentences.",
-          "review": "I have separated the apparent condition from my explanation. Continue to the problem tree.\n\nUse T03 Research Problem Starter. Record your practice response and personal work in U02_Learner_Workbook.docx or the matching course working area.\n\nContinue to U02L02. Keep a note of any pending decision and its next action.",
+          "review": "",
           "workbook": {
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
@@ -269,7 +269,7 @@
             "explanation": "Scheduling is a possible cause; late help-seeking a possible consequence in this framing. Neither is established by placement in a tree. The why chain generates hypotheses or lines of inquiry; it does not supply proof."
           },
           "applyTask": "Record one central condition, at least two possible explanations from different chains and at least one possible consequence. Add an evidence status and note to every entry. Identify a remaining uncertainty. Keep editable text lists even if you also draw the tree.",
-          "review": "My tree keeps evidence and conjecture distinct and does not imply that its arrows prove causality.\n\nUse T03 Research Problem Starter. Record your practice response and personal work in U02_Learner_Workbook.docx or the matching course working area.\n\nContinue to U02L03. Keep a note of any pending decisions and their next actions.",
+          "review": "",
           "workbook": {
             "intro": "",
             "fields": [
@@ -306,7 +306,7 @@
             "explanation": "The original prescribes workshops and training before establishing what affects participation. One possible revision is: “Participation in available academic-support programmes appears low despite reported academic difficulty. What students perceive as relevant or difficult about participation remains unclear.” Add credible evidence and significance in a real study."
           },
           "applyTask": "Record the expected or established condition where relevant, observed difficulty or conceptual tension, supporting evidence, significance and uncertainty. Combine these in a preliminary paragraph. For a conceptual problem, use wording that fits the inquiry rather than forcing an Although template.",
-          "review": "The statement identifies an inquiry and leaves the explanation open. Complete Unit 2 check next.\n\nUse T03 Research Problem Starter. Record your practice response and personal work in U02_Learner_Workbook.docx or the matching course working area.\n\nComplete the separate Unit 2 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Then continue to U03L01.",
+          "review": "Complete the separate Unit 2 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Then continue to U03L01.",
           "workbook": {
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
@@ -434,7 +434,7 @@
             "answerIndex": 0
           },
           "applyTask": "State the central phenomenon and aspects you are setting aside. Identify the population or study object, relevant inclusion boundaries and why this group or material can inform your question.",
-          "review": "My selected group or material is connected to the phenomenon rather than added as decoration.\n\nUse T04 Five Topic Building Questions. Record your practice response and personal work in U03_Learner_Workbook.docx or the matching course working area.\n\nContinue to U03L02. Keep a note of any pending decisions and their next actions.",
+          "review": "",
           "workbook": {
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
@@ -486,7 +486,7 @@
             "answerIndex": 0
           },
           "applyTask": "Record the context and boundaries, why they matter, assumptions about access and the intellectual or practical significance. Identify which claims must await further literature review.",
-          "review": "I can explain both why this setting is usable and why the focus matters.\n\nUse T04 Five Topic Building Questions. Record your practice response and personal work in U03_Learner_Workbook.docx or the matching course working area.\n\nContinue to U03L03. Keep a note of any pending decisions and their next actions.",
+          "review": "",
           "workbook": {
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
@@ -539,7 +539,7 @@
             "answerIndex": 1
           },
           "applyTask": "Save one central question and the kind of understanding it seeks. Explain how it connects to the problem, study object and context, reusing your earlier answers. Add a provisional title only if useful; you will revisit formal drafting in Unit 5.",
-          "review": "My five answers fit together, and the question does not contain its answer. Complete the Unit 3 check next.\n\nUse T04 Five Topic Building Questions. Record your practice response and personal work in U03_Learner_Workbook.docx or the matching course working area.\n\nComplete the separate Unit 3 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Then continue to U04L01.",
+          "review": "Complete the separate Unit 3 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Then continue to U04L01.",
           "workbook": {
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
@@ -639,7 +639,7 @@
             "explanation": "B preserves the search decisions. An exact-title search can miss related concepts expressed differently. A search log does not prove exhaustive coverage, but it makes the boundaries of your current evidence visible."
           },
           "applyTask": "Record your search service, date, concept groups, synonyms, exact query, filters and rationale. Link retained source IDs to full references, record relevance decisions and identify next searches. If access is pending, state that limitation without inventing results.",
-          "review": "I have recorded an initial search and its limits, or a clearly labelled practice search plan.\n\nUse T05 Search and Mapping; T06 Gap Evidence. Record your practice response and personal work in U04_Learner_Workbook.docx or the matching course working area.\n\nContinue to U04L02. Keep a note of any pending decisions and their next actions.",
+          "review": "",
           "workbook": {
             "intro": "",
             "fields": [
@@ -674,7 +674,7 @@
             "answerIndex": 1
           },
           "applyTask": "Add real sources to your personal map, with full references and important passage notes. Record a comparison pattern, disagreement or missing evidence and a further reading action. Keep fictional cards in the separate practice map and out of your personal reference list.",
-          "review": "My pattern claim links to identifiable sources and states what the current set cannot establish.\n\nUse T05 Search and Mapping; T06 Gap Evidence. Record your practice response and personal work in U04_Learner_Workbook.docx or the matching course working area.\n\nContinue to U04L03. Keep a note of any pending decisions and their next actions.\n\nActivity handout: F01_F06_Fictional_Practice_Evidence.md.\n\nActivity handout: practice_literature_map.csv.",
+          "review": "Activity handout: F01_F06_Fictional_Practice_Evidence.md.\n\nActivity handout: practice_literature_map.csv.",
           "workbook": {
             "intro": "",
             "fields": [
@@ -716,7 +716,7 @@
             "explanation": "2 gives a reason context could matter, but the contextual difference and knowledge claim still require support. 1 is superficial novelty. 3 confuses age with inadequacy. A sensible next step checks related studies and conflicting evidence."
           },
           "applyTask": "State what is known, what remains uncertain and which sources support or challenge that interpretation. Record a provisional gap category if useful and explain it. Draft a bounded gap paragraph, intended contribution and next searches, or mark evidence pending.",
-          "review": "My argument connects evidence, uncertainty and intended contribution. Complete Unit 4 check next.\n\nUse T05 Search and Mapping; T06 Gap Evidence. Record your practice response and personal work in U04_Learner_Workbook.docx or the matching course working area.\n\nComplete the separate Unit 4 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Then continue to U05L01.",
+          "review": "Complete the separate Unit 4 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Then continue to U05L01.",
           "workbook": {
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
@@ -866,7 +866,7 @@
             "answerIndex": 1
           },
           "applyTask": "Read your saved interest, problem, provisional gap, focus answers and question together. Identify a mismatch or uncertainty and choose a revision action. Edit the original entries rather than creating disconnected copies.",
-          "review": "I can trace how the question arises from the problem and how the gap justifies the inquiry.\n\nUse T07 Revision and Coherence. Record your practice response and personal work in U05_Learner_Workbook.docx or the matching course working area.\n\nContinue to U05L02. Keep a note of any pending decisions and their next actions.",
+          "review": "",
           "workbook": {
             "intro": "",
             "fields": [
@@ -905,7 +905,7 @@
             "answerIndex": 1
           },
           "applyTask": "Save your draft and revised titles. Explain what changed, why you prefer the current version and what it implies for the question or evidence. Preserve your starting title and earlier purposeful versions.",
-          "review": "I can explain how the revision improves meaning or scope, rather than simply sounding more academic.\n\nUse T07 Revision and Coherence. Record your practice response and personal work in U05_Learner_Workbook.docx or the matching course working area.\n\nContinue to U05L03. Keep a note of any pending decisions and their next actions.",
+          "review": "",
           "workbook": {
             "intro": "",
             "fields": [
@@ -943,7 +943,7 @@
             "explanation": "One response restores the question to perceived participation barriers. Another explicitly redesigns the project around support outcomes and rebuilds the problem, gap and evidence plan. Merely changing the title would conceal the mismatch."
           },
           "applyTask": "Review the problem-question, gap-contribution, question-title and question-evidence connections. Record the basis for each judgement. Describe mismatches and revise affected fields or record a dated next action. Identify the preferred current topic version.",
-          "review": "My title represents the question I intend to investigate. Complete Unit 5 check next.\n\nUse T07 Revision and Coherence. Record your practice response and personal work in U05_Learner_Workbook.docx or the matching course working area.\n\nComplete the separate Unit 5 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Then continue to U06L01.",
+          "review": "Complete the separate Unit 5 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Then continue to U06L01.",
           "workbook": {
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
@@ -1039,7 +1039,7 @@
             "explanation": "Five is only the initial mapping requirement. The learner still needs sufficient search coverage, relevant evidence and a reasoned contribution. An emerging field can draw on adjacent scholarship; an extensive field can contain precise unresolved questions."
           },
           "applyTask": "Record the intended contribution, programme expectation to compare, strongest supporting sources, a challenging source and further literature needs. Rate Originality and Literature with evidence notes. Keep the limits of those judgements visible.",
-          "review": "I have distinguished my confidence from the evidence supporting the contribution.\n\nUse T08 Feasibility and Access; T09 Researchability Review. Record your practice response and personal work in U06_Learner_Workbook.docx or the matching course working area.\n\nContinue to U06L02. Keep a note of any pending decisions and their next actions.",
+          "review": "",
           "workbook": {
             "intro": "",
             "fields": [
@@ -1098,7 +1098,7 @@
             "answerIndex": 1
           },
           "applyTask": "Record the required data or material, its controller, access status and basis, remaining permissions, time plan, resources and skill gaps. Explain your fallback and its effect on the question. Add Feasibility and Data ratings with evidence notes.",
-          "review": "Essential access problems remain visible, with an action and an appropriate change to the plan.\n\nUse T08 Feasibility and Access; T09 Researchability Review. Record your practice response and personal work in U06_Learner_Workbook.docx or the matching course working area.\n\nContinue to U06L03. Keep a note of any pending decisions and their next actions.",
+          "review": "",
           "workbook": {
             "intro": "",
             "fields": [
@@ -1151,7 +1151,7 @@
             "explanation": "No. The total is a reflection aid. Essential access and question–method alignment need action. The learner can finish the course while recording these weaknesses honestly; that is separate from permission to undertake the study."
           },
           "applyTask": "Record ethical considerations, institutional requirements to check, evidence needed, proposed approach and rationale. Complete all six ratings with evidence notes. Record critical issues and actions separately; only calculate a total after every dimension is documented.",
-          "review": "I have recorded unresolved issues without representing self-review as approval. Complete Unit 6 check next.\n\nUse T08 Feasibility and Access; T09 Researchability Review. Record your practice response and personal work in U06_Learner_Workbook.docx or the matching course working area.\n\nComplete the separate Unit 6 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Then continue to U07L01.\n\nActivity handout: T09_Rating_Guide.md.",
+          "review": "Complete the separate Unit 6 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Then continue to U07L01.\n\nActivity handout: T09_Rating_Guide.md.",
           "workbook": {
             "intro": "",
             "fields": [
@@ -1279,7 +1279,7 @@
             "explanation": "Compare the reasoning, not exact wording. Ask whether your revision clarifies the inquiry, preserves its intended meaning and can be justified. The worked title illustrates one route. Any claimed gap, method or feasible access remains to be checked."
           },
           "applyTask": "For each selected case, save its route and ID, your diagnosis, proposed revision, attempt or worked-example status and comparison reflection. Record one lesson for your own topic. Retain earlier attempts if you change routes.",
-          "review": "I have engaged with three selected-route cases and one transfer case. Open responses are recorded as Attempted, not Correct.\n\nUse T10 Topic Refinement Clinic. Record your practice response and personal work in U07_Learner_Workbook.docx or the matching course working area.\n\nContinue to U07L02. Keep a note of any pending decisions and their next actions.\n\nActivity handout: Clinic_EDU_Learner_Cases.md.\n\nActivity handout: Clinic_BUS_Learner_Cases.md.\n\nActivity handout: Clinic_HS_Learner_Cases.md.\n\nActivity handout: Clinic_SOC_Learner_Cases.md.\n\nActivity handout: Clinic_HUM_Learner_Cases.md.\n\nActivity handout: Clinic_STEM_Learner_Cases.md.",
+          "review": "Activity handout: Clinic_EDU_Learner_Cases.md.\n\nActivity handout: Clinic_BUS_Learner_Cases.md.\n\nActivity handout: Clinic_HS_Learner_Cases.md.\n\nActivity handout: Clinic_SOC_Learner_Cases.md.\n\nActivity handout: Clinic_HUM_Learner_Cases.md.\n\nActivity handout: Clinic_STEM_Learner_Cases.md.",
           "workbook": {
             "intro": "",
             "fields": [
@@ -1318,7 +1318,7 @@
             "answerIndex": 1
           },
           "applyTask": "Record the actual or simulated comment, your interpretation, any clarification question and the proposed change with its reason. Identify affected fields, a justified alternative if relevant and the next action.",
-          "review": "I can state the concern and explain how my proposed change addresses it.\n\nUse T10 Topic Refinement Clinic. Record your practice response and personal work in U07_Learner_Workbook.docx or the matching course working area.\n\nContinue to U07L03. Keep a note of any pending decisions and their next actions.\n\nActivity handout: Seven_Supervision_Prompts.md.",
+          "review": "Activity handout: Seven_Supervision_Prompts.md.",
           "workbook": {
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
@@ -1373,7 +1373,7 @@
             "explanation": "Length is not the criterion. Clarifying the phenomenon or removing an unsupported causal claim can matter. Adding academic-sounding phrases without changing the inquiry may be cosmetic. Judge the reasoning and alignment."
           },
           "applyTask": "Save your own-topic diagnosis, purposeful revision or reason for retaining the wording, and comparison with the starting version. Update ratings and evidence notes while preserving earlier judgements. Identify unresolved issues and next actions.",
-          "review": "I can explain the most important improvement and the next weakness to address. Complete Unit 7 check next.\n\nUse T10 Topic Refinement Clinic. Record your practice response and personal work in U07_Learner_Workbook.docx or the matching course working area.\n\nComplete the separate Unit 7 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Then continue to U08L01.",
+          "review": "Complete the separate Unit 7 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Then continue to U08L01.",
           "workbook": {
             "intro": "",
             "fields": [
@@ -1486,7 +1486,7 @@
             "explanation": "No. Fictional cards are practice material. Use a practice-only label or return to real evidence gathering. Do not fabricate references to complete a field. A clearly labelled practice portfolio can document learning without claiming a verified personal gap."
           },
           "applyTask": "Choose personal or practice-only mode. For every portfolio criterion, record the review decision and evidence location or next action. Inspect missing items and unresolved issues, return to the relevant records and confirm that you have reviewed the assembled preview.",
-          "review": "I have checked the assembled document and its personal or practice label.\n\nUse T11 Supervisor Preparation; T12 Portfolio. Record your practice response and personal work in U08_Learner_Workbook.docx or the matching course working area.\n\nContinue to U08L02. Keep a note of any pending decisions and their next actions.",
+          "review": "",
           "workbook": {
             "intro": "",
             "fields": [
@@ -1533,7 +1533,7 @@
             "answerIndex": 1
           },
           "applyTask": "Save a short written explanation and revise it after checking the prompts. Identify the intended contribution, strongest supporting evidence and most important uncertainty. A private audio version is optional where supported; it is not required to demonstrate the learning.",
-          "review": "My explanation makes the inquiry understandable and does not conceal a material uncertainty.\n\nUse T11 Supervisor Preparation; T12 Portfolio. Record your practice response and personal work in U08_Learner_Workbook.docx or the matching course working area.\n\nContinue to U08L03. Keep a note of any pending decisions and their next actions.",
+          "review": "",
           "workbook": {
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
@@ -1585,7 +1585,7 @@
             "answerIndex": 1
           },
           "applyTask": "Save three actions with dates, three supervision questions, evidence to bring and the priority unresolved issue. Complete your final reflection and review the portfolio before export or manual assembly. Check the course completion requirements separately from research readiness.",
-          "review": "I have an accurate portfolio and a concrete agenda for discussion. Generate portfolio, then view completion status.\n\nUse T11 Supervisor Preparation; T12 Portfolio. Record your practice response and personal work in U08_Learner_Workbook.docx or the matching course working area.\n\nComplete the separate Unit 8 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Review the final course requirements and preserve your portfolio for the next discussion.",
+          "review": "Complete the separate Unit 8 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Review the final course requirements and preserve your portfolio for the next discussion.",
           "workbook": {
             "intro": "",
             "fields": [
