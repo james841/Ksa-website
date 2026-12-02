@@ -1,0 +1,229 @@
+{
+  "lessonCode": "U07L01",
+  "routes": [
+    {
+      "code": "EDU",
+      "name": "Education"
+    },
+    {
+      "code": "BUS",
+      "name": "Business and Management"
+    },
+    {
+      "code": "HS",
+      "name": "Health Sciences"
+    },
+    {
+      "code": "SOC",
+      "name": "Social Sciences"
+    },
+    {
+      "code": "HUM",
+      "name": "Humanities"
+    },
+    {
+      "code": "STEM",
+      "name": "STEM"
+    }
+  ],
+  "cases": [
+    {
+      "id": "CL_EDU_01",
+      "route": "EDU",
+      "patient": "",
+      "diagnosis": "Field rather than focus; unspecified technology, users and purpose.",
+      "supervisorComment": "Which technology, users and educational practice?",
+      "treatment": "Specify an application and perspective.",
+      "recovery": "Teachers’ perceptions of using generative artificial intelligence to support formative assessment in public secondary schools.",
+      "clinicalLesson": "A technology label is a beginning, not the inquiry.",
+      "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+    },
+    {
+      "id": "CL_EDU_02",
+      "route": "EDU",
+      "patient": "",
+      "diagnosis": "Teacher group and dimension of inclusion remain broad.",
+      "supervisorComment": "Which teachers and which aspect?",
+      "treatment": "Bound the professional group and practice; explain any shift from attitudes to preparedness.",
+      "recovery": "Primary school teachers’ perceptions of their preparedness to implement inclusive education in public schools.",
+      "clinicalLesson": "Changing the construct is a conceptual decision, not just word replacement.",
+      "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+    },
+    {
+      "id": "CL_EDU_03",
+      "route": "EDU",
+      "patient": "",
+      "diagnosis": "Platform, outcome and group unclear; impact implies a causal ambition.",
+      "supervisorComment": "What platform and outcome can you investigate?",
+      "treatment": "Specify use and outcome; choose a claim the design can support.",
+      "recovery": "The relationship between TikTok use and academic procrastination among first-year undergraduate students at a selected South African university.",
+      "clinicalLesson": "A relationship question differs from a causal effect question.",
+      "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+    },
+    {
+      "id": "CL_BUS_01",
+      "route": "BUS",
+      "patient": "",
+      "diagnosis": "An organisational goal without an investigable focus.",
+      "supervisorComment": "What about performance needs understanding?",
+      "treatment": "Select a justified inquiry; a relationship is one route, not mandatory for all business studies.",
+      "recovery": "The relationship between employee engagement and job performance among administrative staff at a public university.",
+      "clinicalLesson": "A desired outcome needs translation into a research question.",
+      "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+    },
+    {
+      "id": "CL_BUS_02",
+      "route": "BUS",
+      "patient": "",
+      "diagnosis": "Customer group, service and purpose unclear.",
+      "supervisorComment": "Which service experience concerns you?",
+      "treatment": "Bound the service and population; align the wording with available evidence.",
+      "recovery": "Retail banking customers’ perceptions of digital service quality and satisfaction in Lagos State.",
+      "clinicalLesson": "The focus and claim require justification beyond the revised title.",
+      "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+    },
+    {
+      "id": "CL_BUS_03",
+      "route": "BUS",
+      "patient": "",
+      "diagnosis": "Technology and business are broad; effect implies a different claim from perceptions.",
+      "supervisorComment": "Which application and business process?",
+      "treatment": "Choose an application and an explicitly revised inquiry.",
+      "recovery": "Employees’ perceptions of adopting generative artificial intelligence for customer service delivery in Nigerian commercial banks.",
+      "clinicalLesson": "The recovery changes the ambition from effects to perceptions; acknowledge that change.",
+      "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+    },
+    {
+      "id": "CL_HS_01",
+      "route": "HS",
+      "patient": "",
+      "diagnosis": "Broad construct and group; no particular context.",
+      "supervisorComment": "Which mental health dimension and students?",
+      "treatment": "Choose a bounded construct and relevant educational context.",
+      "recovery": "Factors associated with perceived stress among first-year nursing students during clinical placement.",
+      "clinicalLesson": "Associated factors are not established causes.",
+      "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+    },
+    {
+      "id": "CL_HS_02",
+      "route": "HS",
+      "patient": "",
+      "diagnosis": "Service dimension and patient group unspecified.",
+      "supervisorComment": "Satisfaction with what, and among whom?",
+      "treatment": "Define a service question; a descriptive assessment is also possible if justified.",
+      "recovery": "The relationship between nurse–patient communication and patient satisfaction in outpatient departments of public hospitals.",
+      "clinicalLesson": "The relationship is one possible inquiry, not the only legitimate design.",
+      "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+    },
+    {
+      "id": "CL_HS_03",
+      "route": "HS",
+      "patient": "",
+      "diagnosis": "Group, experience, setting and time boundary unclear.",
+      "supervisorComment": "Which workers and which period?",
+      "treatment": "Choose an experience and explicitly decide whether to keep or change the period.",
+      "recovery": "Nurses’ experiences of occupational burnout during the post-pandemic recovery period in tertiary public hospitals.",
+      "clinicalLesson": "This source recovery changes the period. Do not present it as a wording-only edit.",
+      "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+    },
+    {
+      "id": "CL_SOC_01",
+      "route": "SOC",
+      "patient": "",
+      "diagnosis": "National social issue without a bounded inquiry.",
+      "supervisorComment": "Whose experience and what aspect?",
+      "treatment": "Specify an experience, a group and a context.",
+      "recovery": "Graduates’ perceptions of barriers to securing employment within one year of completing university in Gauteng Province.",
+      "clinicalLesson": "A large issue can motivate a focused question.",
+      "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+    },
+    {
+      "id": "CL_SOC_02",
+      "route": "SOC",
+      "patient": "",
+      "diagnosis": "Platform, behaviour, group and period still ambiguous.",
+      "supervisorComment": "Which political behaviour and which young people?",
+      "treatment": "Bound platform and political process; avoid unsupported causal language.",
+      "recovery": "X use and reported political engagement among first-time voters during municipal elections in Johannesburg.",
+      "clinicalLesson": "A platform boundary does not by itself establish an effect or contribution.",
+      "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+    },
+    {
+      "id": "CL_SOC_03",
+      "route": "SOC",
+      "patient": "",
+      "diagnosis": "Type of migration and relational experience undefined.",
+      "supervisorComment": "Which migration and which relationship?",
+      "treatment": "Choose a bounded social experience.",
+      "recovery": "Experiences of family separation among migrant mine workers employed in South Africa’s platinum mining sector.",
+      "clinicalLesson": "Retain conceptual depth while making the inquiry clear.",
+      "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+    },
+    {
+      "id": "CL_HUM_01",
+      "route": "HUM",
+      "patient": "",
+      "diagnosis": "Unbounded corpus, identity concept and analytical focus.",
+      "supervisorComment": "Whose identity in which text?",
+      "treatment": "Specify a text and perspective; explain the interpretation to investigate.",
+      "recovery": "The construction of postcolonial identity in Chimamanda Ngozi Adichie’s Americanah.",
+      "clinicalLesson": "Texts can be study objects; human participants are not required.",
+      "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+    },
+    {
+      "id": "CL_HUM_02",
+      "route": "HUM",
+      "patient": "",
+      "diagnosis": "No defined period, place, actors or source base.",
+      "supervisorComment": "Which history and what evidence?",
+      "treatment": "Bound the period and source base; justify any causal or interpretive claim.",
+      "recovery": "Colonial education policies and indigenous schooling in Northern Nigeria between 1900 and 1935.",
+      "clinicalLesson": "A title can leave source selection to the project description, but the inquiry still needs it.",
+      "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+    },
+    {
+      "id": "CL_HUM_03",
+      "route": "HUM",
+      "patient": "",
+      "diagnosis": "Two broad fields without a particular ethical problem.",
+      "supervisorComment": "Which ethical issue in which application?",
+      "treatment": "Choose an issue and application; identify an analytical lens in the project plan.",
+      "recovery": "Ethical implications of algorithmic bias in artificial intelligence-assisted recruitment systems.",
+      "clinicalLesson": "A philosophical inquiry needs a focus, not necessarily a measurable variable.",
+      "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+    },
+    {
+      "id": "CL_STEM_01",
+      "route": "STEM",
+      "patient": "",
+      "diagnosis": "Field rather than a defined technical question.",
+      "supervisorComment": "Which technology and performance condition?",
+      "treatment": "Specify a system and evaluation objective, then define test conditions.",
+      "recovery": "Performance evaluation of rooftop solar photovoltaic systems under varying climatic conditions in northern Nigeria.",
+      "clinicalLesson": "The technical objective and evidence must match.",
+      "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+    },
+    {
+      "id": "CL_STEM_02",
+      "route": "STEM",
+      "patient": "",
+      "diagnosis": "Oversized development ambition with no bounded evaluation.",
+      "supervisorComment": "Which component can you design and evaluate?",
+      "treatment": "Bound the prototype and define evaluation criteria.",
+      "recovery": "Design and evaluation of an Internet of Things-based smart parking prototype for a university campus.",
+      "clinicalLesson": "Building a prototype alone does not establish its research contribution.",
+      "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+    },
+    {
+      "id": "CL_STEM_03",
+      "route": "STEM",
+      "patient": "",
+      "diagnosis": "Threat, institution and evaluation outcome unclear.",
+      "supervisorComment": "Which security problem can you investigate safely?",
+      "treatment": "Specify authentication and an authorised evaluation; distinguish attack attempts from successful compromise.",
+      "recovery": "Evaluation of multifactor authentication against phishing-related account compromise in an authorised simulated banking environment.",
+      "clinicalLesson": "An authentication defence does not necessarily reduce the number of phishing attempts.",
+      "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+    }
+  ]
+}

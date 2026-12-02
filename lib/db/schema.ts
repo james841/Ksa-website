@@ -366,6 +366,27 @@ export type LessonWorkbook = {
   confirm?: string;
 };
 
+/**
+ * The Topic Refinement Clinic: a bank of starting topics a learner diagnoses,
+ * each with the author's worked analysis held back until they have attempted it
+ * or asked for the example outright.
+ */
+export type LessonClinic = {
+  routes: { code: string; name: string }[];
+  cases: {
+    id: string;
+    route: string;
+    /** The starting topic presented for diagnosis. */
+    patient: string;
+    diagnosis: string;
+    supervisorComment: string;
+    treatment: string;
+    recovery: string;
+    clinicalLesson: string;
+    reflectionPrompt: string;
+  }[];
+};
+
 export type LessonPractice = {
   question: string;
   options?: string[];
@@ -410,6 +431,7 @@ export const lessons = pgTable(
     body: text("body").notNull().default(""),
     practice: jsonb("practice").$type<LessonPractice | null>(),
     workbook: jsonb("workbook").$type<LessonWorkbook | null>(),
+    clinic: jsonb("clinic").$type<LessonClinic | null>(),
     applyTask: text("apply_task"),
     review: text("review"),
     durationMinutes: integer("duration_minutes"),

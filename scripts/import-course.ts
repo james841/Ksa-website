@@ -17,7 +17,7 @@ import { and, eq, isNull } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as schema from "../lib/db/schema";
-import type { LessonWorkbook } from "../lib/db/schema";
+import type { LessonWorkbook, LessonClinic } from "../lib/db/schema";
 
 // Its own connection: the one the website uses is server-only and refuses to
 // load in a plain script. DIRECT_DATABASE_URL comes first because this writes a
@@ -39,6 +39,7 @@ type Lesson = {
   body: string;
   practice?: { question: string; options?: string[]; task?: string; answerIndex?: number; explanation?: string };
   workbook?: LessonWorkbook;
+  clinic?: LessonClinic;
   applyTask?: string;
   review?: string;
 };
@@ -140,6 +141,7 @@ async function main() {
         body: lesson.body,
         practice: lesson.practice ?? null,
         workbook: lesson.workbook ?? null,
+        clinic: lesson.clinic ?? null,
         applyTask: lesson.applyTask ?? null,
         review: lesson.review ?? null,
         position: i,

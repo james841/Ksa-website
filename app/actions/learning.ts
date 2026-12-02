@@ -293,3 +293,60 @@ export async function saveLessonWorkbook(_prev: ActionState | null, fd: FormData
 
   return { ok: true, message: "Saved." };
 }
+
+/**
+ * Saves one clinic case: the learner's attempt, which route they took to the
+ * analysis, and what they would carry to their own topic.
+ *
+ * Nothing is scored. The author is explicit that a recovered title is one
+ * possible refinement, so the record is of engagement, not correctness.
+ */
+export async function saveClinicCase(_prev: ActionState | null, fd: FormData): Promise<ActionState> {
+  const user = await getCurrentUser();
+  if (!user) return { ok: false, message: "Please log in again to save your work." };
+
+  const lessonId = String(fd.get("lessonId") ?? "");
+  const caseId = String(fd.get("caseId") ?? "");
+  const [lesson] = await db
+    .select({ id: schema.lessons.id, courseId: schema.lessons.courseId, clinic: schema.lessons.clinic })
+    .from(schema.lessons)
+    .where(eq(schema.lessons.id, lessonId))
+    .limit(1);
+  if (!lesson) return { ok: false, message: "That lesson could not be found." };
+
+  // Only a case this lesson actually defines, so a tampered form cannot write
+  // arbitrary keys into the record.
+  const known = lesson.clinic?.cases.some((c) => c.id === caseId);
+  if (!known) return { ok: false, message: "That case could not be found." };
+
+  const [enrolled] = await db
+    .select({ id: schema.enrollments.id })
+    .from(schema.enrollments)
+    .where(and(eq(schema.enrollments.courseId, lesson.courseId), eq(schema.enrollments.userId, user.id)))
+    .limit(1);
+  if (!enrolled) return { ok: false, message: "Enrol on this course to save your work." };
+
+  const [row] = await db
+    .select({ fields: schema.lessonAnswers.fields })
+    .from(schema.lessonAnswers)
+    .where(and(eq(schema.lessonAnswers.lessonId, lessonId), eq(schema.lessonAnswers.userId, user.id)))
+    .limit(1);
+
+  const mode = String(fd.get("mode") ?? "attempt") === "worked_example" ? "worked_example" : "attempt";
+  const fields = { ...(row?.fields ?? {}) };
+  fields[`clinic.${caseId}.mode`] = mode;
+  for (const f of ["uncertainty", "boundary", "revision", "comparison"]) {
+    const v = fd.get(f);
+    if (v !== null) fields[`clinic.${caseId}.${f}`] = String(v).slice(0, 4000);
+  }
+
+  await db
+    .insert(schema.lessonAnswers)
+    .values({ userId: user.id, lessonId, courseId: lesson.courseId, fields })
+    .onConflictDoUpdate({
+      target: [schema.lessonAnswers.userId, schema.lessonAnswers.lessonId],
+      set: { fields, updatedAt: new Date() },
+    });
+
+  return { ok: true, message: "Saved." };
+}
