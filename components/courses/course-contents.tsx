@@ -1,0 +1,146 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { Check, Lock, X } from "@/components/ui/icons";
+import { cn } from "@/lib/utils";
+
+/*
+ * The course contents: a collapsible unit list on desktop, and the same list
+ * behind a floating "Contents" button on a phone.
+ *
+ * Before this, all eight units were expanded at once, so the panel was a flat
+ * wall of twenty-four titles with no sense of where you were. On a phone it was
+ * worse: the list sat underneath the lesson, so finding the next lesson meant
+ * scrolling past the whole one you had just read.
+ *
+ * Each unit now shows how much of it is done, and only the unit you are in
+ * opens by default.
+ */
+export type ContentsUnit = {
+  id: string;
+  label: string;
+  title: string;
+  lessons: { id: string; title: string; minutes: number | null; open: boolean; done: boolean }[];
+};
+
+export function CourseContents({ units, slug, lessonId }: { units: ContentsUnit[]; slug: string; lessonId: string }) {
+  const [open, setOpen] = useState(false);
+  const lessonCount = units.reduce((n, u) => n + u.lessons.length, 0);
+
+  const list = (
+    <>
+      <div className="border-b border-line px-4 py-3.5">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Course content</p>
+        <p className="mt-1 text-sm text-reading">
+          {units.length} unit{units.length === 1 ? "" : "s"} · {lessonCount} lesson{lessonCount === 1 ? "" : "s"}
+        </p>
+      </div>
+      {units.map((unit, i) => {
+        const done = unit.lessons.filter((l) => l.done).length;
+        const here = unit.lessons.some((l) => l.id === lessonId);
+        return (
+          <details key={unit.id} open={here} className="group border-b border-line">
+            <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3.5 hover:bg-mist [&::-webkit-details-marker]:hidden">
+              <UnitRing n={i + 1} done={done} total={unit.lessons.length} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-semibold text-reading">{unit.title}</span>
+                <span className="block text-xs text-muted">
+                  {done} of {unit.lessons.length} done
+                </span>
+              </span>
+              <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-4 shrink-0 text-muted transition-transform group-open:rotate-180">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <ul className="pb-1">
+              {unit.lessons.map((l, n) => {
+                const active = l.id === lessonId;
+                const row = "flex items-center gap-3 border-l-[3px] py-2.5 pl-4 pr-4 text-sm transition-colors";
+                const bullet = cn(
+                  "grid size-5 shrink-0 place-items-center rounded-full text-[0.65rem] font-bold",
+                  l.done ? "bg-success text-white" : active ? "bg-blue text-white" : "text-muted ring-1 ring-line",
+                );
+                return (
+                  <li key={l.id}>
+                    {l.open ? (
+                      <Link
+                        href={`/learn/${slug}/${l.id}`}
+                        aria-current={active ? "page" : undefined}
+                        onClick={() => setOpen(false)}
+                        className={cn(row, active ? "border-blue bg-blue-50 font-semibold text-blue" : "border-transparent text-reading hover:bg-mist")}
+                      >
+                        <span className={bullet}>{l.done ? <Check size={11} /> : n + 1}</span>
+                        <span className="min-w-0 flex-1 leading-snug">{l.title}</span>
+                        {l.minutes ? <span className="shrink-0 text-xs text-muted">{l.minutes}m</span> : null}
+                      </Link>
+                    ) : (
+                      <span className={cn(row, "border-transparent text-muted")}>
+                        <span className="grid size-5 shrink-0 place-items-center rounded-full ring-1 ring-line">
+                          <Lock size={11} />
+                        </span>
+                        <span className="min-w-0 flex-1 leading-snug">{l.title}</span>
+                      </span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </details>
+        );
+      })}
+    </>
+  );
+
+  return (
+    <>
+      <nav aria-label="Course lessons" className="hidden border-r border-line bg-white lg:block lg:max-h-[calc(100dvh-4rem)] lg:overflow-y-auto">
+        {list}
+      </nav>
+
+      {/* On a phone the list is one tap away instead of a mile of scrolling. */}
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="fixed bottom-5 left-1/2 z-40 flex -translate-x-1/2 items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white shadow-lg lg:hidden"
+      >
+        <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-4">
+          <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+        </svg>
+        Contents
+      </button>
+
+      {open ? (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <button type="button" aria-label="Close the contents" onClick={() => setOpen(false)} className="absolute inset-0 bg-coal/45" />
+          <nav aria-label="Course lessons" className="absolute inset-y-0 left-0 flex w-[88%] max-w-sm flex-col bg-white shadow-xl">
+            <div className="flex items-center justify-between border-b border-line px-4 py-3">
+              <p className="font-display text-reading">Course content</p>
+              <button type="button" onClick={() => setOpen(false)} className="grid size-9 place-items-center rounded-full text-muted hover:bg-mist" aria-label="Close">
+                <X size={18} />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto">{list}</div>
+          </nav>
+        </div>
+      ) : null}
+    </>
+  );
+}
+
+/** A unit's number, with how much of it is finished drawn around it. */
+function UnitRing({ n, done, total }: { n: number; done: number; total: number }) {
+  const C = 2 * Math.PI * 15.5;
+  const pct = total ? done / total : 0;
+  return (
+    <span className="relative grid size-9 shrink-0 place-items-center">
+      <svg aria-hidden viewBox="0 0 36 36" className="absolute size-9 -rotate-90">
+        <circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--color-mist-200)" strokeWidth="3" />
+        {/* A round cap on a zero-length arc draws a stray dot, so at zero there
+            is simply no arc. */}
+        {pct > 0 ? <circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--color-blue)" strokeWidth="3" strokeLinecap="round" strokeDasharray={`${pct * C} ${C}`} /> : null}
+      </svg>
+      <span className="relative text-[0.7rem] font-bold text-ink">{n}</span>
+    </span>
+  );
+}

@@ -55,14 +55,14 @@ export function PracticeBox({
   }, [picked, hasOptions, canSave]);
 
   return (
-    <section aria-labelledby="practice-title" className="mt-12 overflow-hidden rounded-2xl border border-line bg-white">
-      <div className="border-b border-line bg-mist px-5 py-4 sm:px-6">
+    <section aria-labelledby="practice-title" className="mt-5 overflow-hidden rounded-3xl bg-white ring-1 ring-line">
+      <div className="border-b border-line px-6 py-4 sm:px-8">
         <h2 id="practice-title" className="font-display text-lg text-reading">
           Pause and practise
         </h2>
       </div>
 
-      <form ref={formRef} action={action} className="px-5 py-6 sm:px-6">
+      <form ref={formRef} action={action} className="p-6 sm:p-8">
         <input type="hidden" name="lessonId" value={lessonId} />
         <input ref={choiceRef} type="hidden" name="choice" defaultValue={savedChoice ?? ""} />
 

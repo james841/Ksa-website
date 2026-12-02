@@ -5,14 +5,16 @@ import { getCurrentUser, IDLE_MINUTES } from "@/lib/auth/session";
 import { IdleGuard } from "@/components/auth/idle-guard";
 import { getCourseForLearner, getLessonContent } from "@/lib/data/learning";
 import { markdownToHtml } from "@/lib/email";
-import { toEmbedUrl, cn, moduleLabel } from "@/lib/utils";
+import { toEmbedUrl, moduleLabel } from "@/lib/utils";
 import { Logo } from "@/components/layout/logo";
 import { LessonCompleteButton } from "@/components/courses/lesson-complete";
 import { LessonVideo } from "@/components/courses/lesson-video";
 import { PracticeBox } from "@/components/courses/practice-box";
+import { CourseContents } from "@/components/courses/course-contents";
+import { ReadingProgress } from "@/components/courses/reading-progress";
 import { WorkbookForm } from "@/components/courses/workbook-form";
 import { DataSaverToggle } from "@/components/ui/data-saver-toggle";
-import { ArrowLeft, ArrowRight, Check, Download, File, Lock, Play, X } from "@/components/ui/icons";
+import { ArrowLeft, ArrowRight, Check, Download, File, X } from "@/components/ui/icons";
 
 const fileSize = (n: number) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 
@@ -59,6 +61,10 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
   const audio = data.hasAccess ? resources.filter((r) => r.mime.startsWith("audio/")) : [];
   const files = resources.filter((r) => !r.mime.startsWith("audio/"));
   const words = lesson.body ? lesson.body.split(/\s+/).length : 0;
+  // The unit this lesson sits in, shown above the title so a learner always
+  // knows where they are without opening the contents.
+  const unitIndex = data.modules.findIndex((m) => m.lessons.some((l) => l.id === lessonId));
+  const unitLabel = unitIndex >= 0 ? moduleLabel(data.modules[unitIndex].title, unitIndex) : null;
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -67,16 +73,26 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
           computer and walk away with the course still on screen. */}
       <IdleGuard minutes={IDLE_MINUTES} />
       <header className="sticky top-0 z-40 border-b border-line bg-white">
-        <div className="flex h-16 items-center gap-4 px-4 sm:px-6">
+        <div className="flex h-16 items-center gap-3 px-4 sm:px-6">
           <Logo className="hidden h-7 w-auto sm:block" />
           <span className="hidden h-6 w-px bg-line sm:block" />
-          <p className="min-w-0 flex-1 truncate font-display text-lg text-ink">{data.course.title.split(":")[0]}</p>
+          <div className="min-w-0 flex-1">
+            <p className="truncate font-display text-[0.95rem] leading-tight text-reading">{data.course.title.split(":")[0]}</p>
+            <p className="truncate text-xs text-muted">
+              Lesson {idx + 1} of {total}
+              {data.hasAccess ? ` · ${pct}% complete` : ""}
+            </p>
+          </div>
           {data.hasAccess ? (
-            <div className="hidden items-center gap-3 md:flex">
-              <div className="h-2 w-40 overflow-hidden rounded-full bg-mist-200" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Course progress">
-                <div className="h-full rounded-full bg-blue" style={{ width: `${pct}%` }} />
-              </div>
-              <span className="text-sm text-muted">{pct}% complete</span>
+            <div
+              className="hidden h-1.5 w-36 overflow-hidden rounded-full bg-mist-200 md:block"
+              role="progressbar"
+              aria-valuenow={pct}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label="Course progress"
+            >
+              <div className="h-full rounded-full bg-blue" style={{ width: `${pct}%` }} />
             </div>
           ) : null}
           <DataSaverToggle tone="light" className="hidden sm:inline-flex" />
@@ -84,76 +100,61 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
             <X size={20} />
           </Link>
         </div>
+        <ReadingProgress />
       </header>
 
-      <div className="grid flex-1 lg:grid-cols-[340px_1fr]">
-        <nav aria-label="Course lessons" className="order-2 border-r border-line bg-white lg:order-1 lg:max-h-[calc(100dvh-4rem)] lg:overflow-y-auto">
-          {data.modules.map((mod, i) => (
-            <div key={mod.id} className="border-b border-line">
-              <p className="bg-mist px-5 py-3 text-sm font-semibold text-ink">
-                <span className="text-blue">{moduleLabel(mod.title, i).label}.</span> {moduleLabel(mod.title, i).title}
-              </p>
-              <ul>
-                {mod.lessons.map((l) => {
-                  const active = l.id === lessonId;
-                  const isDone = data.completed.has(l.id);
-                  const open = canOpen(l);
-                  return (
-                    <li key={l.id}>
-                      {open ? (
-                        <Link
-                          href={`/learn/${slug}/${l.id}`}
-                          aria-current={active ? "page" : undefined}
-                          className={cn("flex items-start gap-3 px-5 py-3 text-sm transition-colors", active ? "bg-blue-50 text-blue" : "text-ink/85 hover:bg-mist")}
-                        >
-                          <span className={cn("mt-0.5 grid size-5 shrink-0 place-items-center rounded-full", isDone ? "bg-success text-white" : "ring-1 ring-line")}>
-                            {isDone ? <Check size={12} /> : <Play size={10} />}
-                          </span>
-                          <span className="flex-1">{l.title}</span>
-                          {l.durationMinutes ? <span className="text-xs text-muted">{l.durationMinutes}m</span> : null}
-                        </Link>
-                      ) : (
-                        <span className="flex items-start gap-3 px-5 py-3 text-sm text-muted">
-                          <Lock size={16} className="mt-0.5 shrink-0" />
-                          <span className="flex-1">{l.title}</span>
-                        </span>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
-        </nav>
+      <div className="grid flex-1 lg:grid-cols-[320px_1fr]">
+        <CourseContents
+          slug={slug}
+          lessonId={lessonId}
+          units={data.modules.map((mod, i) => ({
+            id: mod.id,
+            label: moduleLabel(mod.title, i).label,
+            title: moduleLabel(mod.title, i).title,
+            lessons: mod.lessons.map((l) => ({
+              id: l.id,
+              title: l.title,
+              minutes: l.durationMinutes ?? null,
+              open: canOpen(l),
+              done: data.completed.has(l.id),
+            })),
+          }))}
+        />
 
-        <main id="main" className="order-1 lg:order-2">
-          <article className="mx-auto max-w-3xl px-5 py-10 sm:px-8">
+        <main id="main" className="bg-mist pb-24 lg:pb-12">
+          <article className="mx-auto max-w-[46rem] px-4 py-8 sm:px-8 sm:py-12">
             {!data.hasAccess ? (
               <p className="mb-6 rounded-xl bg-blue-50 px-4 py-3 text-sm text-blue">
                 You are watching a free preview. <Link href={`/courses/${slug}`} className="font-semibold underline">Enrol</Link> to unlock every lesson.
               </p>
             ) : null}
-            <p className="text-sm text-muted">
-              {lesson.code ? <span className="font-semibold text-blue">{lesson.code}</span> : null}
-              {lesson.code ? " · " : ""}Lesson {idx + 1} of {total}
-            </p>
-            <h1 className="mt-2 text-[clamp(1.9rem,4vw,2.8rem)] leading-tight text-reading">{lesson.title}</h1>
-            {words ? (
-              <p className="mt-3 text-sm text-muted">
-                {Math.max(1, Math.round(words / 200))} min read · text notes use almost no data
+            <div className="rounded-3xl bg-white p-6 ring-1 ring-line sm:p-10">
+              <p className="text-sm font-semibold text-blue">
+                {unitLabel ? `${unitLabel.label} · ${unitLabel.title}` : `Lesson ${idx + 1} of ${total}`}
               </p>
-            ) : null}
+              <h1 className="mt-2.5 font-display text-[clamp(1.75rem,3.4vw,2.4rem)] leading-[1.15] tracking-tight text-reading">{lesson.title}</h1>
 
-            {/* What you should be able to do afterwards, before anything else. */}
-            {lesson.outcome ? (
-              <p className="mt-6 border-l-2 border-blue pl-4 text-reading">
-                <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-blue">Learning outcome</span>
-                <span className="mt-1 block leading-relaxed">{lesson.outcome}</span>
-              </p>
-            ) : null}
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                {lesson.code ? <span className="rounded-full bg-mist px-2.5 py-1 font-mono text-xs font-semibold text-muted">{lesson.code}</span> : null}
+                {words ? <span className="rounded-full bg-mist px-2.5 py-1 text-xs font-semibold text-muted">{Math.max(1, Math.round(words / 200))} min read</span> : null}
+                <span className="rounded-full bg-mist px-2.5 py-1 text-xs font-semibold text-muted">Lesson {idx + 1} of {total}</span>
+              </div>
+
+              {/* What you should be able to do afterwards, before anything else. */}
+              {lesson.outcome ? (
+                <div className="mt-7 rounded-2xl border border-blue/25 bg-blue-50/60 p-5">
+                  <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-blue">
+                    <Check size={15} /> By the end of this lesson
+                  </p>
+                  <p className="mt-2 leading-relaxed text-reading">{lesson.outcome}</p>
+                </div>
+              ) : null}
+
+              {lesson.body ? <div className="prose-ksa prose-lesson mt-9" dangerouslySetInnerHTML={{ __html: markdownToHtml(lesson.body) }} /> : null}
+            </div>
 
             {audio.length ? (
-              <div className="mt-8 space-y-3 rounded-[1.25rem] bg-white p-5 ring-1 ring-line">
+              <div className="mt-5 space-y-3 rounded-3xl bg-white p-6 ring-1 ring-line sm:p-8">
                 <p className="font-semibold text-ink">Listen to this lesson</p>
                 <p className="-mt-2 text-sm text-muted">Audio uses far less data than video. It only starts downloading when you press play.</p>
                 {audio.map((a) => (
@@ -174,18 +175,16 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
               </div>
             ) : null}
 
-            {lesson.body ? <div className="prose-ksa mt-8" dangerouslySetInnerHTML={{ __html: markdownToHtml(lesson.body) }} /> : null}
-
             {/* The example sits between the reading and the question: read the
                 idea, see it done, then try it. The written description lives
                 here too rather than higher up the page, because it describes
                 this video, and on a slow connection it replaces it. */}
             {embed || lesson.videoNote ? (
-              <div className="mt-10 overflow-hidden rounded-2xl border border-line">
-                <h2 className="border-b border-line bg-mist px-5 py-3.5 font-display text-lg text-reading sm:px-6">
+              <div className="mt-5 overflow-hidden rounded-3xl bg-white ring-1 ring-line">
+                <h2 className="border-b border-line px-6 py-4 font-display text-lg text-reading sm:px-8">
                   {embed ? "Watch the example" : "The example, in words"}
                 </h2>
-                <div className="p-5 sm:p-6">
+                <div className="p-6 sm:p-8">
                   {lesson.videoNote ? (
                     <p className="leading-relaxed text-reading">{lesson.videoNote}</p>
                   ) : null}
@@ -223,7 +222,7 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
             ) : null}
 
             {lesson.review ? (
-              <section aria-labelledby="review-title" className="mt-6 rounded-2xl border border-line bg-mist p-6">
+              <section aria-labelledby="review-title" className="mt-5 rounded-3xl bg-white p-6 ring-1 ring-line sm:p-8">
                 <h2 id="review-title" className="font-display text-lg text-reading">
                   Before you move on
                 </h2>
@@ -232,7 +231,7 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
             ) : null}
 
             {files.length && data.hasAccess ? (
-              <div className="mt-10 rounded-[1.25rem] bg-white p-6 ring-1 ring-line">
+              <div className="mt-5 rounded-3xl bg-white p-6 ring-1 ring-line sm:p-8">
                 <p className="font-semibold text-reading">Lesson resources</p>
                 <ul className="mt-4 space-y-2">
                   {files.map((r) => (

@@ -48,8 +48,8 @@ export function WorkbookForm({
   }, [dirty, canSave]);
 
   return (
-    <section aria-labelledby="workbook-title" className="mt-6 overflow-hidden rounded-2xl border border-line bg-white">
-      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line bg-mist px-5 py-4 sm:px-6">
+    <section aria-labelledby="workbook-title" className="mt-5 overflow-hidden rounded-3xl bg-white ring-1 ring-line">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line px-6 py-4 sm:px-8">
         <h2 id="workbook-title" className="font-display text-lg text-reading">
           Develop your own inquiry
         </h2>
@@ -60,7 +60,7 @@ export function WorkbookForm({
         </a>
       </div>
 
-      <form ref={formRef} action={action} onInput={() => setDirty(true)} className="space-y-5 px-5 py-6 sm:px-6">
+      <form ref={formRef} action={action} onInput={() => setDirty(true)} className="space-y-5 p-6 sm:p-8">
         <input type="hidden" name="lessonId" value={lessonId} />
 
         {workbook.fields.map((f) => (

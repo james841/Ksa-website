@@ -307,6 +307,26 @@
     border-color: var(--color-danger);
   }
 
+  /*
+   * The lesson reading column. A step up in size from the rest of the site,
+   * because this is the one place somebody reads for half an hour at a stretch,
+   * and a rule above each heading so a long lesson breaks into visible parts.
+   */
+  .prose-lesson {
+    font-size: 1.0625rem;
+  }
+
+  .prose-lesson h2 {
+    border-top: 1px solid var(--color-line);
+    padding-top: 1.4em;
+  }
+
+  .prose-lesson h2:first-child {
+    border-top: 0;
+    padding-top: 0;
+    margin-top: 0;
+  }
+
   .prose-ksa {
     line-height: 1.75;
     color: var(--color-reading);
