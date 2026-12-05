@@ -12,7 +12,7 @@ import { EnrollButton, NotifyButton, PayButton } from "@/components/courses/cour
 import { formatPrice, paymentsEnabled } from "@/lib/payments/payfast";
 import { JsonLd } from "@/components/seo/json-ld";
 import { markdownToHtml } from "@/lib/email";
-import { Book, Check, Clock, Lock, Play } from "@/components/ui/icons";
+import { Book, Check, Lock, Play } from "@/components/ui/icons";
 import { absoluteUrl, siteUrl, moduleLabel } from "@/lib/utils";
 
 const levelLabel: Record<string, string> = { all: "All levels", beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced" };
@@ -45,7 +45,6 @@ async function CourseDetail({ params }: Pick<PageProps<"/courses/[slug]">, "para
   const { course: c, modules } = data;
   const [main, sub] = c.title.split(/:\s*/);
   const lessonCount = modules.reduce((n, m) => n + m.lessons.length, 0);
-  const minutes = modules.reduce((n, m) => n + m.lessons.reduce((k, l) => k + (l.durationMinutes ?? 0), 0), 0);
   const soon = c.status === "coming_soon";
   // Lesson titles are course material, so they are for people with an account.
   // What each unit leaves you able to do stays public, because that is what
@@ -73,7 +72,6 @@ async function CourseDetail({ params }: Pick<PageProps<"/courses/[slug]">, "para
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/75">{c.summary}</p>
             <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80">
               {lessonCount ? <li className="flex items-center gap-2"><Book size={16} /> {lessonCount} lesson{lessonCount === 1 ? "" : "s"}</li> : null}
-              {c.durationLabel || minutes ? <li className="flex items-center gap-2"><Clock size={16} /> {c.durationLabel ?? `${Math.round(minutes / 6) / 10} hours`}</li> : null}
               {c.instructorName ? <li>Taught by {c.instructorName}</li> : null}
             </ul>
           </div>
@@ -164,7 +162,6 @@ async function CourseDetail({ params }: Pick<PageProps<"/courses/[slug]">, "para
                                   Preview
                                 </Link>
                               ) : null}
-                              {l.durationMinutes ? <span className="w-14 shrink-0 text-right text-sm text-muted">{l.durationMinutes} min</span> : null}
                             </li>
                           ))}
                         </ul>
@@ -222,7 +219,7 @@ async function CourseDetail({ params }: Pick<PageProps<"/courses/[slug]">, "para
             ? {}
             : {
                 isAccessibleForFree: c.priceCents === 0 && c.enrollmentMode === "open",
-                hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: c.durationLabel ?? undefined },
+                hasCourseInstance: { "@type": "CourseInstance", courseMode: "online" },
                 offers:
                   c.priceCents > 0
                     ? { "@type": "Offer", category: "Paid", price: (c.priceCents / 100).toFixed(2), priceCurrency: c.currency }

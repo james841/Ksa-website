@@ -21,7 +21,7 @@ export type ContentsUnit = {
   id: string;
   label: string;
   title: string;
-  lessons: { id: string; title: string; minutes: number | null; open: boolean; done: boolean }[];
+  lessons: { id: string; title: string; open: boolean; done: boolean }[];
 };
 
 export function CourseContents({ units, slug, lessonId }: { units: ContentsUnit[]; slug: string; lessonId: string }) {
@@ -72,7 +72,6 @@ export function CourseContents({ units, slug, lessonId }: { units: ContentsUnit[
                       >
                         <span className={bullet}>{l.done ? <Check size={11} /> : n + 1}</span>
                         <span className="min-w-0 flex-1 leading-snug">{l.title}</span>
-                        {l.minutes ? <span className="shrink-0 text-xs text-muted">{l.minutes}m</span> : null}
                       </Link>
                     ) : (
                       <span className={cn(row, "border-transparent text-muted")}>

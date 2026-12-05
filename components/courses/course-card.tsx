@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Cover } from "@/components/ui/cover";
-import { ArrowRight, Book, Clock } from "@/components/ui/icons";
+import { ArrowRight, Book } from "@/components/ui/icons";
 
 export type CourseListItem = {
   id: string;
@@ -78,11 +78,6 @@ export function CourseCard({ c }: { c: CourseListItem }) {
           {c.lessonCount > 0 ? (
             <span className="flex items-center gap-1.5">
               <Book size={14} /> {c.lessonCount} lesson{c.lessonCount === 1 ? "" : "s"}
-            </span>
-          ) : null}
-          {c.durationLabel ? (
-            <span className="flex items-center gap-1.5">
-              <Clock size={14} /> {c.durationLabel}
             </span>
           ) : null}
           <span className="ml-auto flex items-center gap-1.5 font-semibold text-blue">

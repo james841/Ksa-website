@@ -115,7 +115,6 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
             lessons: mod.lessons.map((l) => ({
               id: l.id,
               title: l.title,
-              minutes: l.durationMinutes ?? null,
               open: canOpen(l),
               done: data.completed.has(l.id),
             })),
@@ -137,7 +136,6 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
 
               <div className="mt-4 flex flex-wrap items-center gap-2">
                 {lesson.code ? <span className="rounded-full bg-mist px-2.5 py-1 font-mono text-xs font-semibold text-muted">{lesson.code}</span> : null}
-                {words ? <span className="rounded-full bg-mist px-2.5 py-1 text-xs font-semibold text-muted">{Math.max(1, Math.round(words / 200))} min read</span> : null}
                 <span className="rounded-full bg-mist px-2.5 py-1 text-xs font-semibold text-muted">Lesson {idx + 1} of {total}</span>
               </div>
 
