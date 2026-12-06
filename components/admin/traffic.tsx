@@ -3,7 +3,7 @@
 import { Children, useEffect, useState } from "react";
 
 /*
- * The live counter, refreshed every fifteen seconds.
+ * The live counter, refreshed every thirty seconds.
  *
  * It starts from numbers the server already worked out, so the panel is correct
  * the instant the page appears and never flashes a zero it has to correct.
@@ -30,7 +30,10 @@ export function LiveVisitors({ initial }: { initial: Live }) {
         // A missed refresh is not worth telling anyone about.
       }
     };
-    const t = setInterval(load, 15_000);
+    // Thirty seconds, not fifteen. An admin leaving this page open all day was
+    // waking a server function 240 times an hour for a number that rarely
+    // changes, which is real money on a plan measured in CPU time.
+    const t = setInterval(load, 30_000);
     document.addEventListener("visibilitychange", load);
     return () => {
       stop = true;

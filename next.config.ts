@@ -80,12 +80,31 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   images: {
-    // AVIF first (smallest), WebP fallback. Next resizes per device automatically.
-    formats: ["image/avif", "image/webp"],
+    /*
+     * Vercel's image optimiser is off.
+     *
+     * On the Hobby plan it allows 5,000 transformations a month, and a
+     * transformation is one image at one width in one format. The settings
+     * below offered sixteen widths in two formats, so a single photograph could
+     * cost thirty-two of them. The allowance ran out, every optimised image
+     * started answering 402 Payment Required, and the site lost its pictures.
+     *
+     * Turning the optimiser off costs little here, because the images are
+     * already small before they are served: admin uploads are re-encoded to
+     * WebP as they are uploaded (a 3MB photo becomes 120-250KB) and the
+     * illustrations in public/images are WebP already. What is left is the
+     * logo, which is a few kilobytes of PNG.
+     *
+     * The width and format lists are kept, trimmed, so that turning the
+     * optimiser back on after a move to a paid plan costs four transformations
+     * an image rather than thirty-two. Drop `unoptimized` to do that.
+     */
+    unoptimized: true,
+    formats: ["image/webp"],
     qualities: [60, 75, 85],
-    deviceSizes: [360, 480, 640, 828, 1080, 1280, 1600, 1920],
-    imageSizes: [48, 64, 96, 128, 200, 256, 320, 400],
-    minimumCacheTTL: 60 * 60 * 24 * 30,
+    deviceSizes: [640, 1080, 1600, 1920],
+    imageSizes: [96, 256],
+    minimumCacheTTL: 60 * 60 * 24 * 365,
     localPatterns: [
       { pathname: "/images/**" },
       { pathname: "/brand/**" },
