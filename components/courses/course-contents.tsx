@@ -44,10 +44,16 @@ export function CourseContents({ units, slug, lessonId }: { units: ContentsUnit[
             <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3.5 hover:bg-mist [&::-webkit-details-marker]:hidden">
               <UnitRing n={i + 1} done={done} total={unit.lessons.length} />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold text-reading">{unit.title}</span>
-                <span className="block text-xs text-muted">
-                  {done} of {unit.lessons.length} done
+                {/* The unit is named before it is described. A bare "1" told a
+                    learner nothing about where they were. */}
+                <span className="block text-[0.7rem] font-bold uppercase tracking-[0.1em] text-blue">
+                  {unit.label}
+                  <span className="font-semibold text-muted">
+                    {" · "}
+                    {done} of {unit.lessons.length} done
+                  </span>
                 </span>
+                <span className="mt-0.5 block truncate text-sm font-semibold text-reading">{unit.title}</span>
               </span>
               <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-4 shrink-0 text-muted transition-transform group-open:rotate-180">
                 <path d="m6 9 6 6 6-6" />
@@ -57,8 +63,15 @@ export function CourseContents({ units, slug, lessonId }: { units: ContentsUnit[
               {unit.lessons.map((l, n) => {
                 const active = l.id === lessonId;
                 const row = "flex items-center gap-3 border-l-[3px] py-2.5 pl-4 pr-4 text-sm transition-colors";
+                /*
+                 * Unit and lesson together: 1.2 is the second lesson of unit one.
+                 * A plain 2 repeated in every unit gave a learner no way to say
+                 * where they were, and "Unit 1 Lesson 2" will not fit a panel
+                 * this narrow, so it is set the way sections are numbered.
+                 */
+                const ref = `${i + 1}.${n + 1}`;
                 const bullet = cn(
-                  "grid size-5 shrink-0 place-items-center rounded-full text-[0.65rem] font-bold",
+                  "grid h-5 shrink-0 place-items-center rounded px-1 text-[0.65rem] font-bold tabular-nums",
                   l.done ? "bg-success text-white" : active ? "bg-blue text-white" : "text-muted ring-1 ring-line",
                 );
                 return (
@@ -70,12 +83,13 @@ export function CourseContents({ units, slug, lessonId }: { units: ContentsUnit[
                         onClick={() => setOpen(false)}
                         className={cn(row, active ? "border-blue bg-blue-50 font-semibold text-blue" : "border-transparent text-reading hover:bg-mist")}
                       >
-                        <span className={bullet}>{l.done ? <Check size={11} /> : n + 1}</span>
+                        <span className={bullet}>{ref}</span>
                         <span className="min-w-0 flex-1 leading-snug">{l.title}</span>
+                        {l.done ? <Check size={14} className="shrink-0 text-success" /> : null}
                       </Link>
                     ) : (
                       <span className={cn(row, "border-transparent text-muted")}>
-                        <span className="grid size-5 shrink-0 place-items-center rounded-full ring-1 ring-line">
+                        <span className="grid h-5 shrink-0 place-items-center gap-1 rounded px-1 ring-1 ring-line">
                           <Lock size={11} />
                         </span>
                         <span className="min-w-0 flex-1 leading-snug">{l.title}</span>
