@@ -203,7 +203,7 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
                 lessonId={lesson.id}
                 practice={lesson.practice}
                 saved={answer?.answer ?? ""}
-                savedChoice={answer?.choice ?? null}
+                savedChoice={answer?.choice ?? null} fields={answer?.fields ?? {}}
                 canSave={Boolean(data.enrollment)}
               />
             ) : null}

@@ -4,6 +4,7 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { saveLessonAnswer } from "@/app/actions/learning";
 import type { LessonPractice } from "@/lib/db/schema";
 import { Check, X } from "@/components/ui/icons";
+import { PracticeActivityBox } from "@/components/courses/practice-activity";
 
 /*
  * "Pause and practise": one question, attempted before moving on.
@@ -25,14 +26,21 @@ export function PracticeBox({
   practice,
   saved,
   savedChoice,
+  fields,
   canSave,
 }: {
   lessonId: string;
   practice: LessonPractice;
   saved: string;
   savedChoice: number | null;
+  fields: Record<string, string>;
   canSave: boolean;
 }) {
+  // A lesson with a staged activity runs that instead of the single question.
+  if (practice.activity?.stages?.length) {
+    return <PracticeActivityBox lessonId={lessonId} activity={practice.activity} saved={fields} canSave={canSave} />;
+  }
+
   const options = practice.options ?? [];
   const hasOptions = options.length > 0;
   const marked = typeof practice.answerIndex === "number";

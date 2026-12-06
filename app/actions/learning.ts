@@ -350,3 +350,52 @@ export async function saveClinicCase(_prev: ActionState | null, fd: FormData): P
 
   return { ok: true, message: "Saved." };
 }
+
+/**
+ * Records one stage of a staged practice activity as the learner checks it.
+ *
+ * Called directly rather than through a form, because the activity has its own
+ * buttons and the learner should never wait on a save to see their feedback.
+ * A failure here is silent on purpose: losing a saved stage is a smaller harm
+ * than an error message over the explanation they are reading.
+ */
+export async function saveActivityProgress({ lessonId, step, chosen }: { lessonId: string; step: number; chosen: number[] }) {
+  const user = await getCurrentUser();
+  if (!user) return { ok: false };
+
+  const [lesson] = await db
+    .select({ id: schema.lessons.id, courseId: schema.lessons.courseId, practice: schema.lessons.practice })
+    .from(schema.lessons)
+    .where(eq(schema.lessons.id, lessonId))
+    .limit(1);
+  const stages = lesson?.practice?.activity?.stages?.length ?? 0;
+  // Only a stage this lesson actually has, and only real option numbers.
+  if (!lesson || step < 0 || step >= stages) return { ok: false };
+  const options = lesson.practice?.activity?.stages[step]?.options.length ?? 0;
+  const picks = [...new Set(chosen)].filter((n) => Number.isInteger(n) && n >= 0 && n < options).slice(0, options);
+
+  const [enrolled] = await db
+    .select({ id: schema.enrollments.id })
+    .from(schema.enrollments)
+    .where(and(eq(schema.enrollments.courseId, lesson.courseId), eq(schema.enrollments.userId, user.id)))
+    .limit(1);
+  if (!enrolled) return { ok: false };
+
+  const [row] = await db
+    .select({ fields: schema.lessonAnswers.fields })
+    .from(schema.lessonAnswers)
+    .where(and(eq(schema.lessonAnswers.lessonId, lessonId), eq(schema.lessonAnswers.userId, user.id)))
+    .limit(1);
+
+  const fields = { ...(row?.fields ?? {}), [`activity.${step}`]: JSON.stringify(picks) };
+
+  await db
+    .insert(schema.lessonAnswers)
+    .values({ userId: user.id, lessonId, courseId: lesson.courseId, fields })
+    .onConflictDoUpdate({
+      target: [schema.lessonAnswers.userId, schema.lessonAnswers.lessonId],
+      set: { fields, updatedAt: new Date() },
+    });
+
+  return { ok: true };
+}

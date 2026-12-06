@@ -20,6 +20,8 @@ export function Tracker() {
   const viewId = useRef<string | null>(null);
   // Set when the effect runs, not while rendering.
   const openedAt = useRef(0);
+  // Whether this view's time has already been reported.
+  const reported = useRef(false);
 
   useEffect(() => {
     // The first page of the visit has the real referrer; later ones would report
@@ -35,6 +37,7 @@ export function Tracker() {
     let cancelled = false;
     openedAt.current = Date.now();
     viewId.current = null;
+    reported.current = false;
 
     void fetch("/api/track", {
       method: "POST",
@@ -48,10 +51,23 @@ export function Tracker() {
       })
       .catch(() => {});
 
+    /*
+     * How long they stayed, sent once.
+     *
+     * This used to fire on every tab switch as well as on leaving, so one page
+     * could report its time over and over. Each one is a server call, which on
+     * a plan billed by processor time is a bill for the same fact repeatedly.
+     *
+     * Views shorter than a few seconds are not reported at all: the number is
+     * meaningless at that length, and these are the most common views there
+     * are, so skipping them removes most of the traffic for none of the
+     * meaning.
+     */
     const close = () => {
-      if (!viewId.current) return;
+      if (!viewId.current || reported.current) return;
       const seconds = Math.round((Date.now() - openedAt.current) / 1000);
-      if (seconds < 1) return;
+      if (seconds < 3) return;
+      reported.current = true;
       navigator.sendBeacon?.("/api/track", new Blob([JSON.stringify({ id: viewId.current, seconds })], { type: "application/json" }));
     };
     const onHide = () => {

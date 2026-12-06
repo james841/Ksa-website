@@ -86,7 +86,211 @@
           "body": "## Read and understand\n\nIdeas may begin in curiosity, observation, frustration, social or institutional concerns, reading, and professional or personal experience. These sources overlap. A recurring complaint may create curiosity; reading may help you notice a familiar practice differently.\n\nRecord what you noticed before explaining it. Personal experience establishes a starting concern, not how common a condition is or what caused it.\n\n*Keep a short journal if you need more time to develop possibilities.*\n\n## Collect beginnings without demanding a finished project\n\nAn idea can enter through several routes at once. An experience may create frustration, prompt curiosity and send you to the literature. A theoretical argument may make a familiar practice look puzzling. These beginnings do not need to fit a single category before you can explore them.\n\nKeep a journal entry concrete. Record what you encountered, where it came from, what it made you wonder and your immediate interpretation. Then add another possible interpretation. For a reading-based entry, retain enough reference detail to find the passage again. For an observation, record the situation without implying that a small personal experience represents an entire population.\n\n## Keep the prompt separate from the evidence claim\n\nIn the fictional example, Amara repeatedly notices apparently low attendance at support activities. This prompts a question. The observation alone does not show how widespread the pattern is, why students make their decisions or whether a particular intervention would work. Her later investigation must distinguish those claims.\n\nIn another discipline, the starting point could be an unexplained material response, competing readings of a text or a tension between concepts. What unites these examples is an unresolved question, not a requirement that every project begin with a failing organisation. Capture possibilities now and investigate their support as the course develops.",
           "practice": {
             "question": "Six sources: curiosity; observation; frustration; social or institutional concerns; reading; professional or personal experience. Sources can overlap.\n\nClassify these beginnings using one or more of the six sources:\n\n1. Workshop attendance repeatedly appears low.\n\n2. An article raises a question about belonging.\n\n3. A workplace process repeatedly frustrates you.\n\n4. A community concern attracts your attention.\n\n5. A personal transition leaves unanswered questions.\n\n6. You keep wondering why two people respond differently to the same\nmessage.",
-            "explanation": "Suggested matches: 1 observation; 2 reading and curiosity; 3 frustration and experience; 4 social concern; 5 experience and curiosity; 6 curiosity. Other combinations can be reasonable. The important distinction is between what prompted the idea and what evidence would later support an argument."
+            "explanation": "Suggested matches: 1 observation; 2 reading and curiosity; 3 frustration and experience; 4 social concern; 5 experience and curiosity; 6 curiosity. Other combinations can be reasonable. The important distinction is between what prompted the idea and what evidence would later support an argument.",
+            "activity": {
+              "title": "Where did the idea begin?",
+              "intro": "Six sources: curiosity; observation; frustration; social or institutional concerns; reading; professional or personal experience. Sources can overlap. Work through six beginnings and name what prompted each one.",
+              "minutes": "4-5 min",
+              "correctHeading": "That matches the suggested reading",
+              "otherHeading": "Worth a second look",
+              "strongerHeading": "The suggested sources",
+              "checkLabel": "Check my thinking",
+              "continueLabel": "Next beginning",
+              "finishLabel": "See what this shows",
+              "stages": [
+                {
+                  "label": "1",
+                  "title": "Beginning 1",
+                  "scenario": "Workshop attendance repeatedly appears low.",
+                  "question": "Which source or sources are evident in this situation?",
+                  "hint": "Select one or more options.",
+                  "multiple": true,
+                  "explanation": "Other combinations can be reasonable. The important distinction is between what prompted the idea and what evidence would later support an argument.",
+                  "options": [
+                    {
+                      "text": "Curiosity"
+                    },
+                    {
+                      "text": "Observation",
+                      "correct": true
+                    },
+                    {
+                      "text": "Frustration"
+                    },
+                    {
+                      "text": "Social or institutional concerns"
+                    },
+                    {
+                      "text": "Reading"
+                    },
+                    {
+                      "text": "Professional or personal experience"
+                    }
+                  ]
+                },
+                {
+                  "label": "2",
+                  "title": "Beginning 2",
+                  "scenario": "An article raises a question about belonging.",
+                  "question": "Which source or sources are evident in this situation?",
+                  "hint": "Select one or more options.",
+                  "multiple": true,
+                  "explanation": "Other combinations can be reasonable. The important distinction is between what prompted the idea and what evidence would later support an argument.",
+                  "options": [
+                    {
+                      "text": "Curiosity",
+                      "correct": true
+                    },
+                    {
+                      "text": "Observation"
+                    },
+                    {
+                      "text": "Frustration"
+                    },
+                    {
+                      "text": "Social or institutional concerns"
+                    },
+                    {
+                      "text": "Reading",
+                      "correct": true
+                    },
+                    {
+                      "text": "Professional or personal experience"
+                    }
+                  ]
+                },
+                {
+                  "label": "3",
+                  "title": "Beginning 3",
+                  "scenario": "A workplace process repeatedly frustrates you.",
+                  "question": "Which source or sources are evident in this situation?",
+                  "hint": "Select one or more options.",
+                  "multiple": true,
+                  "explanation": "Other combinations can be reasonable. The important distinction is between what prompted the idea and what evidence would later support an argument.",
+                  "options": [
+                    {
+                      "text": "Curiosity"
+                    },
+                    {
+                      "text": "Observation"
+                    },
+                    {
+                      "text": "Frustration",
+                      "correct": true
+                    },
+                    {
+                      "text": "Social or institutional concerns"
+                    },
+                    {
+                      "text": "Reading"
+                    },
+                    {
+                      "text": "Professional or personal experience",
+                      "correct": true
+                    }
+                  ]
+                },
+                {
+                  "label": "4",
+                  "title": "Beginning 4",
+                  "scenario": "A community concern attracts your attention.",
+                  "question": "Which source or sources are evident in this situation?",
+                  "hint": "Select one or more options.",
+                  "multiple": true,
+                  "explanation": "Other combinations can be reasonable. The important distinction is between what prompted the idea and what evidence would later support an argument.",
+                  "options": [
+                    {
+                      "text": "Curiosity"
+                    },
+                    {
+                      "text": "Observation"
+                    },
+                    {
+                      "text": "Frustration"
+                    },
+                    {
+                      "text": "Social or institutional concerns",
+                      "correct": true
+                    },
+                    {
+                      "text": "Reading"
+                    },
+                    {
+                      "text": "Professional or personal experience"
+                    }
+                  ]
+                },
+                {
+                  "label": "5",
+                  "title": "Beginning 5",
+                  "scenario": "A personal transition leaves unanswered questions.",
+                  "question": "Which source or sources are evident in this situation?",
+                  "hint": "Select one or more options.",
+                  "multiple": true,
+                  "explanation": "Other combinations can be reasonable. The important distinction is between what prompted the idea and what evidence would later support an argument.",
+                  "options": [
+                    {
+                      "text": "Curiosity",
+                      "correct": true
+                    },
+                    {
+                      "text": "Observation"
+                    },
+                    {
+                      "text": "Frustration"
+                    },
+                    {
+                      "text": "Social or institutional concerns"
+                    },
+                    {
+                      "text": "Reading"
+                    },
+                    {
+                      "text": "Professional or personal experience",
+                      "correct": true
+                    }
+                  ]
+                },
+                {
+                  "label": "6",
+                  "title": "Beginning 6",
+                  "scenario": "You keep wondering why two people respond differently to the same message.",
+                  "question": "Which source or sources are evident in this situation?",
+                  "hint": "Select one or more options.",
+                  "multiple": true,
+                  "explanation": "Other combinations can be reasonable. The important distinction is between what prompted the idea and what evidence would later support an argument.",
+                  "options": [
+                    {
+                      "text": "Curiosity",
+                      "correct": true
+                    },
+                    {
+                      "text": "Observation"
+                    },
+                    {
+                      "text": "Frustration"
+                    },
+                    {
+                      "text": "Social or institutional concerns"
+                    },
+                    {
+                      "text": "Reading"
+                    },
+                    {
+                      "text": "Professional or personal experience"
+                    }
+                  ]
+                }
+              ],
+              "completion": {
+                "heading": "All six classified",
+                "subheading": "What this exercise shows",
+                "takeawayHeading": "Your key takeaway",
+                "takeaway": "Ideas rarely come from one place. What matters is telling apart what prompted the idea from the evidence that would later support an argument about it.",
+                "transition": "Now record your own interest discovery journal in the \"Develop your own inquiry\" section.",
+                "restartLabel": "Practise again"
+              }
+            }
           },
           "applyTask": "Save at least one journal entry. Record what you noticed or read, the source of the interest, what it made you wonder, your immediate assumption and another possible interpretation. Add further entries as your exploration develops.",
           "review": "",
@@ -119,7 +323,105 @@
               "Copy a recent title."
             ],
             "explanation": "B is best. Popularity neither validates nor disqualifies an interest. The next step is to develop a reasoned interest and remain open to evidence. Copying a title bypasses that thinking.",
-            "answerIndex": 1
+            "answerIndex": 1,
+            "activity": {
+              "title": "Will the interest survive the research journey?",
+              "intro": "A popular topic can attract your attention. But can it sustain your curiosity? Explore three situations to find out.",
+              "minutes": "3-4 min",
+              "correctHeading": "A sustainable research mindset",
+              "otherHeading": "Think beyond the immediate attraction",
+              "strongerHeading": "A stronger approach",
+              "checkLabel": "Check my thinking",
+              "continueLabel": "Continue the stress test",
+              "finishLabel": "Discover the key takeaway",
+              "stages": [
+                {
+                  "label": "Motivation",
+                  "title": "Beyond popularity",
+                  "scenario": "A postgraduate student chooses artificial intelligence as a research interest because it is attracting considerable academic attention.",
+                  "question": "Which next step would help the student develop a more sustainable research interest?",
+                  "options": [
+                    {
+                      "text": "Identify the most frequently published AI research topics.",
+                      "feedback": "Popular topics can provide inspiration, but popularity alone may not sustain engagement throughout a research project."
+                    },
+                    {
+                      "text": "Identify a specific issue involving AI that they genuinely want to understand.",
+                      "correct": true,
+                      "feedback": "A fashionable subject can become a meaningful research interest when it is connected to a specific issue the researcher genuinely wants to understand."
+                    },
+                    {
+                      "text": "Choose an AI topic that is likely to attract publication opportunities.",
+                      "feedback": "Publication opportunities are worth considering, but they do not replace a genuine intellectual reason for pursuing an inquiry."
+                    }
+                  ]
+                },
+                {
+                  "label": "Open-mindedness",
+                  "title": "When your assumptions are challenged",
+                  "scenario": "The student decides to investigate whether AI improves postgraduate research productivity. However, preliminary reading suggests that AI may sometimes undermine independent thinking.",
+                  "question": "Which response demonstrates a stronger research disposition?",
+                  "options": [
+                    {
+                      "text": "Focus on evidence that demonstrates the benefits of AI.",
+                      "feedback": "Selecting only supportive evidence risks confirmation bias. Research requires openness to evidence that challenges your expectations."
+                    },
+                    {
+                      "text": "Change the topic to avoid contradictory findings.",
+                      "feedback": "Contradictory evidence is not necessarily a reason to abandon an interest. It may reveal a more interesting research problem."
+                    },
+                    {
+                      "text": "Explore why the effects of AI may differ, even if the findings challenge the original assumption.",
+                      "correct": true,
+                      "feedback": "Genuine intellectual curiosity involves wanting to understand what is happening, rather than simply proving what you already believe."
+                    }
+                  ]
+                },
+                {
+                  "label": "Persistence",
+                  "title": "Beyond the initial excitement",
+                  "scenario": "Several months into the research process, the initial excitement surrounding AI begins to fade. The student still has substantial reading, analysis and writing to complete.",
+                  "question": "Which motivation is most likely to sustain the student's engagement?",
+                  "options": [
+                    {
+                      "text": "A continuing desire to understand an unresolved research question.",
+                      "correct": true,
+                      "feedback": "A meaningful unresolved question can provide intellectual motivation even when the research process becomes demanding."
+                    },
+                    {
+                      "text": "The expectation that AI will remain a fashionable research subject.",
+                      "feedback": "Research trends can change. Depending primarily on popularity makes sustained engagement more difficult."
+                    },
+                    {
+                      "text": "The amount of time already invested in the topic.",
+                      "feedback": "Previous investment may encourage persistence, but it does not necessarily indicate that the research interest remains meaningful."
+                    }
+                  ]
+                }
+              ],
+              "completion": {
+                "heading": "Stress test completed!",
+                "subheading": "Three questions worth asking yourself",
+                "cards": [
+                  {
+                    "label": "Motivation",
+                    "text": "Would I still care about this issue if it stopped being popular?"
+                  },
+                  {
+                    "label": "Open-mindedness",
+                    "text": "Would I still investigate it if my assumptions proved wrong?"
+                  },
+                  {
+                    "label": "Persistence",
+                    "text": "Is there something here I genuinely want to understand, even when the research becomes demanding?"
+                  }
+                ],
+                "takeawayHeading": "Your key takeaway",
+                "takeaway": "Popularity may introduce you to a topic. Genuine curiosity gives you a reason to keep investigating it.",
+                "transition": "Now apply these three questions to your own potential research interests in the \"Develop your own inquiry\" section.",
+                "restartLabel": "Practise again"
+              }
+            }
           },
           "applyTask": "Record three interests, one provisional selection, why it matters to you, what you want to understand and an assumption you are prepared to reconsider. If you are still exploring, record that status and a concrete next action.",
           "review": "Complete the separate Unit 1 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Then continue to U02L01.",

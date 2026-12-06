@@ -387,6 +387,65 @@ export type LessonClinic = {
   }[];
 };
 
+/**
+ * A staged practice activity: one situation at a time, each answered before the
+ * next appears, ending on a short summary.
+ *
+ * The single question it replaces asked for one judgement and was over. Working
+ * through three or six situations in sequence is the same idea applied under
+ * changing conditions, which is what the course is actually teaching.
+ *
+ * Every label and every piece of feedback is content, not code, so an activity
+ * can be rewritten without touching the component.
+ */
+export type PracticeOption = {
+  text: string;
+  /** Marked as a preferred answer. Several may be preferred in a pick-many stage. */
+  correct?: boolean;
+  /** What to say when this one is chosen. */
+  feedback?: string;
+};
+
+export type PracticeStage = {
+  /** Shown in the progress indicator, e.g. "Motivation". */
+  label: string;
+  title: string;
+  /** The situation, set apart from the question. */
+  scenario?: string;
+  question: string;
+  /** "Select one or more options." and the like. */
+  hint?: string;
+  /** Checkboxes rather than one choice. */
+  multiple?: boolean;
+  options: PracticeOption[];
+  /** Said after checking, whatever was chosen. */
+  explanation?: string;
+};
+
+export type PracticeActivity = {
+  title: string;
+  intro?: string;
+  /** "3-4 minutes", shown beside the title. */
+  minutes?: string;
+  stages: PracticeStage[];
+  /** Headings for the two kinds of answer, and for the better one. */
+  correctHeading: string;
+  otherHeading: string;
+  strongerHeading?: string;
+  checkLabel?: string;
+  continueLabel?: string;
+  finishLabel?: string;
+  completion: {
+    heading: string;
+    subheading?: string;
+    cards?: { label: string; text: string }[];
+    takeawayHeading?: string;
+    takeaway?: string;
+    transition?: string;
+    restartLabel?: string;
+  };
+};
+
 export type LessonPractice = {
   question: string;
   options?: string[];
@@ -394,6 +453,8 @@ export type LessonPractice = {
   task?: string;
   answerIndex?: number;
   explanation?: string;
+  /** When present, the lesson runs this instead of the single question. */
+  activity?: PracticeActivity;
 };
 
 export const lessons = pgTable(

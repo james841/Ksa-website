@@ -1,0 +1,306 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { PracticeActivity as Activity, PracticeStage } from "@/lib/db/schema";
+import { saveActivityProgress } from "@/app/actions/learning";
+import { ArrowRight, Check, X } from "@/components/ui/icons";
+
+/*
+ * A staged practice activity: one situation at a time, answered before the next
+ * appears, ending on a short summary.
+ *
+ * Nothing is scored and nothing is locked. A learner who picks the other answer
+ * sees why, then sees the better one, and moves on. The point is the thinking,
+ * not a mark, so there is no total and no way to fail.
+ *
+ * Progress is saved as each stage is checked, so closing the tab halfway
+ * through does not throw the work away.
+ */
+export function PracticeActivityBox({
+  lessonId,
+  activity,
+  saved,
+  canSave,
+}: {
+  lessonId: string;
+  activity: Activity;
+  saved: Record<string, string>;
+  canSave: boolean;
+}) {
+  const total = activity.stages.length;
+  const restore = () => {
+    const picks: number[][] = [];
+    for (let i = 0; i < total; i++) {
+      const raw = saved[`activity.${i}`];
+      if (!raw) break;
+      try {
+        const parsed = JSON.parse(raw) as number[];
+        picks.push(Array.isArray(parsed) ? parsed : []);
+      } catch {
+        break;
+      }
+    }
+    return picks;
+  };
+
+  const done = restore();
+  const [step, setStep] = useState(Math.min(done.length, total));
+  const [chosen, setChosen] = useState<number[]>([]);
+  const [checked, setChecked] = useState(false);
+  const feedbackRef = useRef<HTMLDivElement>(null);
+
+  const stage: PracticeStage | undefined = activity.stages[step];
+  const finished = step >= total;
+
+  // Moving the focus to the feedback is what makes this usable without a mouse,
+  // and it stops a screen reader announcing nothing after "Check my thinking".
+  useEffect(() => {
+    if (checked) feedbackRef.current?.focus();
+  }, [checked]);
+
+  const toggle = (i: number) => {
+    if (checked) return;
+    setChosen((prev) => (stage?.multiple ? (prev.includes(i) ? prev.filter((x) => x !== i) : [...prev, i].sort((a, b) => a - b)) : [i]));
+  };
+
+  const check = () => {
+    setChecked(true);
+    if (canSave) void saveActivityProgress({ lessonId, step, chosen });
+  };
+
+  const next = useCallback(() => {
+    setStep((s) => s + 1);
+    setChosen([]);
+    setChecked(false);
+  }, []);
+
+  const restart = () => {
+    setStep(0);
+    setChosen([]);
+    setChecked(false);
+  };
+
+  return (
+    <section aria-labelledby="activity-title" className="mt-5 overflow-hidden rounded-3xl bg-white ring-1 ring-line">
+      <div className="border-b border-line px-6 py-5 sm:px-8">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted">Pause and practise</p>
+          {activity.minutes ? <p className="text-xs text-muted">{activity.minutes}</p> : null}
+        </div>
+        <h2 id="activity-title" className="mt-1.5 font-display text-xl leading-snug text-reading">
+          {activity.title}
+        </h2>
+        {activity.intro ? <p className="mt-2 max-w-prose leading-relaxed text-muted">{activity.intro}</p> : null}
+
+        <Steps stages={activity.stages} step={step} />
+      </div>
+
+      {finished ? (
+        <Completion activity={activity} onRestart={restart} />
+      ) : stage ? (
+        <div className="px-6 py-6 sm:px-8">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted">
+            Test {step + 1} of {total}
+          </p>
+          <h3 className="mt-1 font-display text-lg text-reading">{stage.title}</h3>
+
+          {stage.scenario ? (
+            <div className="mt-3 rounded-2xl border border-line bg-mist px-5 py-4">
+              <p className="leading-relaxed text-reading">{stage.scenario}</p>
+            </div>
+          ) : null}
+
+          <fieldset className="mt-5">
+            <legend className="font-semibold text-reading">{stage.question}</legend>
+            {stage.hint ? <p className="mt-1 text-sm text-muted">{stage.hint}</p> : null}
+
+            <ul className="mt-3 space-y-2.5">
+              {stage.options.map((opt, i) => {
+                const picked = chosen.includes(i);
+                const preferred = Boolean(opt.correct);
+                const tone = !checked
+                  ? picked
+                    ? "border-blue bg-blue-50 ring-1 ring-blue"
+                    : "border-line bg-white hover:border-blue/45 hover:bg-blue-50/40"
+                  : preferred
+                    ? "border-success bg-[#edf7f1]"
+                    : picked
+                      ? "border-[#e0b4b4] bg-[#fdf5f5]"
+                      : "border-line opacity-55";
+                return (
+                  <li key={i}>
+                    <label
+                      className={`flex cursor-pointer items-start gap-3.5 rounded-xl border p-3.5 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue ${tone}`}
+                    >
+                      <input
+                        type={stage.multiple ? "checkbox" : "radio"}
+                        name={`stage-${step}`}
+                        className="sr-only"
+                        checked={picked}
+                        disabled={checked}
+                        onChange={() => toggle(i)}
+                      />
+                      <span
+                        aria-hidden
+                        className={`mt-px grid size-6 shrink-0 place-items-center border text-xs font-bold transition-colors ${
+                          stage.multiple ? "rounded-md" : "rounded-full"
+                        } ${
+                          checked && preferred
+                            ? "border-success bg-success text-white"
+                            : checked && picked
+                              ? "border-[#c0362c] bg-[#c0362c] text-white"
+                              : picked
+                                ? "border-blue bg-blue text-white"
+                                : "border-line bg-white"
+                        }`}
+                      >
+                        {checked && preferred ? <Check size={13} /> : checked && picked ? <X size={13} /> : picked ? <Check size={13} /> : null}
+                      </span>
+                      <span className="flex-1 leading-relaxed text-reading">{opt.text}</span>
+                    </label>
+                  </li>
+                );
+              })}
+            </ul>
+          </fieldset>
+
+          {!checked ? (
+            <button type="button" onClick={check} disabled={chosen.length === 0} className="btn btn-dark mt-5 disabled:opacity-40">
+              {activity.checkLabel ?? "Check my thinking"}
+            </button>
+          ) : (
+            <Feedback ref={feedbackRef} activity={activity} stage={stage} chosen={chosen} onNext={next} last={step === total - 1} />
+          )}
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+/** The labelled progress indicator across the top. */
+function Steps({ stages, step }: { stages: PracticeStage[]; step: number }) {
+  return (
+    <ol className="mt-5 flex gap-2">
+      {stages.map((s, i) => {
+        const state = i < step ? "done" : i === step ? "now" : "todo";
+        return (
+          <li key={i} className="min-w-0 flex-1">
+            <div className={`h-1 rounded-full ${state === "todo" ? "bg-mist-200" : "bg-blue"}`} />
+            <p className={`mt-1.5 truncate text-xs ${state === "now" ? "font-bold text-blue" : state === "done" ? "text-muted" : "text-muted/70"}`}>{s.label}</p>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/**
+ * What to say about the answer.
+ *
+ * A preferred answer gets its own feedback. Any other answer gets its feedback
+ * first and then the preferred one underneath, so the learner reads why theirs
+ * fell short before reading what works better.
+ */
+function Feedback({
+  ref,
+  activity,
+  stage,
+  chosen,
+  onNext,
+  last,
+}: {
+  ref: React.Ref<HTMLDivElement>;
+  activity: Activity;
+  stage: PracticeStage;
+  chosen: number[];
+  onNext: () => void;
+  last: boolean;
+}) {
+  const preferred = stage.options.map((o, i) => (o.correct ? i : -1)).filter((i) => i >= 0);
+  const exact = preferred.length > 0 && preferred.length === chosen.length && preferred.every((i) => chosen.includes(i));
+  const mine = chosen.map((i) => stage.options[i]?.feedback).filter(Boolean) as string[];
+  const better = preferred.map((i) => stage.options[i]?.feedback).filter(Boolean) as string[];
+
+  return (
+    <div ref={ref} tabIndex={-1} className="mt-5 scroll-mt-24 focus:outline-none">
+      <div className={`rounded-2xl p-5 ${exact ? "bg-[#edf7f1]" : "bg-blue-50"}`}>
+        <p className="font-display font-bold text-reading">{exact ? activity.correctHeading : activity.otherHeading}</p>
+        {mine.length ? (
+          <div className="mt-2 space-y-2">
+            {mine.map((t, i) => (
+              <p key={i} className="leading-relaxed text-reading">
+                {t}
+              </p>
+            ))}
+          </div>
+        ) : null}
+
+        {!exact && better.length ? (
+          <div className="mt-4 border-t border-black/10 pt-3">
+            <p className="text-xs font-bold uppercase tracking-[0.1em] text-muted">{activity.strongerHeading ?? "A stronger approach"}</p>
+            {better.map((t, i) => (
+              <p key={i} className="mt-1 leading-relaxed text-reading">
+                {t}
+              </p>
+            ))}
+          </div>
+        ) : null}
+
+        {/* For a pick-many stage the preferred set is named outright, because
+            "two of these three" is not obvious from the colours alone. */}
+        {!exact && !better.length && preferred.length ? (
+          <div className="mt-4 border-t border-black/10 pt-3">
+            <p className="text-xs font-bold uppercase tracking-[0.1em] text-muted">{activity.strongerHeading ?? "A stronger approach"}</p>
+            <p className="mt-1 leading-relaxed text-reading">{preferred.map((i) => stage.options[i]?.text).join(", ")}.</p>
+          </div>
+        ) : null}
+
+        {stage.explanation ? <p className="mt-3 text-sm leading-relaxed text-muted">{stage.explanation}</p> : null}
+      </div>
+
+      <button type="button" onClick={onNext} className="btn btn-primary mt-4">
+        {last ? (activity.finishLabel ?? "See the key takeaway") : (activity.continueLabel ?? "Continue")}
+        <ArrowRight size={16} />
+      </button>
+    </div>
+  );
+}
+
+function Completion({ activity, onRestart }: { activity: Activity; onRestart: () => void }) {
+  const c = activity.completion;
+  return (
+    <div className="px-6 py-7 sm:px-8">
+      <p className="font-display text-xl text-reading">{c.heading}</p>
+      {c.subheading ? <p className="mt-1 text-muted">{c.subheading}</p> : null}
+
+      {c.cards?.length ? (
+        <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+          {c.cards.map((card, i) => (
+            <li key={i} className="rounded-2xl border border-line p-5">
+              <p className="text-xs font-bold uppercase tracking-[0.1em] text-blue">{card.label}</p>
+              <p className="mt-2 leading-relaxed text-reading">{card.text}</p>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      {c.takeaway ? (
+        <div className="mt-5 rounded-2xl bg-blue-50 p-5">
+          <p className="text-xs font-bold uppercase tracking-[0.1em] text-blue">{c.takeawayHeading ?? "Your key takeaway"}</p>
+          <p className="mt-1.5 leading-relaxed text-reading">{c.takeaway}</p>
+        </div>
+      ) : null}
+
+      {c.transition ? <p className="mt-5 leading-relaxed text-muted">{c.transition}</p> : null}
+
+      <div className="mt-5 flex flex-wrap gap-3">
+        <a href="#workbook-title" className="btn btn-primary">
+          Develop your own inquiry
+        </a>
+        <button type="button" onClick={onRestart} className="btn btn-ghost">
+          {c.restartLabel ?? "Practise again"}
+        </button>
+      </div>
+    </div>
+  );
+}
