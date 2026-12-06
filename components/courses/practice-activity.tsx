@@ -92,20 +92,30 @@ export function PracticeActivityBox({
         </h2>
         {activity.intro ? <p className="mt-2 max-w-prose leading-relaxed text-muted">{activity.intro}</p> : null}
 
-        <Steps stages={activity.stages} step={step} />
+        {/* Where you are and how far through, above the bar rather than buried
+            in the question below it. */}
+        <div className="mt-5 flex items-baseline justify-between gap-4 text-xs">
+          <span className="font-semibold text-reading">
+            {finished ? "Completed" : `${activity.stageWord ?? "Test"} ${step + 1} of ${total}`}
+          </span>
+          <span className="text-muted">{Math.round((Math.min(step, total) / total) * 100)}% completed</span>
+        </div>
+        {total > 1 ? <Steps stages={activity.stages} step={step} /> : null}
       </div>
 
       {finished ? (
         <Completion activity={activity} onRestart={restart} />
       ) : stage ? (
         <div className="px-6 py-6 sm:px-8">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted">
-            Test {step + 1} of {total}
-          </p>
-          <h3 className="mt-1 font-display text-lg text-reading">{stage.title}</h3>
+          <h3 className="font-display text-lg text-reading">{stage.title}</h3>
 
           {stage.scenario ? (
             <div className="mt-3 rounded-2xl border border-line bg-mist px-5 py-4">
+              {stage.scenarioLabel ? (
+                <p className="mb-1.5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-blue">
+                  <Cap size={14} /> {stage.scenarioLabel}
+                </p>
+              ) : null}
               <p className="leading-relaxed text-reading">{stage.scenario}</p>
             </div>
           ) : null}
@@ -177,10 +187,20 @@ export function PracticeActivityBox({
   );
 }
 
+/** A mortarboard, for the "research situation" eyebrow. */
+function Cap({ size = 14 }: { size?: number }) {
+  return (
+    <svg aria-hidden width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M22 9 12 5 2 9l10 4 10-4Z" />
+      <path d="M6 11v5c0 1 2.5 2.5 6 2.5s6-1.5 6-2.5v-5" />
+    </svg>
+  );
+}
+
 /** The labelled progress indicator across the top. */
 function Steps({ stages, step }: { stages: PracticeStage[]; step: number }) {
   return (
-    <ol className="mt-5 flex gap-2">
+    <ol className="mt-2 flex gap-2">
       {stages.map((s, i) => {
         const state = i < step ? "done" : i === step ? "now" : "todo";
         return (

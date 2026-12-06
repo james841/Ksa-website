@@ -412,6 +412,8 @@ export type PracticeStage = {
   title: string;
   /** The situation, set apart from the question. */
   scenario?: string;
+  /** An eyebrow over the situation card, e.g. "The research situation". */
+  scenarioLabel?: string;
   question: string;
   /** "Select one or more options." and the like. */
   hint?: string;
@@ -425,6 +427,8 @@ export type PracticeStage = {
 export type PracticeActivity = {
   title: string;
   intro?: string;
+  /** What one stage is called: "Decision", "Test", "Beginning". */
+  stageWord?: string;
   /** "3-4 minutes", shown beside the title. */
   minutes?: string;
   stages: PracticeStage[];

@@ -1,6 +1,5 @@
 {
   "_note": "Staged practice activities, keyed by lesson code. Loaded by npm run course:import. U01L03 is the client's Research Interest Stress Test, transcribed from their brief. U01L02 turns their six-situation classification into one situation at a time; the suggested sources are the client's own, from their lesson feedback.",
-
   "U01L03": {
     "title": "Will the interest survive the research journey?",
     "intro": "A popular topic can attract your attention. But can it sustain your curiosity? Explore three situations to find out.",
@@ -80,17 +79,26 @@
       "heading": "Stress test completed!",
       "subheading": "Three questions worth asking yourself",
       "cards": [
-        { "label": "Motivation", "text": "Would I still care about this issue if it stopped being popular?" },
-        { "label": "Open-mindedness", "text": "Would I still investigate it if my assumptions proved wrong?" },
-        { "label": "Persistence", "text": "Is there something here I genuinely want to understand, even when the research becomes demanding?" }
+        {
+          "label": "Motivation",
+          "text": "Would I still care about this issue if it stopped being popular?"
+        },
+        {
+          "label": "Open-mindedness",
+          "text": "Would I still investigate it if my assumptions proved wrong?"
+        },
+        {
+          "label": "Persistence",
+          "text": "Is there something here I genuinely want to understand, even when the research becomes demanding?"
+        }
       ],
       "takeawayHeading": "Your key takeaway",
       "takeaway": "Popularity may introduce you to a topic. Genuine curiosity gives you a reason to keep investigating it.",
       "transition": "Now apply these three questions to your own potential research interests in the \"Develop your own inquiry\" section.",
       "restartLabel": "Practise again"
-    }
+    },
+    "stageWord": "Test"
   },
-
   "U01L02": {
     "title": "Where did the idea begin?",
     "intro": "Six sources: curiosity; observation; frustration; social or institutional concerns; reading; professional or personal experience. Sources can overlap. Work through six beginnings and name what prompted each one.",
@@ -111,12 +119,25 @@
         "multiple": true,
         "explanation": "Other combinations can be reasonable. The important distinction is between what prompted the idea and what evidence would later support an argument.",
         "options": [
-          { "text": "Curiosity" },
-          { "text": "Observation", "correct": true },
-          { "text": "Frustration" },
-          { "text": "Social or institutional concerns" },
-          { "text": "Reading" },
-          { "text": "Professional or personal experience" }
+          {
+            "text": "Curiosity"
+          },
+          {
+            "text": "Observation",
+            "correct": true
+          },
+          {
+            "text": "Frustration"
+          },
+          {
+            "text": "Social or institutional concerns"
+          },
+          {
+            "text": "Reading"
+          },
+          {
+            "text": "Professional or personal experience"
+          }
         ]
       },
       {
@@ -128,12 +149,26 @@
         "multiple": true,
         "explanation": "Other combinations can be reasonable. The important distinction is between what prompted the idea and what evidence would later support an argument.",
         "options": [
-          { "text": "Curiosity", "correct": true },
-          { "text": "Observation" },
-          { "text": "Frustration" },
-          { "text": "Social or institutional concerns" },
-          { "text": "Reading", "correct": true },
-          { "text": "Professional or personal experience" }
+          {
+            "text": "Curiosity",
+            "correct": true
+          },
+          {
+            "text": "Observation"
+          },
+          {
+            "text": "Frustration"
+          },
+          {
+            "text": "Social or institutional concerns"
+          },
+          {
+            "text": "Reading",
+            "correct": true
+          },
+          {
+            "text": "Professional or personal experience"
+          }
         ]
       },
       {
@@ -145,12 +180,26 @@
         "multiple": true,
         "explanation": "Other combinations can be reasonable. The important distinction is between what prompted the idea and what evidence would later support an argument.",
         "options": [
-          { "text": "Curiosity" },
-          { "text": "Observation" },
-          { "text": "Frustration", "correct": true },
-          { "text": "Social or institutional concerns" },
-          { "text": "Reading" },
-          { "text": "Professional or personal experience", "correct": true }
+          {
+            "text": "Curiosity"
+          },
+          {
+            "text": "Observation"
+          },
+          {
+            "text": "Frustration",
+            "correct": true
+          },
+          {
+            "text": "Social or institutional concerns"
+          },
+          {
+            "text": "Reading"
+          },
+          {
+            "text": "Professional or personal experience",
+            "correct": true
+          }
         ]
       },
       {
@@ -162,12 +211,25 @@
         "multiple": true,
         "explanation": "Other combinations can be reasonable. The important distinction is between what prompted the idea and what evidence would later support an argument.",
         "options": [
-          { "text": "Curiosity" },
-          { "text": "Observation" },
-          { "text": "Frustration" },
-          { "text": "Social or institutional concerns", "correct": true },
-          { "text": "Reading" },
-          { "text": "Professional or personal experience" }
+          {
+            "text": "Curiosity"
+          },
+          {
+            "text": "Observation"
+          },
+          {
+            "text": "Frustration"
+          },
+          {
+            "text": "Social or institutional concerns",
+            "correct": true
+          },
+          {
+            "text": "Reading"
+          },
+          {
+            "text": "Professional or personal experience"
+          }
         ]
       },
       {
@@ -179,12 +241,26 @@
         "multiple": true,
         "explanation": "Other combinations can be reasonable. The important distinction is between what prompted the idea and what evidence would later support an argument.",
         "options": [
-          { "text": "Curiosity", "correct": true },
-          { "text": "Observation" },
-          { "text": "Frustration" },
-          { "text": "Social or institutional concerns" },
-          { "text": "Reading" },
-          { "text": "Professional or personal experience", "correct": true }
+          {
+            "text": "Curiosity",
+            "correct": true
+          },
+          {
+            "text": "Observation"
+          },
+          {
+            "text": "Frustration"
+          },
+          {
+            "text": "Social or institutional concerns"
+          },
+          {
+            "text": "Reading"
+          },
+          {
+            "text": "Professional or personal experience",
+            "correct": true
+          }
         ]
       },
       {
@@ -196,12 +272,25 @@
         "multiple": true,
         "explanation": "Other combinations can be reasonable. The important distinction is between what prompted the idea and what evidence would later support an argument.",
         "options": [
-          { "text": "Curiosity", "correct": true },
-          { "text": "Observation" },
-          { "text": "Frustration" },
-          { "text": "Social or institutional concerns" },
-          { "text": "Reading" },
-          { "text": "Professional or personal experience" }
+          {
+            "text": "Curiosity",
+            "correct": true
+          },
+          {
+            "text": "Observation"
+          },
+          {
+            "text": "Frustration"
+          },
+          {
+            "text": "Social or institutional concerns"
+          },
+          {
+            "text": "Reading"
+          },
+          {
+            "text": "Professional or personal experience"
+          }
         ]
       }
     ],
@@ -211,6 +300,257 @@
       "takeawayHeading": "Your key takeaway",
       "takeaway": "Ideas rarely come from one place. What matters is telling apart what prompted the idea from the evidence that would later support an argument about it.",
       "transition": "Now record your own interest discovery journal in the \"Develop your own inquiry\" section.",
+      "restartLabel": "Practise again"
+    },
+    "stageWord": "Beginning"
+  },
+  "U01L01": {
+    "title": "What makes a topic doctoral-worthy?",
+    "intro": "Put yourself in the position of a research adviser.",
+    "stageWord": "Decision",
+    "correctHeading": "Sound research judgement",
+    "otherHeading": "Reconsider your reasoning",
+    "strongerHeading": "The stronger decision",
+    "checkLabel": "Check my reasoning",
+    "continueLabel": "Explore the next decision",
+    "finishLabel": "Complete practice",
+    "stages": [
+      {
+        "label": "Decision 1",
+        "title": "What would you advise?",
+        "scenarioLabel": "The research situation",
+        "scenario": "A prospective PhD student proposes studying employee motivation in one organisation. A colleague suggests including five organisations to make the study doctoral-level. Another suggests adding 'developing a model' to the title.",
+        "question": "What should the student do before deciding whether the topic is suitable for a PhD?",
+        "options": [
+          {
+            "text": "Expand the study to five organisations to demonstrate sufficient scope.",
+            "feedback": "Increasing the number of organisations may increase the workload and scope, but it does not automatically strengthen the intellectual contribution."
+          },
+          {
+            "text": "Examine the programme expectations and clarify the intended original contribution.",
+            "correct": true,
+            "feedback": "A topic should be evaluated against the programme expectations, the intended original contribution and the research needed to support that contribution."
+          },
+          {
+            "text": "Commit to developing a model to demonstrate doctoral-level originality.",
+            "feedback": "Developing a model is one possible form of contribution. Adding it to a title does not establish originality or doctoral suitability."
+          }
+        ]
+      },
+      {
+        "label": "Decision 2",
+        "title": "Look beyond the size of the study",
+        "scenarioLabel": "The research situation",
+        "scenario": "The student decides to retain one organisation but proposes investigating an inadequately understood process that could extend existing theoretical understanding.",
+        "question": "Can this still be suitable for a PhD?",
+        "options": [
+          {
+            "text": "No. A doctoral study must involve multiple organisations.",
+            "feedback": "The number of research sites does not independently determine whether a study meets doctoral expectations."
+          },
+          {
+            "text": "Yes. It is automatically suitable because the student intends to extend theory.",
+            "feedback": "An intention to extend theory is promising, but the contribution must be justified and supported by a rigorous research design."
+          },
+          {
+            "text": "Potentially. Suitability depends on the originality, depth, feasibility and programme expectations.",
+            "correct": true,
+            "feedback": "A focused study can make a meaningful original contribution. Its suitability depends on what it seeks to contribute and whether the proposed research can credibly support that contribution."
+          }
+        ]
+      }
+    ],
+    "completion": {
+      "heading": "Practice completed!",
+      "cards": [
+        {
+          "label": "More research sites",
+          "text": "Not necessarily greater intellectual depth."
+        },
+        {
+          "label": "Developing a model",
+          "text": "Not automatically an original contribution."
+        },
+        {
+          "label": "A focused research topic",
+          "text": "Not necessarily unsuitable for a PhD."
+        }
+      ],
+      "takeawayHeading": "The key principle",
+      "takeaway": "Doctoral suitability is determined by the nature, originality and depth of the intended contribution, the research required to support it, and the expectations of the programme, not simply by the size or wording of the topic.",
+      "restartLabel": "Practise again"
+    }
+  },
+  "U02L01": {
+    "title": "What kind of statement is this?",
+    "intro": "The same situation can produce several different kinds of statement. Sort six of them, one at a time, and notice when you move from describing to explaining.",
+    "stageWord": "Statement",
+    "correctHeading": "That is the category",
+    "otherHeading": "Worth a second look",
+    "strongerHeading": "The suggested category",
+    "checkLabel": "Check my thinking",
+    "continueLabel": "Next statement",
+    "finishLabel": "See what this shows",
+    "stages": [
+      {
+        "label": "1",
+        "title": "Statement 1",
+        "scenarioLabel": "From Amara's case",
+        "scenario": "Attendance records in our example show low participation.",
+        "question": "Which kind of statement is this?",
+        "options": [
+          {
+            "text": "Observed condition",
+            "correct": true,
+            "feedback": "An observation still needs credible support. The records describe an apparent condition, not a cause."
+          },
+          {
+            "text": "Proposed explanation"
+          },
+          {
+            "text": "Possible consequence"
+          },
+          {
+            "text": "Preferred intervention"
+          }
+        ]
+      },
+      {
+        "label": "2",
+        "title": "Statement 2",
+        "scenarioLabel": "From Amara's case",
+        "scenario": "Students may not know the timetable.",
+        "question": "Which kind of statement is this?",
+        "options": [
+          {
+            "text": "Observed condition"
+          },
+          {
+            "text": "Proposed explanation",
+            "correct": true,
+            "feedback": "A possible explanation should remain labelled as possible until evidence supports it."
+          },
+          {
+            "text": "Possible consequence"
+          },
+          {
+            "text": "Preferred intervention"
+          }
+        ]
+      },
+      {
+        "label": "3",
+        "title": "Statement 3",
+        "scenarioLabel": "From Amara's case",
+        "scenario": "Low participation may delay help.",
+        "question": "Which kind of statement is this?",
+        "options": [
+          {
+            "text": "Observed condition"
+          },
+          {
+            "text": "Proposed explanation"
+          },
+          {
+            "text": "Possible consequence",
+            "correct": true,
+            "feedback": "This proposes what may follow, which is a consequence rather than a description of what is happening."
+          },
+          {
+            "text": "Preferred intervention"
+          }
+        ]
+      },
+      {
+        "label": "4",
+        "title": "Statement 4",
+        "scenarioLabel": "From Amara's case",
+        "scenario": "The university should add evening workshops.",
+        "question": "Which kind of statement is this?",
+        "options": [
+          {
+            "text": "Observed condition"
+          },
+          {
+            "text": "Proposed explanation"
+          },
+          {
+            "text": "Possible consequence"
+          },
+          {
+            "text": "Preferred intervention",
+            "correct": true,
+            "feedback": "A call for workshops assumes an intervention before the circumstances are understood."
+          }
+        ]
+      },
+      {
+        "label": "5",
+        "title": "Statement 5",
+        "scenarioLabel": "From Amara's case",
+        "scenario": "Students are lazy.",
+        "question": "Which kind of statement is this?",
+        "options": [
+          {
+            "text": "Observed condition"
+          },
+          {
+            "text": "Proposed explanation",
+            "correct": true,
+            "feedback": "This is an explanation, but an unsupported one: it adds blame without establishing the cause."
+          },
+          {
+            "text": "Possible consequence"
+          },
+          {
+            "text": "Preferred intervention"
+          }
+        ]
+      },
+      {
+        "label": "6",
+        "title": "Statement 6",
+        "scenarioLabel": "From Amara's case",
+        "scenario": "Reported academic difficulties continue despite available support.",
+        "question": "Which kind of statement is this?",
+        "options": [
+          {
+            "text": "Observed condition",
+            "correct": true,
+            "feedback": "Like the attendance records, this describes an apparent condition in the case."
+          },
+          {
+            "text": "Proposed explanation"
+          },
+          {
+            "text": "Possible consequence"
+          },
+          {
+            "text": "Preferred intervention"
+          }
+        ]
+      }
+    ],
+    "completion": {
+      "heading": "All six sorted",
+      "subheading": "What this exercise shows",
+      "cards": [
+        {
+          "label": "Condition",
+          "text": "Describes what appears to be happening."
+        },
+        {
+          "label": "Explanation",
+          "text": "Proposes why it occurs."
+        },
+        {
+          "label": "Consequence and intervention",
+          "text": "Propose what may follow, and what to do about it."
+        }
+      ],
+      "takeawayHeading": "Your key takeaway",
+      "takeaway": "Moving between these without noticing adds claims the available evidence may not support. Evidence belongs with the condition; uncertainty belongs in the inquiry.",
+      "transition": "Now write your own problem statement in the \"Develop your own inquiry\" section.",
       "restartLabel": "Practise again"
     }
   }

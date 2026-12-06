@@ -29,7 +29,84 @@
               "Add \"developing a model\" to the title."
             ],
             "explanation": "B is best. Suitability depends on the contribution and the work needed to support it. More sites may add workload without adding intellectual depth. A model is one possible contribution, not a compulsory doctoral product.",
-            "answerIndex": 1
+            "answerIndex": 1,
+            "activity": {
+              "title": "What makes a topic doctoral-worthy?",
+              "intro": "Put yourself in the position of a research adviser.",
+              "stageWord": "Decision",
+              "correctHeading": "Sound research judgement",
+              "otherHeading": "Reconsider your reasoning",
+              "strongerHeading": "The stronger decision",
+              "checkLabel": "Check my reasoning",
+              "continueLabel": "Explore the next decision",
+              "finishLabel": "Complete practice",
+              "stages": [
+                {
+                  "label": "Decision 1",
+                  "title": "What would you advise?",
+                  "scenarioLabel": "The research situation",
+                  "scenario": "A prospective PhD student proposes studying employee motivation in one organisation. A colleague suggests including five organisations to make the study doctoral-level. Another suggests adding 'developing a model' to the title.",
+                  "question": "What should the student do before deciding whether the topic is suitable for a PhD?",
+                  "options": [
+                    {
+                      "text": "Expand the study to five organisations to demonstrate sufficient scope.",
+                      "feedback": "Increasing the number of organisations may increase the workload and scope, but it does not automatically strengthen the intellectual contribution."
+                    },
+                    {
+                      "text": "Examine the programme expectations and clarify the intended original contribution.",
+                      "correct": true,
+                      "feedback": "A topic should be evaluated against the programme expectations, the intended original contribution and the research needed to support that contribution."
+                    },
+                    {
+                      "text": "Commit to developing a model to demonstrate doctoral-level originality.",
+                      "feedback": "Developing a model is one possible form of contribution. Adding it to a title does not establish originality or doctoral suitability."
+                    }
+                  ]
+                },
+                {
+                  "label": "Decision 2",
+                  "title": "Look beyond the size of the study",
+                  "scenarioLabel": "The research situation",
+                  "scenario": "The student decides to retain one organisation but proposes investigating an inadequately understood process that could extend existing theoretical understanding.",
+                  "question": "Can this still be suitable for a PhD?",
+                  "options": [
+                    {
+                      "text": "No. A doctoral study must involve multiple organisations.",
+                      "feedback": "The number of research sites does not independently determine whether a study meets doctoral expectations."
+                    },
+                    {
+                      "text": "Yes. It is automatically suitable because the student intends to extend theory.",
+                      "feedback": "An intention to extend theory is promising, but the contribution must be justified and supported by a rigorous research design."
+                    },
+                    {
+                      "text": "Potentially. Suitability depends on the originality, depth, feasibility and programme expectations.",
+                      "correct": true,
+                      "feedback": "A focused study can make a meaningful original contribution. Its suitability depends on what it seeks to contribute and whether the proposed research can credibly support that contribution."
+                    }
+                  ]
+                }
+              ],
+              "completion": {
+                "heading": "Practice completed!",
+                "cards": [
+                  {
+                    "label": "More research sites",
+                    "text": "Not necessarily greater intellectual depth."
+                  },
+                  {
+                    "label": "Developing a model",
+                    "text": "Not automatically an original contribution."
+                  },
+                  {
+                    "label": "A focused research topic",
+                    "text": "Not necessarily unsuitable for a PhD."
+                  }
+                ],
+                "takeawayHeading": "The key principle",
+                "takeaway": "Doctoral suitability is determined by the nature, originality and depth of the intended contribution, the research required to support it, and the expectations of the programme, not simply by the size or wording of the topic.",
+                "restartLabel": "Practise again"
+              }
+            }
           },
           "applyTask": "Record your qualification, discipline, starting stage, available study time and programme requirements. Mark unverified requirements as \"To check.\" If you already have a title, preserve it as your starting version before making changes.",
           "review": "",
@@ -289,7 +366,8 @@
                 "takeaway": "Ideas rarely come from one place. What matters is telling apart what prompted the idea from the evidence that would later support an argument about it.",
                 "transition": "Now record your own interest discovery journal in the \"Develop your own inquiry\" section.",
                 "restartLabel": "Practise again"
-              }
+              },
+              "stageWord": "Beginning"
             }
           },
           "applyTask": "Save at least one journal entry. Record what you noticed or read, the source of the interest, what it made you wonder, your immediate assumption and another possible interpretation. Add further entries as your exploration develops.",
@@ -420,7 +498,8 @@
                 "takeaway": "Popularity may introduce you to a topic. Genuine curiosity gives you a reason to keep investigating it.",
                 "transition": "Now apply these three questions to your own potential research interests in the \"Develop your own inquiry\" section.",
                 "restartLabel": "Practise again"
-              }
+              },
+              "stageWord": "Test"
             }
           },
           "applyTask": "Record three interests, one provisional selection, why it matters to you, what you want to understand and an assumption you are prepared to reconsider. If you are still exploring, record that status and a concrete next action.",
@@ -522,7 +601,180 @@
           "body": "## Read and understand\n\n- An observation describes an apparent condition.\n\n- An explanation proposes why it occurs.\n\n- A consequence describes what may follow, and an intervention proposes what to do.\n\nThese statements serve different purposes.\n\n- A claim that students are lazy adds blame without establishing the cause.\n\n- A call for more workshops assumes an intervention before the circumstances are understood.\n\nEvidence should accompany the apparent condition; uncertainty belongs in the inquiry. The practice case is fictional.\n\n## Identify what kind of statement you are making\n\nThe same situation can generate several different statements.\n\n- A condition describes what appears to be happening.\n\n- An explanation proposes why.\n\n- A consequence proposes what may follow.\n\n- An intervention proposes a response.\n\nMoving between them without noticing adds claims that the available evidence may not support.\n\nIn Amara's fictional case, attendance records support a description of low participation. They do not reveal every student's motivation.\n\n- A claim about inconvenient scheduling would require a different basis.\n\n- A claim that changing the schedule would improve participation adds a further question about the proposed response.\n\n## Make uncertainty investigable\n\nBlaming a group can conceal an explanation inside the problem statement. Terms that imply unwillingness, ignorance, or failure need examination rather than acceptance as neutral descriptions. Ask what you actually know about the pattern and what you are inferring.\n\nSeparate the support for an observation from the support for a proposed explanation. A record may document participation, while another source explores how participants understand the service. Each has a different role. In your own inquiry, identify the uncertainty between the condition and your first interpretation. That uncertainty can help you decide what kind of evidence to seek next.",
           "practice": {
             "question": "Sort six statements:\n\n1. Attendance records in our example show low participation.\n\n2. Students may not know the timetable.\n\n3. Low participation may delay help.\n\n4. The university should add evening workshops.\n\n5. Students are lazy.\n\n6. Reported academic difficulties continue despite available support.\n\nCategories: observed condition; proposed explanation; possible consequence; preferred intervention. Explain one choice.",
-            "explanation": "1 and 6 describe conditions in the case; 2 proposes an explanation; 3 proposes a consequence; 4 prescribes an intervention; 5 is an unsupported explanation with blame. An observation still needs credible support. A possible explanation should remain labelled as possible."
+            "explanation": "1 and 6 describe conditions in the case; 2 proposes an explanation; 3 proposes a consequence; 4 prescribes an intervention; 5 is an unsupported explanation with blame. An observation still needs credible support. A possible explanation should remain labelled as possible.",
+            "activity": {
+              "title": "What kind of statement is this?",
+              "intro": "The same situation can produce several different kinds of statement. Sort six of them, one at a time, and notice when you move from describing to explaining.",
+              "stageWord": "Statement",
+              "correctHeading": "That is the category",
+              "otherHeading": "Worth a second look",
+              "strongerHeading": "The suggested category",
+              "checkLabel": "Check my thinking",
+              "continueLabel": "Next statement",
+              "finishLabel": "See what this shows",
+              "stages": [
+                {
+                  "label": "1",
+                  "title": "Statement 1",
+                  "scenarioLabel": "From Amara's case",
+                  "scenario": "Attendance records in our example show low participation.",
+                  "question": "Which kind of statement is this?",
+                  "options": [
+                    {
+                      "text": "Observed condition",
+                      "correct": true,
+                      "feedback": "An observation still needs credible support. The records describe an apparent condition, not a cause."
+                    },
+                    {
+                      "text": "Proposed explanation"
+                    },
+                    {
+                      "text": "Possible consequence"
+                    },
+                    {
+                      "text": "Preferred intervention"
+                    }
+                  ]
+                },
+                {
+                  "label": "2",
+                  "title": "Statement 2",
+                  "scenarioLabel": "From Amara's case",
+                  "scenario": "Students may not know the timetable.",
+                  "question": "Which kind of statement is this?",
+                  "options": [
+                    {
+                      "text": "Observed condition"
+                    },
+                    {
+                      "text": "Proposed explanation",
+                      "correct": true,
+                      "feedback": "A possible explanation should remain labelled as possible until evidence supports it."
+                    },
+                    {
+                      "text": "Possible consequence"
+                    },
+                    {
+                      "text": "Preferred intervention"
+                    }
+                  ]
+                },
+                {
+                  "label": "3",
+                  "title": "Statement 3",
+                  "scenarioLabel": "From Amara's case",
+                  "scenario": "Low participation may delay help.",
+                  "question": "Which kind of statement is this?",
+                  "options": [
+                    {
+                      "text": "Observed condition"
+                    },
+                    {
+                      "text": "Proposed explanation"
+                    },
+                    {
+                      "text": "Possible consequence",
+                      "correct": true,
+                      "feedback": "This proposes what may follow, which is a consequence rather than a description of what is happening."
+                    },
+                    {
+                      "text": "Preferred intervention"
+                    }
+                  ]
+                },
+                {
+                  "label": "4",
+                  "title": "Statement 4",
+                  "scenarioLabel": "From Amara's case",
+                  "scenario": "The university should add evening workshops.",
+                  "question": "Which kind of statement is this?",
+                  "options": [
+                    {
+                      "text": "Observed condition"
+                    },
+                    {
+                      "text": "Proposed explanation"
+                    },
+                    {
+                      "text": "Possible consequence"
+                    },
+                    {
+                      "text": "Preferred intervention",
+                      "correct": true,
+                      "feedback": "A call for workshops assumes an intervention before the circumstances are understood."
+                    }
+                  ]
+                },
+                {
+                  "label": "5",
+                  "title": "Statement 5",
+                  "scenarioLabel": "From Amara's case",
+                  "scenario": "Students are lazy.",
+                  "question": "Which kind of statement is this?",
+                  "options": [
+                    {
+                      "text": "Observed condition"
+                    },
+                    {
+                      "text": "Proposed explanation",
+                      "correct": true,
+                      "feedback": "This is an explanation, but an unsupported one: it adds blame without establishing the cause."
+                    },
+                    {
+                      "text": "Possible consequence"
+                    },
+                    {
+                      "text": "Preferred intervention"
+                    }
+                  ]
+                },
+                {
+                  "label": "6",
+                  "title": "Statement 6",
+                  "scenarioLabel": "From Amara's case",
+                  "scenario": "Reported academic difficulties continue despite available support.",
+                  "question": "Which kind of statement is this?",
+                  "options": [
+                    {
+                      "text": "Observed condition",
+                      "correct": true,
+                      "feedback": "Like the attendance records, this describes an apparent condition in the case."
+                    },
+                    {
+                      "text": "Proposed explanation"
+                    },
+                    {
+                      "text": "Possible consequence"
+                    },
+                    {
+                      "text": "Preferred intervention"
+                    }
+                  ]
+                }
+              ],
+              "completion": {
+                "heading": "All six sorted",
+                "subheading": "What this exercise shows",
+                "cards": [
+                  {
+                    "label": "Condition",
+                    "text": "Describes what appears to be happening."
+                  },
+                  {
+                    "label": "Explanation",
+                    "text": "Proposes why it occurs."
+                  },
+                  {
+                    "label": "Consequence and intervention",
+                    "text": "Propose what may follow, and what to do about it."
+                  }
+                ],
+                "takeawayHeading": "Your key takeaway",
+                "takeaway": "Moving between these without noticing adds claims the available evidence may not support. Evidence belongs with the condition; uncertainty belongs in the inquiry.",
+                "transition": "Now write your own problem statement in the \"Develop your own inquiry\" section.",
+                "restartLabel": "Practise again"
+              }
+            }
           },
           "applyTask": "Reopen your selected interest. Describe the apparent condition, record the evidence or indication, identify what remains uncertain and question your immediate explanation. Save a preliminary research concern in one or two sentences.",
           "review": "",
