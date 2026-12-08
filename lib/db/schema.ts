@@ -409,7 +409,12 @@ export type PracticeOption = {
 export type PracticeStage = {
   /** Shown in the progress indicator, e.g. "Motivation". */
   label: string;
-  title: string;
+  /*
+   * A heading above the situation. Left out on a one-stage activity, where
+   * the activity's own title is already the heading and a second one only
+   * says the same thing twice.
+   */
+  title?: string;
   /** The situation, set apart from the question. */
   scenario?: string;
   /** An eyebrow over the situation card, e.g. "The research situation". */
@@ -419,6 +424,15 @@ export type PracticeStage = {
   hint?: string;
   /** Checkboxes rather than one choice. */
   multiple?: boolean;
+  /*
+   * Some decisions have no single right answer: persist, adapt or reconsider
+   * are all defensible, and the course says so. An open stage marks none of
+   * its options preferred, so the learner is shown the reasoning to weigh
+   * their choice against instead of being told they got it wrong.
+   */
+  open?: boolean;
+  /** Several answers are each acceptable on their own, not as a set. */
+  anyCorrect?: boolean;
   options: PracticeOption[];
   /** Said after checking, whatever was chosen. */
   explanation?: string;
@@ -436,6 +450,8 @@ export type PracticeActivity = {
   correctHeading: string;
   otherHeading: string;
   strongerHeading?: string;
+  /** Heading used on an open stage, where no answer is the right one. */
+  openHeading?: string;
   checkLabel?: string;
   continueLabel?: string;
   finishLabel?: string;

@@ -93,13 +93,16 @@ export function PracticeActivityBox({
         {activity.intro ? <p className="mt-2 max-w-prose leading-relaxed text-muted">{activity.intro}</p> : null}
 
         {/* Where you are and how far through, above the bar rather than buried
-            in the question below it. */}
-        <div className="mt-5 flex items-baseline justify-between gap-4 text-xs">
-          <span className="font-semibold text-reading">
-            {finished ? "Completed" : `${activity.stageWord ?? "Test"} ${step + 1} of ${total}`}
-          </span>
-          <span className="text-muted">{Math.round((Math.min(step, total) / total) * 100)}% completed</span>
-        </div>
+            in the question below it. A single-stage activity has no progress
+            worth reporting until it is finished, so it says nothing. */}
+        {total > 1 || finished ? (
+          <div className="mt-5 flex items-baseline justify-between gap-4 text-xs">
+            <span className="font-semibold text-reading">
+              {finished ? "Completed" : `${activity.stageWord ?? "Test"} ${step + 1} of ${total}`}
+            </span>
+            <span className="text-muted">{Math.round((Math.min(step, total) / total) * 100)}% completed</span>
+          </div>
+        ) : null}
         {total > 1 ? <Steps stages={activity.stages} step={step} /> : null}
       </div>
 
@@ -107,31 +110,37 @@ export function PracticeActivityBox({
         <Completion activity={activity} onRestart={restart} />
       ) : stage ? (
         <div className="px-6 py-6 sm:px-8">
-          <h3 className="font-display text-lg text-reading">{stage.title}</h3>
+          {stage.title ? <h3 className="font-display text-lg text-reading">{stage.title}</h3> : null}
 
           {stage.scenario ? (
-            <div className="mt-3 rounded-2xl border border-line bg-mist px-5 py-4">
+            <div className={`rounded-2xl border border-line bg-mist px-5 py-4 ${stage.title ? "mt-3" : ""}`}>
               {stage.scenarioLabel ? (
                 <p className="mb-1.5 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-blue">
                   <Cap size={14} /> {stage.scenarioLabel}
                 </p>
               ) : null}
-              <p className="leading-relaxed text-reading">{stage.scenario}</p>
+              {/* pre-line so a situation written as two lines, such as two
+                  titles to compare, stays two lines. */}
+              <p className="whitespace-pre-line leading-relaxed text-reading">{stage.scenario}</p>
             </div>
           ) : null}
 
-          <fieldset className="mt-5">
+          <fieldset className={stage.title || stage.scenario ? "mt-5" : ""}>
             <legend className="font-semibold text-reading">{stage.question}</legend>
             {stage.hint ? <p className="mt-1 text-sm text-muted">{stage.hint}</p> : null}
 
             <ul className="mt-3 space-y-2.5">
               {stage.options.map((opt, i) => {
                 const picked = chosen.includes(i);
-                const preferred = Boolean(opt.correct);
-                const tone = !checked
+                // On an open stage no answer is the preferred one, so the
+                // choice stays marked in blue rather than turning green or red.
+                const preferred = !stage.open && Boolean(opt.correct);
+                const tone = !checked || (checked && stage.open)
                   ? picked
                     ? "border-blue bg-blue-50 ring-1 ring-blue"
-                    : "border-line bg-white hover:border-blue/45 hover:bg-blue-50/40"
+                    : checked
+                      ? "border-line opacity-55"
+                      : "border-line bg-white hover:border-blue/45 hover:bg-blue-50/40"
                   : preferred
                     ? "border-success bg-[#edf7f1]"
                     : picked
@@ -157,14 +166,14 @@ export function PracticeActivityBox({
                         } ${
                           checked && preferred
                             ? "border-success bg-success text-white"
-                            : checked && picked
+                            : checked && picked && !stage.open
                               ? "border-[#c0362c] bg-[#c0362c] text-white"
                               : picked
                                 ? "border-blue bg-blue text-white"
                                 : "border-line bg-white"
                         }`}
                       >
-                        {checked && preferred ? <Check size={13} /> : checked && picked ? <X size={13} /> : picked ? <Check size={13} /> : null}
+                        {checked && preferred ? <Check size={13} /> : checked && picked && !stage.open ? <X size={13} /> : picked ? <Check size={13} /> : null}
                       </span>
                       <span className="flex-1 leading-relaxed text-reading">{opt.text}</span>
                     </label>
@@ -197,16 +206,25 @@ function Cap({ size = 14 }: { size?: number }) {
   );
 }
 
-/** The labelled progress indicator across the top. */
+/*
+ * The progress indicator across the top. Past six stages the labels are
+ * dropped: eight truncated words in a row say less than eight plain segments,
+ * and on a phone there is no room for them at all.
+ */
 function Steps({ stages, step }: { stages: PracticeStage[]; step: number }) {
+  const labelled = stages.length <= 6;
   return (
-    <ol className="mt-2 flex gap-2">
+    <ol className={`flex gap-2 ${labelled ? "mt-2" : "mt-2.5"}`}>
       {stages.map((s, i) => {
         const state = i < step ? "done" : i === step ? "now" : "todo";
         return (
           <li key={i} className="min-w-0 flex-1">
             <div className={`h-1 rounded-full ${state === "todo" ? "bg-mist-200" : "bg-blue"}`} />
-            <p className={`mt-1.5 truncate text-xs ${state === "now" ? "font-bold text-blue" : state === "done" ? "text-muted" : "text-muted/70"}`}>{s.label}</p>
+            {/* On a phone the labels truncate to three letters and say
+                nothing, so below sm only the segments show. */}
+            {labelled ? (
+              <p className={`mt-1.5 hidden truncate text-xs sm:block ${state === "now" ? "font-bold text-blue" : state === "done" ? "text-muted" : "text-muted/70"}`}>{s.label}</p>
+            ) : null}
           </li>
         );
       })}
@@ -236,15 +254,26 @@ function Feedback({
   onNext: () => void;
   last: boolean;
 }) {
-  const preferred = stage.options.map((o, i) => (o.correct ? i : -1)).filter((i) => i >= 0);
-  const exact = preferred.length > 0 && preferred.length === chosen.length && preferred.every((i) => chosen.includes(i));
+  const preferred = stage.open ? [] : stage.options.map((o, i) => (o.correct ? i : -1)).filter((i) => i >= 0);
+  /*
+   * Three ways a stage can be judged. An open stage judges nothing. A stage
+   * where several answers each stand on their own is sound if every pick is
+   * one of them. Otherwise the chosen set has to be the preferred set.
+   */
+  const sound = stage.open
+    ? false
+    : stage.anyCorrect
+      ? chosen.length > 0 && chosen.every((i) => stage.options[i]?.correct)
+      : preferred.length > 0 && preferred.length === chosen.length && preferred.every((i) => chosen.includes(i));
   const mine = chosen.map((i) => stage.options[i]?.feedback).filter(Boolean) as string[];
-  const better = preferred.map((i) => stage.options[i]?.feedback).filter(Boolean) as string[];
+  const better = sound ? [] : preferred.filter((i) => !chosen.includes(i)).map((i) => stage.options[i]?.feedback).filter(Boolean) as string[];
 
   return (
     <div ref={ref} tabIndex={-1} className="mt-5 scroll-mt-24 focus:outline-none">
-      <div className={`rounded-2xl p-5 ${exact ? "bg-[#edf7f1]" : "bg-blue-50"}`}>
-        <p className="font-display font-bold text-reading">{exact ? activity.correctHeading : activity.otherHeading}</p>
+      <div className={`rounded-2xl p-5 ${sound ? "bg-[#edf7f1]" : "bg-blue-50"}`}>
+        <p className="font-display font-bold text-reading">
+          {stage.open ? (activity.openHeading ?? "Your reasoning") : sound ? activity.correctHeading : activity.otherHeading}
+        </p>
         {mine.length ? (
           <div className="mt-2 space-y-2">
             {mine.map((t, i) => (
@@ -255,7 +284,7 @@ function Feedback({
           </div>
         ) : null}
 
-        {!exact && better.length ? (
+        {better.length ? (
           <div className="mt-4 border-t border-black/10 pt-3">
             <p className="text-xs font-bold uppercase tracking-[0.1em] text-muted">{activity.strongerHeading ?? "A stronger approach"}</p>
             {better.map((t, i) => (
@@ -268,7 +297,7 @@ function Feedback({
 
         {/* For a pick-many stage the preferred set is named outright, because
             "two of these three" is not obvious from the colours alone. */}
-        {!exact && !better.length && preferred.length ? (
+        {!sound && !better.length && preferred.length ? (
           <div className="mt-4 border-t border-black/10 pt-3">
             <p className="text-xs font-bold uppercase tracking-[0.1em] text-muted">{activity.strongerHeading ?? "A stronger approach"}</p>
             <p className="mt-1 leading-relaxed text-reading">{preferred.map((i) => stage.options[i]?.text).join(", ")}.</p>
