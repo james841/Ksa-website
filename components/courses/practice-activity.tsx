@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { PracticeActivity as Activity, PracticeStage } from "@/lib/db/schema";
+import type { PracticeActivity as Activity, PracticeEvidenceCard, PracticeStage } from "@/lib/db/schema";
 import { saveActivityProgress } from "@/app/actions/learning";
 import { ArrowRight, Check, X } from "@/components/ui/icons";
 
@@ -125,7 +125,9 @@ export function PracticeActivityBox({
             </div>
           ) : null}
 
-          <fieldset className={stage.title || stage.scenario ? "mt-5" : ""}>
+          {stage.cards?.length ? <Evidence cards={stage.cards} note={stage.cardsNote} /> : null}
+
+          <fieldset className={stage.title || stage.scenario || stage.cards?.length ? "mt-5" : ""}>
             <legend className="font-semibold text-reading">{stage.question}</legend>
             {stage.hint ? <p className="mt-1 text-sm text-muted">{stage.hint}</p> : null}
 
@@ -203,6 +205,43 @@ function Cap({ size = 14 }: { size?: number }) {
       <path d="M22 9 12 5 2 9l10 4 10-4Z" />
       <path d="M6 11v5c0 1 2.5 2.5 6 2.5s6-1.5 6-2.5v-5" />
     </svg>
+  );
+}
+
+/*
+ * The evidence a learner reads before deciding.
+ *
+ * Each card carries what it looked at, what it found, and what it does not
+ * show. The last of those is given its own line in a different colour,
+ * because noticing the boundary is the whole exercise: the question is not
+ * what these cards prove, it is what they leave unanswered.
+ */
+function Evidence({ cards, note }: { cards: PracticeEvidenceCard[]; note?: string }) {
+  return (
+    <div className="mt-5">
+      <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted">
+        The evidence · {cards.length} cards
+      </p>
+      {note ? <p className="mt-1 text-sm leading-relaxed text-muted">{note}</p> : null}
+      <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+        {cards.map((c) => (
+          <li key={c.id} className="rounded-2xl border border-line bg-mist/60 p-4">
+            <p className="flex items-baseline gap-2">
+              <span className="rounded bg-white px-1.5 py-0.5 text-[0.65rem] font-bold tabular-nums text-blue ring-1 ring-line">
+                {c.id}
+              </span>
+              <span className="font-semibold text-reading">{c.title}</span>
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{c.approach}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-reading">{c.finding}</p>
+            <p className="mt-2 border-t border-line pt-2 text-sm leading-relaxed text-[#7a5a12]">
+              <span className="font-semibold">What it does not show: </span>
+              {c.boundary}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

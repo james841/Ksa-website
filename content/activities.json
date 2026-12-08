@@ -1,103 +1,80 @@
 {
-  "_note": "Staged practice activities, keyed by lesson code. Loaded by npm run course:import. U01L03 is the client's Research Interest Stress Test, transcribed from their brief. U01L02 turns their six-situation classification into one situation at a time; the suggested sources are the client's own, from their lesson feedback. U02L02 onwards are built from the client's interactive-practice specification: its prompts, option copy, answer keys and model feedback. Where that specification gives no answer key the stage is marked open; where it gives no options the lesson keeps its written practice.",
-  "U01L03": {
-    "title": "Will the interest survive the research journey?",
-    "intro": "A popular topic can attract your attention. But can it sustain your curiosity? Explore three situations to find out.",
-    "minutes": "3-4 min",
-    "correctHeading": "A sustainable research mindset",
-    "otherHeading": "Think beyond the immediate attraction",
-    "strongerHeading": "A stronger approach",
-    "checkLabel": "Check my thinking",
-    "continueLabel": "Continue the stress test",
-    "finishLabel": "Discover the key takeaway",
+  "U01L01": {
+    "title": "What makes a topic doctoral-worthy?",
+    "intro": "Put yourself in the position of a research adviser.",
+    "stageWord": "Decision",
+    "correctHeading": "Sound research judgement",
+    "otherHeading": "Reconsider your reasoning",
+    "strongerHeading": "The stronger decision",
+    "checkLabel": "Check my reasoning",
+    "continueLabel": "Explore the next decision",
+    "finishLabel": "Complete practice",
     "stages": [
       {
-        "label": "Motivation",
-        "title": "Beyond popularity",
-        "scenario": "A postgraduate student chooses artificial intelligence as a research interest because it is attracting considerable academic attention.",
-        "question": "Which next step would help the student develop a more sustainable research interest?",
+        "label": "Decision 1",
+        "title": "What would you advise?",
+        "scenarioLabel": "The research situation",
+        "scenario": "A prospective PhD student proposes studying employee motivation in one organisation. A colleague suggests including five organisations to make the study doctoral-level. Another suggests adding 'developing a model' to the title.",
+        "question": "What should the student do before deciding whether the topic is suitable for a PhD?",
         "options": [
           {
-            "text": "Choose an AI topic that is likely to attract publication opportunities.",
-            "feedback": "Publication opportunities are worth considering, but they do not replace a genuine intellectual reason for pursuing an inquiry."
+            "text": "Commit to developing a model to demonstrate doctoral-level originality.",
+            "feedback": "Developing a model is one possible form of contribution. Adding it to a title does not establish originality or doctoral suitability."
           },
           {
-            "text": "Identify the most frequently published AI research topics.",
-            "feedback": "Popular topics can provide inspiration, but popularity alone may not sustain engagement throughout a research project."
-          },
-          {
-            "text": "Identify a specific issue involving AI that they genuinely want to understand.",
+            "text": "Examine the programme expectations and clarify the intended original contribution.",
             "correct": true,
-            "feedback": "A fashionable subject can become a meaningful research interest when it is connected to a specific issue the researcher genuinely wants to understand."
+            "feedback": "A topic should be evaluated against the programme expectations, the intended original contribution and the research needed to support that contribution."
+          },
+          {
+            "text": "Expand the study to five organisations to demonstrate sufficient scope.",
+            "feedback": "Increasing the number of organisations may increase the workload and scope, but it does not automatically strengthen the intellectual contribution."
           }
         ]
       },
       {
-        "label": "Open-mindedness",
-        "title": "When your assumptions are challenged",
-        "scenario": "The student decides to investigate whether AI improves postgraduate research productivity. However, preliminary reading suggests that AI may sometimes undermine independent thinking.",
-        "question": "Which response demonstrates a stronger research disposition?",
+        "label": "Decision 2",
+        "title": "Look beyond the size of the study",
+        "scenarioLabel": "The research situation",
+        "scenario": "The student decides to retain one organisation but proposes investigating an inadequately understood process that could extend existing theoretical understanding.",
+        "question": "Can this still be suitable for a PhD?",
         "options": [
           {
-            "text": "Focus on evidence that demonstrates the benefits of AI.",
-            "feedback": "Selecting only supportive evidence risks confirmation bias. Research requires openness to evidence that challenges your expectations."
-          },
-          {
-            "text": "Explore why the effects of AI may differ, even if the findings challenge the original assumption.",
+            "text": "Potentially. Suitability depends on the originality, depth, feasibility and programme expectations.",
             "correct": true,
-            "feedback": "Genuine intellectual curiosity involves wanting to understand what is happening, rather than simply proving what you already believe."
+            "feedback": "A focused study can make a meaningful original contribution. Its suitability depends on what it seeks to contribute and whether the proposed research can credibly support that contribution."
           },
           {
-            "text": "Change the topic to avoid contradictory findings.",
-            "feedback": "Contradictory evidence is not necessarily a reason to abandon an interest. It may reveal a more interesting research problem."
-          }
-        ]
-      },
-      {
-        "label": "Persistence",
-        "title": "Beyond the initial excitement",
-        "scenario": "Several months into the research process, the initial excitement surrounding AI begins to fade. The student still has substantial reading, analysis and writing to complete.",
-        "question": "Which motivation is most likely to sustain the student's engagement?",
-        "options": [
-          {
-            "text": "A continuing desire to understand an unresolved research question.",
-            "correct": true,
-            "feedback": "A meaningful unresolved question can provide intellectual motivation even when the research process becomes demanding."
+            "text": "No. A doctoral study must involve multiple organisations.",
+            "feedback": "The number of research sites does not independently determine whether a study meets doctoral expectations."
           },
           {
-            "text": "The amount of time already invested in the topic.",
-            "feedback": "Previous investment may encourage persistence, but it does not necessarily indicate that the research interest remains meaningful."
-          },
-          {
-            "text": "The expectation that AI will remain a fashionable research subject.",
-            "feedback": "Research trends can change. Depending primarily on popularity makes sustained engagement more difficult."
+            "text": "Yes. It is automatically suitable because the student intends to extend theory.",
+            "feedback": "An intention to extend theory is promising, but the contribution must be justified and supported by a rigorous research design."
           }
         ]
       }
     ],
     "completion": {
-      "heading": "Stress test completed!",
-      "subheading": "Three questions worth asking yourself",
+      "heading": "Practice completed!",
       "cards": [
         {
-          "label": "Motivation",
-          "text": "Would I still care about this issue if it stopped being popular?"
+          "label": "More research sites",
+          "text": "Not necessarily greater intellectual depth."
         },
         {
-          "label": "Open-mindedness",
-          "text": "Would I still investigate it if my assumptions proved wrong?"
+          "label": "Developing a model",
+          "text": "Not automatically an original contribution."
         },
         {
-          "label": "Persistence",
-          "text": "Is there something here I genuinely want to understand, even when the research becomes demanding?"
+          "label": "A focused research topic",
+          "text": "Not necessarily unsuitable for a PhD."
         }
       ],
-      "takeawayHeading": "Your key takeaway",
-      "takeaway": "Popularity may introduce you to a topic. Genuine curiosity gives you a reason to keep investigating it.",
-      "transition": "Now apply these three questions to your own potential research interests in the \"Develop your own inquiry\" section.",
+      "takeawayHeading": "The key principle",
+      "takeaway": "Doctoral suitability is determined by the nature, originality and depth of the intended contribution, the research required to support it, and the expectations of the programme, not simply by the size or wording of the topic.",
       "restartLabel": "Practise again"
-    },
-    "stageWord": "Test"
+    }
   },
   "U01L02": {
     "title": "Where did the idea begin?",
@@ -212,23 +189,23 @@
         "explanation": "Other combinations can be reasonable. The important distinction is between what prompted the idea and what evidence would later support an argument.",
         "options": [
           {
+            "text": "Observation"
+          },
+          {
             "text": "Frustration"
           },
           {
             "text": "Professional or personal experience"
           },
           {
-            "text": "Reading"
-          },
-          {
             "text": "Social or institutional concerns",
             "correct": true
           },
           {
-            "text": "Observation"
+            "text": "Curiosity"
           },
           {
-            "text": "Curiosity"
+            "text": "Reading"
           }
         ]
       },
@@ -279,17 +256,17 @@
             "text": "Observation"
           },
           {
-            "text": "Professional or personal experience"
+            "text": "Social or institutional concerns"
           },
           {
-            "text": "Social or institutional concerns"
+            "text": "Reading"
           },
           {
             "text": "Curiosity",
             "correct": true
           },
           {
-            "text": "Reading"
+            "text": "Professional or personal experience"
           }
         ]
       }
@@ -304,82 +281,104 @@
     },
     "stageWord": "Beginning"
   },
-  "U01L01": {
-    "title": "What makes a topic doctoral-worthy?",
-    "intro": "Put yourself in the position of a research adviser.",
-    "stageWord": "Decision",
-    "correctHeading": "Sound research judgement",
-    "otherHeading": "Reconsider your reasoning",
-    "strongerHeading": "The stronger decision",
-    "checkLabel": "Check my reasoning",
-    "continueLabel": "Explore the next decision",
-    "finishLabel": "Complete practice",
+  "U01L03": {
+    "title": "Will the interest survive the research journey?",
+    "intro": "A popular topic can attract your attention. But can it sustain your curiosity? Explore three situations to find out.",
+    "minutes": "3-4 min",
+    "correctHeading": "A sustainable research mindset",
+    "otherHeading": "Think beyond the immediate attraction",
+    "strongerHeading": "A stronger approach",
+    "checkLabel": "Check my thinking",
+    "continueLabel": "Continue the stress test",
+    "finishLabel": "Discover the key takeaway",
     "stages": [
       {
-        "label": "Decision 1",
-        "title": "What would you advise?",
-        "scenarioLabel": "The research situation",
-        "scenario": "A prospective PhD student proposes studying employee motivation in one organisation. A colleague suggests including five organisations to make the study doctoral-level. Another suggests adding 'developing a model' to the title.",
-        "question": "What should the student do before deciding whether the topic is suitable for a PhD?",
+        "label": "Motivation",
+        "title": "Beyond popularity",
+        "scenario": "A postgraduate student chooses artificial intelligence as a research interest because it is attracting considerable academic attention.",
+        "question": "Which next step would help the student develop a more sustainable research interest?",
         "options": [
           {
-            "text": "Commit to developing a model to demonstrate doctoral-level originality.",
-            "feedback": "Developing a model is one possible form of contribution. Adding it to a title does not establish originality or doctoral suitability."
+            "text": "Choose an AI topic that is likely to attract publication opportunities.",
+            "feedback": "Publication opportunities are worth considering, but they do not replace a genuine intellectual reason for pursuing an inquiry."
           },
           {
-            "text": "Examine the programme expectations and clarify the intended original contribution.",
+            "text": "Identify the most frequently published AI research topics.",
+            "feedback": "Popular topics can provide inspiration, but popularity alone may not sustain engagement throughout a research project."
+          },
+          {
+            "text": "Identify a specific issue involving AI that they genuinely want to understand.",
             "correct": true,
-            "feedback": "A topic should be evaluated against the programme expectations, the intended original contribution and the research needed to support that contribution."
-          },
-          {
-            "text": "Expand the study to five organisations to demonstrate sufficient scope.",
-            "feedback": "Increasing the number of organisations may increase the workload and scope, but it does not automatically strengthen the intellectual contribution."
+            "feedback": "A fashionable subject can become a meaningful research interest when it is connected to a specific issue the researcher genuinely wants to understand."
           }
         ]
       },
       {
-        "label": "Decision 2",
-        "title": "Look beyond the size of the study",
-        "scenarioLabel": "The research situation",
-        "scenario": "The student decides to retain one organisation but proposes investigating an inadequately understood process that could extend existing theoretical understanding.",
-        "question": "Can this still be suitable for a PhD?",
+        "label": "Open-mindedness",
+        "title": "When your assumptions are challenged",
+        "scenario": "The student decides to investigate whether AI improves postgraduate research productivity. However, preliminary reading suggests that AI may sometimes undermine independent thinking.",
+        "question": "Which response demonstrates a stronger research disposition?",
         "options": [
           {
-            "text": "Potentially. Suitability depends on the originality, depth, feasibility and programme expectations.",
+            "text": "Focus on evidence that demonstrates the benefits of AI.",
+            "feedback": "Selecting only supportive evidence risks confirmation bias. Research requires openness to evidence that challenges your expectations."
+          },
+          {
+            "text": "Explore why the effects of AI may differ, even if the findings challenge the original assumption.",
             "correct": true,
-            "feedback": "A focused study can make a meaningful original contribution. Its suitability depends on what it seeks to contribute and whether the proposed research can credibly support that contribution."
+            "feedback": "Genuine intellectual curiosity involves wanting to understand what is happening, rather than simply proving what you already believe."
           },
           {
-            "text": "No. A doctoral study must involve multiple organisations.",
-            "feedback": "The number of research sites does not independently determine whether a study meets doctoral expectations."
+            "text": "Change the topic to avoid contradictory findings.",
+            "feedback": "Contradictory evidence is not necessarily a reason to abandon an interest. It may reveal a more interesting research problem."
+          }
+        ]
+      },
+      {
+        "label": "Persistence",
+        "title": "Beyond the initial excitement",
+        "scenario": "Several months into the research process, the initial excitement surrounding AI begins to fade. The student still has substantial reading, analysis and writing to complete.",
+        "question": "Which motivation is most likely to sustain the student's engagement?",
+        "options": [
+          {
+            "text": "A continuing desire to understand an unresolved research question.",
+            "correct": true,
+            "feedback": "A meaningful unresolved question can provide intellectual motivation even when the research process becomes demanding."
           },
           {
-            "text": "Yes. It is automatically suitable because the student intends to extend theory.",
-            "feedback": "An intention to extend theory is promising, but the contribution must be justified and supported by a rigorous research design."
+            "text": "The amount of time already invested in the topic.",
+            "feedback": "Previous investment may encourage persistence, but it does not necessarily indicate that the research interest remains meaningful."
+          },
+          {
+            "text": "The expectation that AI will remain a fashionable research subject.",
+            "feedback": "Research trends can change. Depending primarily on popularity makes sustained engagement more difficult."
           }
         ]
       }
     ],
     "completion": {
-      "heading": "Practice completed!",
+      "heading": "Stress test completed!",
+      "subheading": "Three questions worth asking yourself",
       "cards": [
         {
-          "label": "More research sites",
-          "text": "Not necessarily greater intellectual depth."
+          "label": "Motivation",
+          "text": "Would I still care about this issue if it stopped being popular?"
         },
         {
-          "label": "Developing a model",
-          "text": "Not automatically an original contribution."
+          "label": "Open-mindedness",
+          "text": "Would I still investigate it if my assumptions proved wrong?"
         },
         {
-          "label": "A focused research topic",
-          "text": "Not necessarily unsuitable for a PhD."
+          "label": "Persistence",
+          "text": "Is there something here I genuinely want to understand, even when the research becomes demanding?"
         }
       ],
-      "takeawayHeading": "The key principle",
-      "takeaway": "Doctoral suitability is determined by the nature, originality and depth of the intended contribution, the research required to support it, and the expectations of the programme, not simply by the size or wording of the topic.",
+      "takeawayHeading": "Your key takeaway",
+      "takeaway": "Popularity may introduce you to a topic. Genuine curiosity gives you a reason to keep investigating it.",
+      "transition": "Now apply these three questions to your own potential research interests in the \"Develop your own inquiry\" section.",
       "restartLabel": "Practise again"
-    }
+    },
+    "stageWord": "Test"
   },
   "U02L01": {
     "title": "What kind of statement is this?",
@@ -400,13 +399,13 @@
         "question": "Which kind of statement is this?",
         "options": [
           {
+            "text": "Proposed explanation"
+          },
+          {
             "text": "Possible consequence"
           },
           {
             "text": "Preferred intervention"
-          },
-          {
-            "text": "Proposed explanation"
           },
           {
             "text": "Observed condition",
@@ -451,13 +450,13 @@
             "feedback": "This proposes what may follow, which is a consequence rather than a description of what is happening."
           },
           {
+            "text": "Observed condition"
+          },
+          {
             "text": "Proposed explanation"
           },
           {
             "text": "Preferred intervention"
-          },
-          {
-            "text": "Observed condition"
           }
         ]
       },
@@ -555,21 +554,21 @@
     }
   },
   "U02L02": {
+    "title": "Build a problem tree",
+    "intro": "For each of the five items, select one location: trunk (central problem), roots (possible causes), or branches (possible consequences). Then identify evidence needed to test the proposed relationships.",
+    "stageWord": "Item",
     "correctHeading": "Sound placement",
     "otherHeading": "Reconsider this placement",
     "strongerHeading": "Where it belongs",
     "checkLabel": "Check my placement",
     "continueLabel": "Place the next item",
     "finishLabel": "Complete practice",
-    "title": "Build a problem tree",
-    "intro": "The trunk is the problem being investigated. The roots are its possible causes, and the branches are its possible consequences. Place each item, one at a time.",
-    "stageWord": "Item",
     "stages": [
       {
         "label": "Low participation",
         "title": "Low participation",
         "scenarioLabel": "The situation",
-        "scenario": "Participation in academic support appears low. Four other things have been noticed alongside it: timetable clashes, stigma, missed learning opportunities and reduced confidence. None of the relationships between them has been verified.",
+        "scenario": "Participation in academic support appears low at a fictional university. Timetable clashes, stigma, missed learning opportunities and reduced confidence have also been noticed. Their relationships have not been verified.",
         "question": "Where does this belong in the problem tree?",
         "options": [
           {
@@ -585,13 +584,14 @@
             "text": "Possible roots",
             "feedback": "The roots hold what may cause the problem. This is the problem itself."
           }
-        ]
+        ],
+        "explanation": "All proposed relationships remain unverified unless evidence is supplied."
       },
       {
         "label": "Timetable clashes",
         "title": "Timetable clashes",
         "scenarioLabel": "The situation",
-        "scenario": "Participation in academic support appears low. Four other things have been noticed alongside it: timetable clashes, stigma, missed learning opportunities and reduced confidence. None of the relationships between them has been verified.",
+        "scenario": "Participation in academic support appears low at a fictional university. Timetable clashes, stigma, missed learning opportunities and reduced confidence have also been noticed. Their relationships have not been verified.",
         "question": "Where does this belong in the problem tree?",
         "options": [
           {
@@ -600,20 +600,21 @@
           },
           {
             "text": "Possible branches",
-            "feedback": "The branches hold possible consequences. A timetable clash would come before low participation, not after it."
+            "feedback": "The branches hold possible consequences. A clash would come before low participation, not after it."
           },
           {
             "text": "Possible roots",
             "feedback": "A timetable clash is a possible cause of low participation. It stays unverified until evidence supports it.",
             "correct": true
           }
-        ]
+        ],
+        "explanation": "All proposed relationships remain unverified unless evidence is supplied."
       },
       {
         "label": "Stigma",
         "title": "Stigma",
         "scenarioLabel": "The situation",
-        "scenario": "Participation in academic support appears low. Four other things have been noticed alongside it: timetable clashes, stigma, missed learning opportunities and reduced confidence. None of the relationships between them has been verified.",
+        "scenario": "Participation in academic support appears low at a fictional university. Timetable clashes, stigma, missed learning opportunities and reduced confidence have also been noticed. Their relationships have not been verified.",
         "question": "Where does this belong in the problem tree?",
         "options": [
           {
@@ -629,35 +630,37 @@
             "text": "Possible branches",
             "feedback": "The branches hold possible consequences. Stigma would come before low participation, not after it."
           }
-        ]
+        ],
+        "explanation": "All proposed relationships remain unverified unless evidence is supplied."
       },
       {
         "label": "Missed learning opportunities",
         "title": "Missed learning opportunities",
         "scenarioLabel": "The situation",
-        "scenario": "Participation in academic support appears low. Four other things have been noticed alongside it: timetable clashes, stigma, missed learning opportunities and reduced confidence. None of the relationships between them has been verified.",
+        "scenario": "Participation in academic support appears low at a fictional university. Timetable clashes, stigma, missed learning opportunities and reduced confidence have also been noticed. Their relationships have not been verified.",
         "question": "Where does this belong in the problem tree?",
         "options": [
           {
             "text": "Possible branches",
-            "feedback": "Missed learning opportunities are a possible consequence of low participation, and stay unverified until evidence supports the link.",
+            "feedback": "A possible consequence of low participation, and unverified until evidence supports the link.",
             "correct": true
           },
           {
             "text": "Possible roots",
-            "feedback": "The roots hold possible causes. Missed learning opportunities would follow from low participation rather than cause it."
+            "feedback": "The roots hold possible causes. Missed opportunities would follow from low participation rather than cause it."
           },
           {
             "text": "Trunk",
             "feedback": "The trunk holds the problem being investigated, not one of its possible consequences."
           }
-        ]
+        ],
+        "explanation": "All proposed relationships remain unverified unless evidence is supplied."
       },
       {
         "label": "Reduced confidence",
         "title": "Reduced confidence",
         "scenarioLabel": "The situation",
-        "scenario": "Participation in academic support appears low. Four other things have been noticed alongside it: timetable clashes, stigma, missed learning opportunities and reduced confidence. None of the relationships between them has been verified.",
+        "scenario": "Participation in academic support appears low at a fictional university. Timetable clashes, stigma, missed learning opportunities and reduced confidence have also been noticed. Their relationships have not been verified.",
         "question": "Where does this belong in the problem tree?",
         "options": [
           {
@@ -670,13 +673,15 @@
           },
           {
             "text": "Possible branches",
-            "feedback": "Reduced confidence is a possible consequence of low participation, and stays unverified until evidence supports the link.",
+            "feedback": "A possible consequence of low participation, and unverified until evidence supports the link.",
             "correct": true
           }
-        ]
+        ],
+        "explanation": "All proposed relationships remain unverified unless evidence is supplied."
       }
     ],
     "completion": {
+      "heading": "Practice completed!",
       "cards": [
         {
           "label": "Trunk",
@@ -691,31 +696,29 @@
           "text": "Missed learning opportunities and reduced confidence."
         }
       ],
-      "takeaway": "All proposed relationships remain unverified unless evidence is supplied.",
-      "transition": "The next step is to investigate whether timetable conflicts exist, and whether students perceive them as barriers.",
-      "heading": "Practice completed!",
       "takeawayHeading": "The key principle",
+      "takeaway": "A problem tree is a map of hypotheses, not proof. Reduced confidence could also precede low participation; a different placement may be defensible if justified.",
+      "transition": "The next step is to investigate whether timetable conflicts exist, and whether students perceive them as barriers.",
       "restartLabel": "Practise again"
     }
   },
   "U03L01": {
+    "title": "What is being studied, and who?",
+    "intro": "For each inquiry select its main focus, its study object and whether direct human participation is necessary. For A, the answer depends on whether new accounts or existing records are used.",
+    "stageWord": "Question",
     "correctHeading": "That is the one",
     "otherHeading": "Look again",
     "strongerHeading": "The answer here",
     "checkLabel": "Check my reasoning",
     "continueLabel": "Next question",
     "finishLabel": "Complete practice",
-    "title": "What is being studied, and who?",
-    "intro": "Three inquiries. For each one, separate the focus from the study object, then decide whether human participants are needed.",
-    "stageWord": "Question",
-    "openHeading": "Both can be defended",
     "stages": [
       {
-        "label": "A · Focus",
-        "title": "Inquiry A · The focus",
-        "scenarioLabel": "The research situation",
-        "scenario": "First-year students' perceived barriers to academic support.",
-        "question": "What is the focus of this inquiry?",
+        "label": "A: Student barriers — Focus",
+        "title": "A: Student barriers — Focus",
+        "scenarioLabel": "The situation",
+        "scenario": "Compare three proposed inquiries: A — first-year students’ perceived barriers to academic support; B — representations of belonging in a specified novel; C — accuracy of a crop-disease classifier on a specified image dataset.",
+        "question": "A: Student barriers — Focus?",
         "options": [
           {
             "text": "Novel",
@@ -723,26 +726,27 @@
           },
           {
             "text": "Perceived barriers",
-            "correct": true,
-            "feedback": "The focus is what is being investigated: the barriers students perceive."
+            "feedback": "The focus is what is being investigated: the barriers students perceive.",
+            "correct": true
           },
           {
             "text": "Achievement scores",
             "feedback": "Achievement scores are not part of this inquiry."
           }
-        ]
+        ],
+        "explanation": "Existing student accounts may remove direct recruitment. Ethics obligations can still apply."
       },
       {
-        "label": "A · Object",
-        "title": "Inquiry A · The study object",
-        "scenarioLabel": "The research situation",
-        "scenario": "First-year students' perceived barriers to academic support.",
-        "question": "Who or what is being studied?",
+        "label": "A: Student barriers — Study object",
+        "title": "A: Student barriers — Study object",
+        "scenarioLabel": "The situation",
+        "scenario": "Compare three proposed inquiries: A — first-year students’ perceived barriers to academic support; B — representations of belonging in a specified novel; C — accuracy of a crop-disease classifier on a specified image dataset.",
+        "question": "A: Student barriers — Study object?",
         "options": [
           {
             "text": "First-year students",
-            "correct": true,
-            "feedback": "The study object is who the inquiry is about: first-year students."
+            "feedback": "The study object is who the inquiry is about: first-year students.",
+            "correct": true
           },
           {
             "text": "Classifier",
@@ -752,37 +756,38 @@
             "text": "Novel",
             "feedback": "A novel is the study object of inquiry B."
           }
-        ]
+        ],
+        "explanation": "Existing student accounts may remove direct recruitment. Ethics obligations can still apply."
       },
       {
-        "label": "A · People",
-        "title": "Inquiry A · Human participants",
-        "scenarioLabel": "The research situation",
-        "scenario": "First-year students' perceived barriers to academic support.",
-        "question": "Would this inquiry need human participants?",
-        "open": true,
+        "label": "A: Student barriers — Human participants",
+        "title": "A: Student barriers — Human participants",
+        "scenarioLabel": "The situation",
+        "scenario": "Compare three proposed inquiries: A — first-year students’ perceived barriers to academic support; B — representations of belonging in a specified novel; C — accuracy of a crop-disease classifier on a specified image dataset.",
+        "question": "A: Student barriers — Human participants?",
         "options": [
           {
             "text": "Yes",
-            "feedback": "Usually yes, where the inquiry needs primary accounts from students themselves."
+            "feedback": "Primary accounts from students would need participants, but that is not the only way this inquiry could be answered."
           },
           {
             "text": "No",
-            "feedback": "Existing student accounts may remove the need to recruit anyone directly. Ethics obligations can still apply."
+            "feedback": "Existing student accounts may remove direct recruitment, but if primary accounts are needed, participants are involved."
           },
           {
             "text": "Depends",
-            "feedback": "It does depend. Primary accounts would usually need participants, while existing student accounts may remove direct recruitment."
+            "feedback": "It depends on whether new accounts or existing records are used. Existing accounts may remove direct recruitment, and ethics obligations can still apply.",
+            "correct": true
           }
         ],
-        "explanation": "Usually yes for primary accounts. Existing student accounts may remove direct recruitment, and ethics obligations can still apply."
+        "explanation": "Existing student accounts may remove direct recruitment. Ethics obligations can still apply."
       },
       {
-        "label": "B · Focus",
-        "title": "Inquiry B · The focus",
-        "scenarioLabel": "The research situation",
-        "scenario": "Representations of belonging in a specified novel.",
-        "question": "What is the focus of this inquiry?",
+        "label": "B: Belonging in a novel — Focus",
+        "title": "B: Belonging in a novel — Focus",
+        "scenarioLabel": "The situation",
+        "scenario": "Compare three proposed inquiries: A — first-year students’ perceived barriers to academic support; B — representations of belonging in a specified novel; C — accuracy of a crop-disease classifier on a specified image dataset.",
+        "question": "B: Belonging in a novel — Focus?",
         "options": [
           {
             "text": "Student scores",
@@ -790,35 +795,37 @@
           },
           {
             "text": "Representations of belonging",
-            "correct": true,
-            "feedback": "The focus is what is being investigated: how belonging is represented."
+            "feedback": "The focus is what is being investigated: how belonging is represented.",
+            "correct": true
           }
-        ]
+        ],
+        "explanation": "Existing student accounts may remove direct recruitment. Ethics obligations can still apply."
       },
       {
-        "label": "B · Object",
-        "title": "Inquiry B · The study object",
-        "scenarioLabel": "The research situation",
-        "scenario": "Representations of belonging in a specified novel.",
-        "question": "Who or what is being studied?",
+        "label": "B: Belonging in a novel — Study object",
+        "title": "B: Belonging in a novel — Study object",
+        "scenarioLabel": "The situation",
+        "scenario": "Compare three proposed inquiries: A — first-year students’ perceived barriers to academic support; B — representations of belonging in a specified novel; C — accuracy of a crop-disease classifier on a specified image dataset.",
+        "question": "B: Belonging in a novel — Study object?",
         "options": [
           {
-            "text": "The novel",
-            "correct": true,
-            "feedback": "The study object is the text itself."
+            "text": "Novel",
+            "feedback": "The study object is the text itself.",
+            "correct": true
           },
           {
             "text": "Students",
             "feedback": "No students are being studied here. The inquiry is about the text."
           }
-        ]
+        ],
+        "explanation": "Existing student accounts may remove direct recruitment. Ethics obligations can still apply."
       },
       {
-        "label": "B · People",
-        "title": "Inquiry B · Human participants",
-        "scenarioLabel": "The research situation",
-        "scenario": "Representations of belonging in a specified novel.",
-        "question": "Would this inquiry need human participants?",
+        "label": "B: Belonging in a novel — Human participants",
+        "title": "B: Belonging in a novel — Human participants",
+        "scenarioLabel": "The situation",
+        "scenario": "Compare three proposed inquiries: A — first-year students’ perceived barriers to academic support; B — representations of belonging in a specified novel; C — accuracy of a crop-disease classifier on a specified image dataset.",
+        "question": "B: Belonging in a novel — Human participants?",
         "options": [
           {
             "text": "Yes",
@@ -826,21 +833,22 @@
           },
           {
             "text": "No",
-            "correct": true,
-            "feedback": "A textual inquiry needs no participants."
+            "feedback": "A textual inquiry needs no participants.",
+            "correct": true
           },
           {
             "text": "Depends",
             "feedback": "Here it does not. The study object is a text, so no participants are involved."
           }
-        ]
+        ],
+        "explanation": "Existing student accounts may remove direct recruitment. Ethics obligations can still apply."
       },
       {
-        "label": "C · Focus",
-        "title": "Inquiry C · The focus",
-        "scenarioLabel": "The research situation",
-        "scenario": "Accuracy of a crop-disease classifier on a specified image dataset.",
-        "question": "What is the focus of this inquiry?",
+        "label": "C: Crop classifier — Focus",
+        "title": "C: Crop classifier — Focus",
+        "scenarioLabel": "The situation",
+        "scenario": "Compare three proposed inquiries: A — first-year students’ perceived barriers to academic support; B — representations of belonging in a specified novel; C — accuracy of a crop-disease classifier on a specified image dataset.",
+        "question": "C: Crop classifier — Focus?",
         "options": [
           {
             "text": "Farmer perceptions",
@@ -848,35 +856,37 @@
           },
           {
             "text": "Classification accuracy",
-            "correct": true,
-            "feedback": "The focus is what is being investigated: how accurately the classifier performs."
+            "feedback": "The focus is what is being investigated: how accurately the classifier performs.",
+            "correct": true
           }
-        ]
+        ],
+        "explanation": "Existing student accounts may remove direct recruitment. Ethics obligations can still apply."
       },
       {
-        "label": "C · Object",
-        "title": "Inquiry C · The study object",
-        "scenarioLabel": "The research situation",
-        "scenario": "Accuracy of a crop-disease classifier on a specified image dataset.",
-        "question": "Who or what is being studied?",
+        "label": "C: Crop classifier — Study object",
+        "title": "C: Crop classifier — Study object",
+        "scenarioLabel": "The situation",
+        "scenario": "Compare three proposed inquiries: A — first-year students’ perceived barriers to academic support; B — representations of belonging in a specified novel; C — accuracy of a crop-disease classifier on a specified image dataset.",
+        "question": "C: Crop classifier — Study object?",
         "options": [
           {
-            "text": "The classifier, evaluated on the dataset",
-            "correct": true,
-            "feedback": "The study object is the classifier as it performs on that dataset."
+            "text": "Classifier on dataset",
+            "feedback": "The study object is the classifier as it performs on that dataset.",
+            "correct": true
           },
           {
             "text": "Farmers",
             "feedback": "No farmers are being studied. The inquiry is about the classifier."
           }
-        ]
+        ],
+        "explanation": "Existing student accounts may remove direct recruitment. Ethics obligations can still apply."
       },
       {
-        "label": "C · People",
-        "title": "Inquiry C · Human participants",
-        "scenarioLabel": "The research situation",
-        "scenario": "Accuracy of a crop-disease classifier on a specified image dataset.",
-        "question": "Would this inquiry need human participants?",
+        "label": "C: Crop classifier — Human participants",
+        "title": "C: Crop classifier — Human participants",
+        "scenarioLabel": "The situation",
+        "scenario": "Compare three proposed inquiries: A — first-year students’ perceived barriers to academic support; B — representations of belonging in a specified novel; C — accuracy of a crop-disease classifier on a specified image dataset.",
+        "question": "C: Crop classifier — Human participants?",
         "options": [
           {
             "text": "Yes",
@@ -884,17 +894,19 @@
           },
           {
             "text": "No",
-            "correct": true,
-            "feedback": "Ordinarily there are no direct human participants in this inquiry."
+            "feedback": "Ordinarily there are no direct human participants in this inquiry.",
+            "correct": true
           },
           {
             "text": "Depends",
             "feedback": "Ordinarily it does not. The classifier is evaluated against a dataset."
           }
-        ]
+        ],
+        "explanation": "Existing student accounts may remove direct recruitment. Ethics obligations can still apply."
       }
     ],
     "completion": {
+      "heading": "Practice completed!",
       "cards": [
         {
           "label": "Inquiry A",
@@ -909,45 +921,46 @@
           "text": "Classification accuracy, studied in a classifier on a dataset."
         }
       ],
-      "takeaway": "Existing student accounts may remove the need to recruit participants directly, and ethics obligations can still apply.",
-      "heading": "Practice completed!",
       "takeawayHeading": "The key principle",
+      "takeaway": "Focus is what you investigate; study object is what you investigate it in. Human recruitment is not required for every discipline.",
       "restartLabel": "Practise again"
     }
   },
   "U03L02": {
+    "title": "Does a new setting make a topic original?",
+    "intro": "Choose what must be justified. Then propose a hypothetical material difference between the institutions and explain how you would check it.",
+    "stageWord": "Decision",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The stronger decision",
     "checkLabel": "Check my reasoning",
     "continueLabel": "Continue",
     "finishLabel": "See what this shows",
-    "title": "Does a new setting make a topic original?",
-    "stageWord": "Decision",
     "stages": [
       {
-        "label": "The claim",
-        "scenarioLabel": "The research situation",
-        "scenario": "A learner takes a published topic, changes the institution it was studied in, and claims the topic is now original.",
-        "question": "What must the learner explain?",
+        "label": "What must be explained?",
+        "scenarioLabel": "The situation",
+        "scenario": "A learner copies a published topic but changes the university name and claims originality.",
+        "question": "What must be explained?",
         "options": [
           {
-            "text": "Why the institution's name sounds distinctive.",
+            "text": "Distinctive name",
             "feedback": "This is cosmetic. A different name changes nothing about the inquiry."
           },
           {
-            "text": "Why a new date guarantees new knowledge.",
+            "text": "New date guarantees knowledge",
             "feedback": "This confuses recency with contribution."
           },
           {
-            "text": "Why the new setting could matter to the phenomenon.",
-            "correct": true,
-            "feedback": "Differences in support delivery or student circumstances may matter, but they must be evidenced and checked against the literature."
+            "text": "Why setting matters",
+            "feedback": "Differences in support delivery or student circumstances may matter, but they must be evidenced and checked against the literature.",
+            "correct": true
           }
         ]
       }
     ],
     "completion": {
+      "heading": "Practice completed!",
       "cards": [
         {
           "label": "A distinctive name",
@@ -962,27 +975,27 @@
           "text": "Defensible, once the difference is evidenced."
         }
       ],
-      "takeaway": "A change of setting counts only if you can say why it could matter, and then show it.",
-      "heading": "Practice completed!",
       "takeawayHeading": "The key principle",
+      "takeaway": "A different location is not automatically a contribution; explain why the context matters and verify the remaining uncertainty.",
       "restartLabel": "Practise again"
     }
   },
   "U03L03": {
+    "title": "Which question would you take forward?",
+    "intro": "Read all three questions. Select the one that best matches Amara’s focus without assuming a cause. Explain your choice.",
+    "stageWord": "Decision",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The stronger question",
     "checkLabel": "Check my reasoning",
     "continueLabel": "Continue",
     "finishLabel": "See what this shows",
-    "title": "Which question would you take forward?",
-    "stageWord": "Decision",
     "stages": [
       {
-        "label": "The question",
+        "label": "Choose the strongest question",
         "scenarioLabel": "The situation",
-        "scenario": "A learner has narrowed an interest in academic support down to three possible questions. Only one of them can become the central question of the study.",
-        "question": "Which of these would you take forward?",
+        "scenario": "Amara wants to understand barriers to first-year students’ participation in academic support at one university.",
+        "question": "Choose the strongest question?",
         "options": [
           {
             "text": "What is the impact of education on society?",
@@ -990,8 +1003,8 @@
           },
           {
             "text": "What barriers do first-year students perceive when deciding whether to participate in academic support at a selected university?",
-            "correct": true,
-            "feedback": "This identifies the population, the phenomenon, the decision stage and the setting, without prescribing a particular barrier."
+            "feedback": "This identifies the population, the phenomenon, the decision stage and the setting, without prescribing a particular barrier.",
+            "correct": true
           },
           {
             "text": "Why do lazy students refuse support?",
@@ -1001,6 +1014,7 @@
       }
     ],
     "completion": {
+      "heading": "Practice completed!",
       "cards": [
         {
           "label": "A judgement built in",
@@ -1015,41 +1029,42 @@
           "text": "Says who, what and where, and prescribes no answer."
         }
       ],
-      "takeaway": "A question can be specific without deciding the answer in advance.",
-      "heading": "Practice completed!",
       "takeawayHeading": "The key principle",
+      "takeaway": "A focused question is bounded but open to evidence; it need not be a yes/no question.",
       "restartLabel": "Practise again"
     }
   },
   "U04L01": {
+    "title": "Which search could someone else repeat?",
+    "intro": "Select the log that another researcher could use to repeat the search. Then explain the limitation of searching only for an exact article title.",
+    "stageWord": "Decision",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The reproducible log",
     "checkLabel": "Check my reasoning",
     "continueLabel": "Continue",
     "finishLabel": "See what this shows",
-    "title": "Which search could someone else repeat?",
-    "stageWord": "Decision",
     "stages": [
       {
-        "label": "The log",
+        "label": "Which log is reproducible?",
         "scenarioLabel": "The situation",
-        "scenario": "Two learners are asked to describe how they found their sources.",
+        "scenario": "Two learners describe how they searched for research on academic-support participation.",
         "question": "Which log is reproducible?",
         "options": [
           {
-            "text": "Service, date, exact query, filters, relevance decisions, sources retained.",
-            "correct": true,
-            "feedback": "Each of these is needed to repeat the search, and to show how the sources were chosen."
+            "text": "Service, date, exact query, filters, relevance decisions, sources retained",
+            "feedback": "Each of these is needed to repeat the search, and to show how the sources were chosen.",
+            "correct": true
           },
           {
-            "text": "I searched the internet.",
+            "text": "I searched the internet",
             "feedback": "This lacks the information needed to repeat the process."
           }
         ]
       }
     ],
     "completion": {
+      "heading": "Practice completed!",
       "cards": [
         {
           "label": "Service and date",
@@ -1064,107 +1079,193 @@
           "text": "What you judged relevant, and what you kept."
         }
       ],
-      "takeaway": "An exact-title search misses synonyms, related concepts and differently worded studies.",
-      "transition": "A query written this way might read: (first-year students OR freshmen) AND (academic support OR tutoring) AND (barriers OR participation). That is an example only, not a search that has been run.",
-      "heading": "Practice completed!",
       "takeawayHeading": "The key principle",
+      "takeaway": "A traceable search records what was done. Concept-based searches help find differently worded studies.",
+      "transition": "A query written this way might read: (first-year students OR freshmen) AND (academic support OR tutoring) AND (barriers OR participation). That is an example only, not a search that has been run.",
       "restartLabel": "Practise again"
     }
   },
   "U04L02": {
+    "title": "What do the evidence cards support?",
+    "intro": "Read all six evidence cards below, including their boundaries. Choose the claim the set of cards best supports, then choose the two cards you would cite for it.",
+    "stageWord": "Step",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "What the cards do support",
     "checkLabel": "Check my reasoning",
-    "continueLabel": "Continue",
+    "continueLabel": "Choose your two cards",
     "finishLabel": "See what this shows",
-    "title": "What do the evidence cards support?",
-    "stageWord": "Decision",
+    "openHeading": "Your two cards",
     "stages": [
       {
-        "label": "The claim",
-        "scenarioLabel": "The evidence",
-        "scenario": "You have read the six evidence cards, F01 to F06.",
-        "question": "Which claim do they support?",
+        "label": "Which claim is supported?",
+        "scenarioLabel": "The inquiry",
+        "scenario": "Amara wants to understand the perceived barriers of first-year non-attenders at University A when deciding whether to participate in academic support. The six cards below are fictional learning materials, not publications. Do not cite them in a real bibliography.",
+        "question": "Which claim is supported?",
         "options": [
           {
-            "text": "All students avoid support because of stigma.",
-            "feedback": "This universalises. No claim about all students can rest on these cards."
+            "text": "All students avoid support because of stigma",
+            "feedback": "Unsupported. F04 mentions anticipated stigma alongside timing and relevance, and not for all students."
           },
           {
-            "text": "No research exists.",
-            "feedback": "This overclaims absence. A handful of cards cannot show that nothing has been published."
+            "text": "No research exists",
+            "feedback": "Unsupported. The cards describe inquiries that exist."
           },
           {
-            "text": "Interviews are always superior.",
-            "feedback": "This asserts a methodological superiority the cards do not support."
+            "text": "Interviews are always superior",
+            "feedback": "Unsupported. No card establishes a universal superiority of interviews."
           },
           {
-            "text": "The cards do not directly answer the current local decision-stage question.",
-            "correct": true,
-            "feedback": "This is what the cards support. They leave the local, decision-stage question unanswered."
+            "text": "Cards do not directly answer the current local decision-stage question",
+            "feedback": "Best supported. None of the cards addresses first-year non-attenders at University A before attendance.",
+            "correct": true
           }
-        ]
+        ],
+        "explanation": "Ask of each card what it establishes and what it does not. Six practice cards cannot establish the state of the real literature.",
+        "cards": [
+          {
+            "id": "F01",
+            "title": "Awareness survey",
+            "approach": "Continuing undergraduates at University A. Cross-sectional questionnaire.",
+            "finding": "Awareness and participation were measured together. Some respondents knew about support but had not used it.",
+            "boundary": "Does not establish why local first-year students decide against attendance."
+          },
+          {
+            "id": "F02",
+            "title": "Scheduling study",
+            "approach": "Mixed-year students at University B. Questionnaire with timetable items.",
+            "finding": "Respondents reported scheduling difficulties alongside other reasons for non-use.",
+            "boundary": "Self-reported association does not prove a scheduling effect."
+          },
+          {
+            "id": "F03",
+            "title": "Attender interviews",
+            "approach": "First-year workshop attenders at University A. Interviews after participation.",
+            "finding": "Attenders described concerns about seeking help and experiences that reassured them.",
+            "boundary": "Excludes non-attenders and does not represent decisions before first attendance."
+          },
+          {
+            "id": "F04",
+            "title": "Decision-stage inquiry",
+            "approach": "First-year non-attenders at University C. Interviews before first attendance.",
+            "finding": "Participants discussed anticipated stigma, timing and perceived relevance.",
+            "boundary": "Directly relevant but conducted under a different support arrangement."
+          },
+          {
+            "id": "F05",
+            "title": "Participation and outcomes",
+            "approach": "Mixed-year administrative records at University A. Record comparison.",
+            "finding": "Attendance and later course outcomes varied together in the sample.",
+            "boundary": "Does not establish causal effects or students’ decision processes."
+          },
+          {
+            "id": "F06",
+            "title": "Communication review",
+            "approach": "Support notices and service arrangements at University A. Document review.",
+            "finding": "Notices explained the service purpose but offered limited scheduling detail.",
+            "boundary": "Documents cannot establish how students actually interpreted the notices."
+          }
+        ],
+        "cardsNote": "Practice material written for this course, not publications. Do not cite them."
+      },
+      {
+        "label": "The two cards",
+        "scenarioLabel": "The inquiry",
+        "scenario": "Amara wants to understand the perceived barriers of first-year non-attenders at University A when deciding whether to participate in academic support. The six cards below are fictional learning materials, not publications. Do not cite them in a real bibliography.",
+        "question": "Which two cards would you cite to support that claim?",
+        "hint": "Pick two. There is more than one defensible pair.",
+        "multiple": true,
+        "open": true,
+        "options": [
+          {
+            "text": "F01 · Awareness survey",
+            "feedback": "Awareness and participation were measured together. Some respondents knew about support but had not used it. Does not establish why local first-year students decide against attendance."
+          },
+          {
+            "text": "F02 · Scheduling study",
+            "feedback": "Respondents reported scheduling difficulties alongside other reasons for non-use. Self-reported association does not prove a scheduling effect."
+          },
+          {
+            "text": "F03 · Attender interviews",
+            "feedback": "Attenders described concerns about seeking help and experiences that reassured them. Excludes non-attenders and does not represent decisions before first attendance."
+          },
+          {
+            "text": "F04 · Decision-stage inquiry",
+            "feedback": "Participants discussed anticipated stigma, timing and perceived relevance. Directly relevant but conducted under a different support arrangement."
+          },
+          {
+            "text": "F05 · Participation and outcomes",
+            "feedback": "Attendance and later course outcomes varied together in the sample. Does not establish causal effects or students’ decision processes."
+          },
+          {
+            "text": "F06 · Communication review",
+            "feedback": "Notices explained the service purpose but offered limited scheduling detail. Documents cannot establish how students actually interpreted the notices."
+          }
+        ],
+        "explanation": "An example of a defensible pair: F03 examines first-year attenders at University A after participation, which excludes non-attenders. F04 examines first-year non-attenders before attendance, but at University C under a different support arrangement. Together they support a bounded local decision-stage uncertainty. Other pairs can be defended."
       }
     ],
     "completion": {
+      "heading": "Practice completed!",
       "cards": [
         {
-          "label": "Absence",
-          "text": "Not something a few cards can establish."
+          "label": "F03",
+          "text": "First-year attenders at University A, after they attended."
         },
         {
-          "label": "Universal claims",
-          "text": "Not something a few studies can carry."
+          "label": "F04",
+          "text": "First-year non-attenders, before attending, but at University C."
         },
         {
-          "label": "Method rankings",
-          "text": "Not something the cards say anything about."
+          "label": "Together",
+          "text": "A bounded local uncertainty, not an answer."
         }
       ],
-      "takeaway": "Six fictional cards cannot establish the state of the real literature. They are practice.",
-      "heading": "Practice completed!",
       "takeawayHeading": "The key principle",
+      "takeaway": "Relevant evidence is not necessarily direct evidence. A bounded gap claim must reflect the population, setting and decision stage; fictional cards cannot establish a real research gap.",
       "restartLabel": "Practise again"
     }
   },
   "U04L03": {
+    "title": "Put your gap on trial",
+    "intro": "Choose the potentially defensible starting argument, not a proven gap. Explain what must still be verified.",
+    "stageWord": "Decision",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The defensible claim",
     "checkLabel": "Check my reasoning",
     "continueLabel": "Continue",
     "finishLabel": "See what this shows",
-    "title": "Put your gap on trial",
-    "stageWord": "Decision",
     "stages": [
       {
-        "label": "The claim",
+        "label": "Which claim is defensible?",
         "scenarioLabel": "The situation",
-        "scenario": "A learner wants to claim there is a gap in the literature. Three different reasons are offered for it.",
-        "question": "Which of these is potentially defensible?",
+        "scenario": "Three learners justify a research gap: A — my university has a different name; B — earlier studies concern a materially different support system; C — the article is five years old, so it is invalid.",
+        "question": "Which claim is defensible?",
         "options": [
           {
-            "text": "My university has a different name.",
+            "text": "Different university name",
             "feedback": "A different name, on its own, is cosmetic."
           },
           {
-            "text": "The article is five years old, so it is invalid.",
+            "text": "Five-year-old article is invalid",
             "feedback": "Age does not establish invalidity."
           },
           {
-            "text": "Earlier studies concern a materially different support system, so I need to examine how those conditions shape participation.",
-            "correct": true,
-            "feedback": "Potentially defensible. It still has to be verified: the material differences, their relevance to participation, and whether existing studies already address the question."
+            "text": "Materially different support system",
+            "feedback": "Potentially defensible. It still has to be verified: the material difference, its relevance to participation, and whether existing studies already address the question.",
+            "correct": true
           }
-        ]
+        ],
+        "explanation": "Verify the material difference, its relevance to participation, and whether existing studies already address the question."
       }
     ],
     "completion": {
+      "heading": "Practice completed!",
       "cards": [
         {
           "label": "Verify the difference",
-          "text": "Is the earlier system materially different?"
+          "text": "Is the earlier support system materially different?"
         },
         {
           "label": "Verify the relevance",
@@ -1175,45 +1276,47 @@
           "text": "Do existing studies already answer this?"
         }
       ],
-      "takeaway": "Until those three are checked, the gap stays provisional.",
-      "heading": "Practice completed!",
       "takeawayHeading": "The key principle",
+      "takeaway": "A gap is an evidence-based argument about remaining uncertainty, not a claim based only on location or age.",
       "restartLabel": "Practise again"
     }
   },
   "U05L01": {
+    "title": "The gap is already addressed. Now what?",
+    "intro": "Choose the most defensible next action. Identify the parts of her proposed study that she should review and why.",
+    "stageWord": "Decision",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The stronger decision",
     "checkLabel": "Check my reasoning",
     "continueLabel": "Continue",
     "finishLabel": "See what this shows",
-    "title": "The gap is already addressed. Now what?",
-    "stageWord": "Decision",
     "stages": [
       {
-        "label": "The decision",
-        "scenarioLabel": "The research situation",
-        "scenario": "Amara discovers that the gap she preferred is already addressed by a relevant source.",
+        "label": "What should Amara do?",
+        "scenarioLabel": "The situation",
+        "scenario": "Amara finds a relevant source that already addresses her preferred research gap.",
         "question": "What should Amara do?",
         "options": [
           {
-            "text": "Ignore it.",
+            "text": "Ignore it",
             "feedback": "This suppresses relevant evidence."
           },
           {
-            "text": "Re-examine the evidence and the remaining uncertainty, then revise the fields it affects.",
-            "correct": true,
-            "feedback": "Revise the gap, then look at the problem, the question, the title and the evidence plan for the consequences. If no worthwhile uncertainty remains, reconsider the topic."
+            "text": "Re-examine evidence and revise affected fields",
+            "feedback": "Revise the gap, then look at the problem, the question, the title and the evidence plan for the consequences.",
+            "correct": true
           },
           {
-            "text": "Change only the institution name.",
+            "text": "Change institution name",
             "feedback": "This does not establish a new gap."
           }
-        ]
+        ],
+        "explanation": "If no worthwhile uncertainty remains, reconsider the topic."
       }
     ],
     "completion": {
+      "heading": "Practice completed!",
       "cards": [
         {
           "label": "Ignore it",
@@ -1228,45 +1331,47 @@
           "text": "The only route that keeps the inquiry honest."
         }
       ],
-      "takeaway": "One revision travels. A changed gap can change the problem, the question, the title and the evidence plan with it.",
-      "heading": "Practice completed!",
       "takeawayHeading": "The key principle",
+      "takeaway": "Revising in response to evidence is progress, not failure.",
       "restartLabel": "Practise again"
     }
   },
   "U05L02": {
+    "title": "Which title continues the same inquiry?",
+    "intro": "Choose the title that retains this inquiry while clarifying its scope. Identify its boundaries. Then explain what a study of causal impact on achievement would require.",
+    "stageWord": "Decision",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The focused continuation",
     "checkLabel": "Check my reasoning",
     "continueLabel": "Continue",
     "finishLabel": "See what this shows",
-    "title": "Which title continues the same inquiry?",
-    "stageWord": "Decision",
     "stages": [
       {
-        "label": "The title",
+        "label": "Focused continuation?",
         "scenarioLabel": "The situation",
-        "scenario": "Amara's inquiry concerns first-year students' perceived barriers to participation in academic support. Three possible titles are on the table for the next version.",
-        "question": "Which is a focused continuation of Amara's inquiry?",
+        "scenario": "Amara’s inquiry concerns first-year students’ perceived barriers to participating in academic support. Three possible titles are shown.",
+        "question": "Focused continuation?",
         "options": [
           {
-            "text": "First-year students' perceived barriers to participation in academic support at a selected public university.",
-            "correct": true,
-            "feedback": "This keeps the population, the phenomenon and the setting bounded."
+            "text": "First-year students’ perceived barriers to participation in academic support at a selected public university",
+            "feedback": "This keeps the population, the phenomenon and the setting bounded.",
+            "correct": true
           },
           {
-            "text": "The causal impact of support on student achievement.",
+            "text": "Causal impact of support on achievement",
             "feedback": "This changes the claim to causation, which is a different study."
           },
           {
-            "text": "Students' experiences of academic support.",
+            "text": "Students’ experiences of academic support",
             "feedback": "This broadens the focus."
           }
-        ]
+        ],
+        "explanation": "A causal claim needs achievement outcomes, exposure to support, a credible causal identification strategy and attention to confounding. Perceptions alone cannot establish impact."
       }
     ],
     "completion": {
+      "heading": "Practice completed!",
       "cards": [
         {
           "label": "Population",
@@ -1281,48 +1386,43 @@
           "text": "One selected public university."
         }
       ],
-      "takeawayHeading": "What the causal version would require",
-      "takeaway": "Achievement outcomes, exposure to support, a credible causal identification strategy, and attention to confounding. Perceptions alone cannot establish impact.",
-      "heading": "Practice completed!",
+      "takeawayHeading": "The key principle",
+      "takeaway": "A change in title can change the study itself and the evidence it requires.",
       "restartLabel": "Practise again"
     }
   },
   "U06L01": {
+    "title": "Five sources. Is the gap verified?",
+    "intro": "Decide whether the number alone establishes the gap. Explain what checks are missing, how both small and extensive literatures may support inquiry, and what to do next.",
+    "stageWord": "Appraisal",
     "correctHeading": "Sound appraisal",
     "otherHeading": "Look again",
     "strongerHeading": "The more accurate answer",
     "checkLabel": "Check my appraisal",
     "continueLabel": "Continue",
     "finishLabel": "See what this shows",
-    "title": "Five sources. Is the gap verified?",
-    "stageWord": "Appraisal",
     "stages": [
       {
-        "label": "The appraisal",
-        "scenarioLabel": "The evidence so far",
-        "scenario": "Five sources have been collected.",
-        "question": "Has the gap been verified?",
-        "anyCorrect": true,
+        "label": "Is the gap verified?",
+        "scenarioLabel": "The situation",
+        "scenario": "A learner collects five sources and declares the research gap verified.",
+        "question": "Is the gap verified?",
         "options": [
           {
-            "text": "Yes",
-            "feedback": "A count of sources does not verify a gap."
+            "text": "Yes, five sources prove the gap",
+            "feedback": "A count of sources cannot establish a gap."
           },
           {
-            "text": "No",
-            "correct": true,
-            "feedback": "Defensible, as long as you state the reasoning. The number of sources says nothing either way."
-          },
-          {
-            "text": "Not yet established",
-            "correct": true,
-            "feedback": "The most accurate answer. Nothing here settles the question in either direction."
+            "text": "No, the number alone cannot establish the gap",
+            "feedback": "Five sources say nothing either way. What matters is the search coverage, the relevance and quality of what was found, and how it was synthesised.",
+            "correct": true
           }
         ],
-        "explanation": "Check the search scope, the relevance and quality of what you found, how you synthesised it, and what uncertainty remains."
+        "explanation": "Emerging literature may leave foundational questions. Extensive literature may leave contradictions, untested assumptions or contextual limits."
       }
     ],
     "completion": {
+      "heading": "Practice completed!",
       "cards": [
         {
           "label": "Emerging literature",
@@ -1337,45 +1437,47 @@
           "text": "Check whether the proposed question is already answered."
         }
       ],
-      "takeaway": "Count alone does not verify a gap.",
-      "heading": "Practice completed!",
       "takeawayHeading": "The key principle",
+      "takeaway": "Source counts are not a substitute for assessing what is known and what remains uncertain.",
       "restartLabel": "Practise again"
     }
   },
   "U06L02": {
+    "title": "Access has been refused",
+    "intro": "Select a defensible action. Propose an authorised alternative or explain how the question could be revised. State the current access status.",
+    "stageWord": "Decision",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The defensible action",
     "checkLabel": "Check my reasoning",
     "continueLabel": "Continue",
     "finishLabel": "See what this shows",
-    "title": "Access has been refused",
-    "stageWord": "Decision",
     "stages": [
       {
-        "label": "The decision",
-        "scenarioLabel": "The research situation",
-        "scenario": "An organisation refuses access to records that are essential to your inquiry.",
-        "question": "What would you do?",
+        "label": "Choose an action",
+        "scenarioLabel": "The situation",
+        "scenario": "An organisation refuses access to records essential to the research question. The researcher is an employee of that organisation.",
+        "question": "Choose an action?",
         "options": [
           {
-            "text": "Keep the claim and use unrelated public data.",
+            "text": "Use unrelated public data",
             "feedback": "This breaks the alignment between the question and the evidence."
           },
           {
-            "text": "Claim access because you are an employee.",
+            "text": "Claim access as employee",
             "feedback": "This confuses employment with permission."
           },
           {
-            "text": "Negotiate a legitimate alternative, or revise the question and the evidence plan.",
-            "correct": true,
-            "feedback": "Seek authorised anonymised records if they suit the question. Otherwise revise the question to fit evidence you can legitimately access."
+            "text": "Negotiate legitimate alternative or revise",
+            "feedback": "Seek authorised anonymised records if they suit the question. Otherwise revise the question to fit evidence you can legitimately access.",
+            "correct": true
           }
-        ]
+        ],
+        "explanation": "Seek authorised anonymised records if they suit the question. Otherwise revise the question to fit evidence you can legitimately access."
       }
     ],
     "completion": {
+      "heading": "Practice completed!",
       "cards": [
         {
           "label": "Unrelated data",
@@ -1387,44 +1489,46 @@
         },
         {
           "label": "Negotiate or revise",
-          "text": "Keeps question and evidence in step."
+          "text": "Keeps the question and the evidence in step."
         }
       ],
-      "takeaway": "Record access as refused or pending until it is actually confirmed.",
-      "heading": "Practice completed!",
       "takeawayHeading": "The key principle",
+      "takeaway": "Employment does not grant research permission. Evidence must be both relevant and legitimately accessible.",
       "restartLabel": "Practise again"
     }
   },
   "U06L03": {
+    "title": "A high score and two blockers",
+    "intro": "Decide whether the topic can proceed unchanged. Address each blocker separately.",
+    "stageWord": "Decision",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The sound decision",
     "checkLabel": "Check my reasoning",
     "continueLabel": "Continue",
     "finishLabel": "See what this shows",
-    "title": "A high score and two blockers",
-    "stageWord": "Decision",
     "stages": [
       {
-        "label": "The checkpoint",
-        "scenarioLabel": "The research situation",
-        "scenario": "A topic scores 26 out of 30. Essential access has been refused, and the design cannot support the causal question being asked.",
-        "question": "Is the topic ready to proceed unchanged?",
+        "label": "26/30: ready unchanged?",
+        "scenarioLabel": "The situation",
+        "scenario": "A topic receives 26/30 on a readiness checklist. Essential data access is refused and the proposed design cannot support the causal question.",
+        "question": "26/30: ready unchanged?",
         "options": [
           {
-            "text": "Proceed unchanged.",
-            "feedback": "A score cannot compensate for either blocker."
+            "text": "Resolve or revise first",
+            "feedback": "Secure legitimate access or revise the evidence plan. Change the design so it can support a causal claim, or narrow the claim to association or description, with justification.",
+            "correct": true
           },
           {
-            "text": "Resolve or revise first.",
-            "correct": true,
-            "feedback": "Secure legitimate access or revise the evidence plan. Change the design so it can support a causal claim, or narrow the claim to association or description, with justification."
+            "text": "Proceed unchanged",
+            "feedback": "A score cannot compensate for either blocker."
           }
-        ]
+        ],
+        "explanation": "Secure legitimate access or revise the evidence plan. Change the design to support causality, or narrow the claim to association or description, as justified."
       }
     ],
     "completion": {
+      "heading": "Practice completed!",
       "cards": [
         {
           "label": "The score",
@@ -1439,45 +1543,47 @@
           "text": "A blocker. Change the design, or narrow the claim."
         }
       ],
-      "takeaway": "A score and a blocker are separate things, and a good score clears neither.",
-      "heading": "Practice completed!",
       "takeawayHeading": "The key principle",
+      "takeaway": "A high total score cannot cancel a critical feasibility or methodological blocker.",
       "restartLabel": "Practise again"
     }
   },
   "U07L02": {
+    "title": "“Too broad”",
+    "intro": "Choose the most constructive response. Propose specific boundaries and draft a short message asking whether they address the concern.",
+    "stageWord": "Decision",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The constructive response",
     "checkLabel": "Check my reasoning",
     "continueLabel": "Continue",
     "finishLabel": "See what this shows",
-    "title": "“Too broad”",
-    "stageWord": "Decision",
     "stages": [
       {
-        "label": "The response",
+        "label": "Respond to supervisor",
         "scenarioLabel": "The comment",
-        "scenario": "Your supervisor writes “Too broad” on a question that covers all student support across a country.",
-        "question": "Which response would you choose?",
+        "scenario": "A supervisor writes “Too broad” on a question covering all forms of student support across an entire country.",
+        "question": "Respond to supervisor?",
         "options": [
           {
-            "text": "Explain the focus, propose boundaries, and ask whether these address the concern.",
-            "correct": true,
-            "feedback": "This answers the comment with something concrete for the supervisor to react to."
-          },
-          {
-            "text": "Delete it all.",
+            "text": "Delete all",
             "feedback": "Deleting the question changes the wording rather than the scope, and throws away the work behind it."
           },
           {
-            "text": "Abandon the subject immediately.",
+            "text": "Explain focus, propose boundaries and ask",
+            "feedback": "This answers the comment with something concrete for the supervisor to react to.",
+            "correct": true
+          },
+          {
+            "text": "Abandon subject",
             "feedback": "This is premature."
           }
-        ]
+        ],
+        "explanation": "The concern may be about the population, the phenomenon, the setting, the comparisons or the evidence. For example: “I propose examining first-year students' perceived barriers to academic support at one selected university, excluding other year groups and non-academic support. Would these boundaries address your concern?”"
       }
     ],
     "completion": {
+      "heading": "Practice completed!",
       "cards": [
         {
           "label": "Population",
@@ -1492,41 +1598,43 @@
           "text": "One selected university."
         }
       ],
-      "takeawayHeading": "A message that does that",
-      "takeaway": "“I intend to examine first-year students' perceived barriers to academic support at one selected university. Would these population, phenomenon and setting boundaries address your concern?”",
-      "heading": "Practice completed!",
+      "takeawayHeading": "The key principle",
+      "takeaway": "Respond to the underlying concern, not merely the wording of the comment.",
       "restartLabel": "Practise again"
     }
   },
   "U07L03": {
+    "title": "Is the longer title the better one?",
+    "intro": "Decide whether a longer title is necessarily better. Identify a meaningful improvement in B and a merely cosmetic change. Then practise a before-and-after revision using A or your own title.",
+    "stageWord": "Decision",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The sound judgement",
     "checkLabel": "Check my reasoning",
     "continueLabel": "Continue",
     "finishLabel": "See what this shows",
-    "title": "Is the longer title the better one?",
-    "stageWord": "Decision",
     "stages": [
       {
-        "label": "The comparison",
+        "label": "Is longer necessarily better?",
         "scenarioLabel": "The two titles",
-        "scenario": "A: Academic support.\nB: First-year students' perceived barriers to participation in academic support programmes at a selected public university.",
-        "question": "Is the longer title necessarily better?",
+        "scenario": "Compare A: “Academic support.” B: “First-year students’ perceived barriers to participation in academic support programmes at a selected public university.”",
+        "question": "Is longer necessarily better?",
         "options": [
           {
             "text": "Yes",
-            "feedback": "Length alone is not merit."
+            "feedback": "Length alone is not merit. A longer title can still carry an unsupported gap or an infeasible design."
           },
           {
             "text": "No",
-            "correct": true,
-            "feedback": "B is stronger because it clarifies the population, the phenomenon and the setting, not because it is longer."
+            "feedback": "B is stronger because it clarifies the population, the phenomenon and the setting, not because it is longer.",
+            "correct": true
           }
-        ]
+        ],
+        "explanation": "Retaining a suitable title with a reason is legitimate. Do not invent a revision for its own sake."
       }
     ],
     "completion": {
+      "heading": "Practice completed!",
       "cards": [
         {
           "label": "A meaningful change",
@@ -1541,27 +1649,27 @@
           "text": "Ask what the change clarifies."
         }
       ],
-      "takeaway": "If a change clarifies nothing, it is cosmetic, however much longer it makes the title.",
-      "heading": "Practice completed!",
       "takeawayHeading": "The key principle",
+      "takeaway": "Clarity and justified scope matter more than length.",
       "restartLabel": "Practise again"
     }
   },
   "U08L01": {
+    "title": "Complete, or supported by evidence?",
+    "intro": "Decide whether the portfolio can be labelled personal evidence supported. State the honest evidence status and a practical next action.",
+    "stageWord": "Audit",
     "correctHeading": "Sound audit",
     "otherHeading": "Look again",
     "strongerHeading": "The accurate answer",
     "checkLabel": "Check my audit",
     "continueLabel": "Continue",
     "finishLabel": "See what this shows",
-    "title": "Complete, or supported by evidence?",
-    "stageWord": "Audit",
     "stages": [
       {
-        "label": "The audit",
+        "label": "Personal evidence supported?",
         "scenarioLabel": "The portfolio",
-        "scenario": "Every section of a portfolio is complete, but the gap rests on the fictional practice cards.",
-        "question": "Can this be called evidence supported?",
+        "scenario": "A learner has filled every portfolio section, but the gap relies only on fictional practice cards. The learner cannot currently access relevant real sources.",
+        "question": "Personal evidence supported?",
         "options": [
           {
             "text": "Yes",
@@ -1569,13 +1677,15 @@
           },
           {
             "text": "No",
-            "correct": true,
-            "feedback": "Every field being filled in says nothing about whether real sources support the gap."
+            "feedback": "Every section being filled in says nothing about whether real sources stand behind the gap.",
+            "correct": true
           }
-        ]
+        ],
+        "explanation": "Label a fictional-only portfolio as practice. Record the access limitation and the next action, and keep your own gap provisional. Never invent references."
       }
     ],
     "completion": {
+      "heading": "Practice completed!",
       "cards": [
         {
           "label": "Complete",
@@ -1590,41 +1700,42 @@
           "text": "A portfolio can be the first without being the second."
         }
       ],
-      "takeawayHeading": "What to do instead",
-      "takeaway": "Label fictional practice as practice. Record the access limitation, look for library or open-access sources or ask for help, and keep your own gap provisional until it has been checked.",
-      "heading": "Practice completed!",
+      "takeawayHeading": "The key principle",
+      "takeaway": "Course activity completion and evidence support are separate statuses.",
       "restartLabel": "Practise again"
     }
   },
   "U08L02": {
+    "title": "Explaining your inquiry",
+    "intro": "Select the stronger explanation and explain what it adds. Then practise using Amara’s fictional example or your own inquiry; identify which you use in your response. Keep missing evidence provisional.",
+    "stageWord": "Decision",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The stronger explanation",
     "checkLabel": "Check my reasoning",
     "continueLabel": "Continue",
     "finishLabel": "See what this shows",
-    "title": "Explaining your inquiry",
-    "stageWord": "Decision",
     "stages": [
       {
-        "label": "The explanation",
+        "label": "Stronger explanation?",
         "scenarioLabel": "The situation",
-        "scenario": "Two learners are asked the same question by a supervisor: what is your research about, and why does it matter?",
-        "question": "Which explanation is stronger?",
+        "scenario": "Two learners explain their research topic to a supervisor. One asserts importance; the other explains the question, justification, evidence plan and unresolved issue.",
+        "question": "Stronger explanation?",
         "options": [
           {
-            "text": "The title, plus “It is very important”.",
-            "feedback": "This asserts importance without showing why or how."
+            "text": "Question, justification, evidence plan and unresolved issue",
+            "feedback": "This shows what will be investigated, why the evidence justifies it, how it could be answered, and what remains uncertain.",
+            "correct": true
           },
           {
-            "text": "A clear question, a bounded evidence-based justification, an initial evidence plan, and the unresolved issue.",
-            "correct": true,
-            "feedback": "This shows what will be investigated, why the evidence justifies it, how it could be answered, and what remains uncertain."
+            "text": "Title plus importance assertion",
+            "feedback": "This asserts importance without showing why or how."
           }
         ]
       }
     ],
     "completion": {
+      "heading": "Practice completed!",
       "cards": [
         {
           "label": "What and why",
@@ -1639,45 +1750,47 @@
           "text": "The unresolved issue, stated rather than hidden."
         }
       ],
-      "takeaway": "Importance is shown, not asserted.",
-      "heading": "Practice completed!",
       "takeawayHeading": "The key principle",
+      "takeaway": "A defensible explanation shows what, why, how and what remains uncertain.",
       "restartLabel": "Practise again"
     }
   },
   "U08L03": {
+    "title": "What has actually been completed?",
+    "intro": "Select the accurate completion message. Use the fictional scenario to explain your choice, plan a dated action and prepare a supervision question. Course completion does not grant research approval.",
+    "stageWord": "Decision",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The accurate message",
     "checkLabel": "Check my reasoning",
     "continueLabel": "Continue",
     "finishLabel": "Complete the course practice",
-    "title": "What has actually been completed?",
-    "stageWord": "Decision",
     "stages": [
       {
-        "label": "The message",
-        "scenarioLabel": "The research situation",
-        "scenario": "A learner completes every activity in the course, but still lacks access to essential data.",
-        "question": "Which end message is accurate?",
+        "label": "Accurate end message?",
+        "scenarioLabel": "The situation",
+        "scenario": "A learner completes all course activities but still lacks essential data access.",
+        "question": "Accurate end message?",
         "options": [
           {
-            "text": "Research approved.",
+            "text": "Research approved",
             "feedback": "This confuses learning with approval."
           },
           {
-            "text": "All readiness concerns automatically resolved.",
+            "text": "All concerns automatically resolved",
             "feedback": "This conceals unresolved blockers."
           },
           {
-            "text": "Course requirements completed. The access issue and the next action remain in the portfolio.",
-            "correct": true,
-            "feedback": "Course completion can be recorded on its own. The access issue stays recorded, along with what you plan to do about it."
+            "text": "Course completed; access issue and next action remain",
+            "feedback": "Course completion can be recorded on its own. The access issue stays recorded, along with what you plan to do about it.",
+            "correct": true
           }
-        ]
+        ],
+        "explanation": "Course completion, self-assessed readiness and academic approval are three separate things."
       }
     ],
     "completion": {
+      "heading": "Practice completed!",
       "cards": [
         {
           "label": "What is finished",
@@ -1692,10 +1805,10 @@
           "text": "The action you have written down, with a date."
         }
       ],
-      "takeaway": "Finishing the course is not approval to proceed. Secure access, or revise the plan, first.",
-      "heading": "Practice completed!",
       "takeawayHeading": "The key principle",
+      "takeaway": "Course completion records learning; research approval and readiness require separate checks.",
       "restartLabel": "Practise again"
     }
-  }
+  },
+  "_note": "Staged practice activities, keyed by lesson code. Loaded by npm run course:import. U01L01 to U02L01 come from the client's earlier briefs. U02L02 onwards are built from his self-study practice specification, version 4: its situations, instructions, option copy, answer keys and closing principles are his words. The one-line response to each individual option is written from his answer keys. U02L03 and U05L03 have no options in that specification and keep their written practice. U07L01 is the Topic Refinement Clinic, which still needs the learner case handouts."
 }

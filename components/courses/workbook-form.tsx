@@ -35,7 +35,8 @@ export function WorkbookForm({
   workbook: LessonWorkbook;
   saved: Record<string, string>;
   canSave: boolean;
-  portfolioHref: string;
+  /** Null until the final unit, where the finished portfolio is read. */
+  portfolioHref: string | null;
 }) {
   const [state, action, pending] = useActionState(saveLessonWorkbook, null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -76,11 +77,17 @@ export function WorkbookForm({
         <h2 id="workbook-title" className="font-display text-lg text-reading">
           Develop your own inquiry
         </h2>
-        {/* One way out, not two. A per-lesson download produced a drawer full of
-            near-identical files; the portfolio is the thing worth keeping. */}
-        <a href={portfolioHref} className="btn btn-ghost btn-sm shrink-0">
-          <Eye size={15} /> Review your current portfolio status
-        </a>
+        {/*
+         * The way through to the whole portfolio appears in the final unit
+         * and nowhere else. Offering it from every lesson invited a learner
+         * to go and look at a document that is mostly empty, which reads as
+         * a list of what they have not done yet.
+         */}
+        {portfolioHref ? (
+          <a href={portfolioHref} className="btn btn-ghost btn-sm shrink-0">
+            <Eye size={15} /> Review your portfolio
+          </a>
+        ) : null}
       </div>
 
       <form ref={formRef} action={action} onInput={() => setDirty(true)} className="space-y-5 p-6 sm:p-8">

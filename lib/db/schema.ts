@@ -406,9 +406,27 @@ export type PracticeOption = {
   feedback?: string;
 };
 
+/*
+ * A piece of made-up evidence a learner reads before answering.
+ *
+ * The boundary line is the point of the exercise rather than a footnote: it
+ * says what the card does not show, which is what the learner has to notice.
+ */
+export type PracticeEvidenceCard = {
+  id: string;
+  title: string;
+  approach: string;
+  finding: string;
+  boundary: string;
+};
+
 export type PracticeStage = {
   /** Shown in the progress indicator, e.g. "Motivation". */
   label: string;
+  /** Evidence to read before deciding. Marked as practice material, never real. */
+  cards?: PracticeEvidenceCard[];
+  /** The line above the cards, e.g. "These are practice cards, not publications." */
+  cardsNote?: string;
   /*
    * A heading above the situation. Left out on a one-stage activity, where
    * the activity's own title is already the heading and a second one only

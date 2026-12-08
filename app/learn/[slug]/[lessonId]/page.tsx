@@ -78,6 +78,11 @@ async function Lesson({ params, searchParams }: Pick<PageProps<"/learn/[slug]/[l
   // knows where they are without opening the contents.
   const unitIndex = data.modules.findIndex((m) => m.lessons.some((l) => l.id === lessonId));
   const unitLabel = unitIndex >= 0 ? moduleLabel(data.modules[unitIndex].title, unitIndex) : null;
+  /*
+   * The portfolio is read in the last unit, once it is worth reading. Before
+   * then there is no link to it from a lesson.
+   */
+  const inFinalUnit = unitIndex >= 0 && unitIndex === data.modules.length - 1;
   // How much of this lesson's workbook is still empty, for the Next button.
   const workbookLeft = (lesson.workbook?.fields ?? []).filter((f) => !(answer?.fields?.[f.key] ?? "").trim()).length;
 
@@ -249,7 +254,7 @@ async function Lesson({ params, searchParams }: Pick<PageProps<"/learn/[slug]/[l
                 workbook={lesson.workbook}
                 saved={answer?.fields ?? {}}
                 canSave={Boolean(data.enrollment)}
-                portfolioHref={`/learn/${slug}/workbook`}
+                portfolioHref={inFinalUnit ? `/learn/${slug}/workbook` : null}
               />
             ) : null}
 
