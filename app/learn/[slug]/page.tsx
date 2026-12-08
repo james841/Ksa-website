@@ -24,7 +24,15 @@ async function Go({ params }: Pick<PageProps<"/learn/[slug]">, "params">) {
   if (!user) redirect(`/login?next=/learn/${slug}`);
   const data = await getCourseForLearner(slug, user);
   if (!data || !data.hasAccess) redirect(`/courses/${slug}`);
-  const target = data.enrollment?.lastLessonId ?? data.ordered.find((l) => !data.completed.has(l.id))?.id ?? data.ordered[0]?.id;
+  /*
+   * Back to exactly where they stopped. The lesson page records that on every
+   * visit, so this is the page they were last reading, not the last one they
+   * ticked off. If the workbook gate has since closed over it, fall back to
+   * the furthest lesson they can actually open.
+   */
+  const last = data.enrollment?.lastLessonId;
+  const resume = last && !data.locked.has(last) && data.ordered.some((l) => l.id === last) ? last : null;
+  const target = resume ?? data.ordered.find((l) => !data.completed.has(l.id) && !data.locked.has(l.id))?.id ?? data.ordered[0]?.id;
   redirect(target ? `/learn/${slug}/${target}` : `/courses/${slug}`);
   return null;
 }

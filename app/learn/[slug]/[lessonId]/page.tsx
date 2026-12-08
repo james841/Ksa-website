@@ -12,6 +12,7 @@ import { LessonVideo } from "@/components/courses/lesson-video";
 import { PracticeBox } from "@/components/courses/practice-box";
 import { CourseContents } from "@/components/courses/course-contents";
 import { ReadingProgress } from "@/components/courses/reading-progress";
+import { ResumePoint } from "@/components/courses/resume-point";
 import { WorkbookForm } from "@/components/courses/workbook-form";
 import { ClinicBox } from "@/components/courses/clinic-box";
 import { DataSaverToggle } from "@/components/ui/data-saver-toggle";
@@ -115,6 +116,7 @@ async function Lesson({ params, searchParams }: Pick<PageProps<"/learn/[slug]/[l
           </Link>
         </div>
         <ReadingProgress />
+        {data.hasAccess ? <ResumePoint lessonId={lesson.id} /> : null}
       </header>
 
       <div className="grid flex-1 lg:grid-cols-[320px_1fr]">
@@ -284,7 +286,7 @@ async function Lesson({ params, searchParams }: Pick<PageProps<"/learn/[slug]/[l
             <div className="mt-12 border-t border-line pt-8">
               {data.hasAccess && data.enrollment ? (
                 <div className="flex justify-center">
-                  <LessonCompleteButton lessonId={lesson.id} done={data.completed.has(lesson.id)} nextHref={next ? `/learn/${slug}/${next.id}` : null} />
+                  <LessonCompleteButton lessonId={lesson.id} done={data.completed.has(lesson.id)} nextHref={next && canOpen(next) && !data.locked.has(next.id) ? `/learn/${slug}/${next.id}` : null} />
                 </div>
               ) : null}
 

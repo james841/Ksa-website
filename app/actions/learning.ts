@@ -137,13 +137,35 @@ export async function notifyMeAboutCourse(slug: string): Promise<ActionState> {
 export async function setLessonComplete(lessonId: string, complete: boolean) {
   const user = await requireUser();
   const [lesson] = await db.select().from(schema.lessons).where(eq(schema.lessons.id, lessonId)).limit(1);
-  if (!lesson) return { ok: false };
+  if (!lesson) return { ok: false as const };
   const [enr] = await db
     .select()
     .from(schema.enrollments)
     .where(and(eq(schema.enrollments.courseId, lesson.courseId), eq(schema.enrollments.userId, user.id)))
     .limit(1);
-  if (!enr) return { ok: false };
+  if (!enr) return { ok: false as const };
+
+  /*
+   * A lesson is not finished while its workbook is empty. The course builds
+   * one portfolio across every lesson, so a lesson ticked off without its
+   * entries leaves a hole in the document the learner takes away at the end.
+   *
+   * Checked here and not only on the button, so the rule holds however the
+   * action is reached.
+   */
+  if (complete) {
+    const keys = (lesson.workbook?.fields ?? []).map((f) => f.key);
+    if (keys.length) {
+      const [saved] = await db
+        .select({ fields: schema.lessonAnswers.fields })
+        .from(schema.lessonAnswers)
+        .where(and(eq(schema.lessonAnswers.userId, user.id), eq(schema.lessonAnswers.lessonId, lessonId)))
+        .limit(1);
+      const written = saved?.fields ?? {};
+      const missing = keys.filter((k) => !(written[k] ?? "").trim()).length;
+      if (missing) return { ok: false as const, reason: "workbook" as const, missing, of: keys.length };
+    }
+  }
 
   if (complete) {
     await db.insert(schema.lessonProgress).values({ userId: user.id, lessonId, courseId: lesson.courseId }).onConflictDoNothing();
@@ -163,7 +185,32 @@ export async function setLessonComplete(lessonId: string, complete: boolean) {
     .set({ lastLessonId: lessonId, completedAt: total > 0 && done >= total ? (enr.completedAt ?? new Date()) : null })
     .where(eq(schema.enrollments.id, enr.id));
   updateTag(`user-courses:${user.id}`);
-  return { ok: true, done, total };
+  return { ok: true as const, done, total };
+}
+
+/**
+ * Remembers the lesson a learner is on, so that closing the tab and coming
+ * back days later opens the same page.
+ *
+ * Marking a lesson complete already records this, but most people stop in the
+ * middle of something rather than at the end of it. This is called once when a
+ * lesson opens, which is the moment that actually matters.
+ */
+export async function recordLessonVisit(lessonId: string) {
+  const user = await getCurrentUser();
+  if (!user) return { ok: false as const };
+  const [lesson] = await db
+    .select({ courseId: schema.lessons.courseId })
+    .from(schema.lessons)
+    .where(eq(schema.lessons.id, lessonId))
+    .limit(1);
+  if (!lesson) return { ok: false as const };
+
+  await db
+    .update(schema.enrollments)
+    .set({ lastLessonId: lessonId, updatedAt: new Date() })
+    .where(and(eq(schema.enrollments.courseId, lesson.courseId), eq(schema.enrollments.userId, user.id)));
+  return { ok: true as const };
 }
 
 /* ------------------------------ Account ------------------------------ */
