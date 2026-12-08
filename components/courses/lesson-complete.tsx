@@ -176,7 +176,10 @@ function WorkbookNeeded({
           </a>
         </div>
 
-        <p className="mt-4 text-xs text-muted">Everything you write saves on its own, so you can stop and come back.</p>
+        <p className="mt-4 text-xs text-muted">
+          Press <span className="font-semibold">Save my workbook</span> when you are done, and you can stop and come back
+          to it later.
+        </p>
       </div>
     </div>
   );

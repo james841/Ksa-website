@@ -15,11 +15,15 @@ import { Check, Eye } from "@/components/ui/icons";
  * their account, follows them to any device, and is what the finished Word
  * document is built from when they download it.
  *
- * It saves on its own a few seconds after they stop typing, because a long
- * answer lost to a closed tab is the one thing that would stop them trusting it.
+ * Nothing is saved until the learner presses the button. It used to save a few
+ * seconds after they stopped typing, which meant half-finished sentences were
+ * written to their portfolio without them asking, and they had no way to try
+ * out an answer and change their mind.
+ *
+ * The button being the only way to save is also the reason for the two guards
+ * below: the form says plainly when there is something unsaved, and the
+ * browser asks before the tab is closed on it.
  */
-const AUTOSAVE_AFTER_MS = 4000;
-
 export function WorkbookForm({
   lessonId,
   workbook,
@@ -37,15 +41,34 @@ export function WorkbookForm({
   const formRef = useRef<HTMLFormElement>(null);
   const [dirty, setDirty] = useState(false);
 
-  // Save a few seconds after the last keystroke, not on every one.
+  // A save that worked means there is nothing outstanding any more.
+  useEffect(() => {
+    if (state?.ok) setDirty(false);
+  }, [state]);
+
+  /*
+   * Closing the tab on unsaved writing is the one way this can still lose
+   * work, so the browser asks first. Wording is the browser's own.
+   */
   useEffect(() => {
     if (!dirty || !canSave) return;
-    const t = setTimeout(() => {
-      formRef.current?.requestSubmit();
-      setDirty(false);
-    }, AUTOSAVE_AFTER_MS);
-    return () => clearTimeout(t);
+    const ask = (e: BeforeUnloadEvent) => e.preventDefault();
+    window.addEventListener("beforeunload", ask);
+    return () => window.removeEventListener("beforeunload", ask);
   }, [dirty, canSave]);
+
+  // Ctrl+S and Cmd+S save, since that is what the hands do anyway.
+  useEffect(() => {
+    if (!canSave) return;
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        formRef.current?.requestSubmit();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [canSave]);
 
   return (
     <section aria-labelledby="workbook-title" className="mt-5 overflow-hidden rounded-3xl bg-white ring-1 ring-line">
@@ -94,16 +117,23 @@ export function WorkbookForm({
         ))}
 
         {canSave ? (
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line pt-5">
-            <button className="btn btn-dark btn-sm" disabled={pending}>
+          <div
+            className={`-mx-6 -mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 border-t px-6 py-5 sm:-mx-8 sm:-mb-8 sm:px-8 ${
+              dirty ? "border-[#f0dcae] bg-[#fff8ea]" : "border-line"
+            }`}
+          >
+            <button className={`btn btn-sm ${dirty ? "btn-primary" : "btn-dark"}`} disabled={pending}>
               {pending ? "Saving…" : "Save my workbook"}
             </button>
-            {state?.ok && !dirty ? (
+            {/* One line, and it only ever says one of three true things. */}
+            {dirty ? (
+              <span className="text-sm font-semibold text-[#6d4b0b]">Not saved yet. Press save to keep this.</span>
+            ) : state?.ok ? (
               <span className="flex items-center gap-1.5 text-sm text-success">
                 <Check size={16} /> Saved
               </span>
             ) : (
-              <span className="text-sm text-muted">{dirty ? "Saving in a moment…" : "Saves on its own as you write."}</span>
+              <span className="text-sm text-muted">Your answers are only kept once you press save.</span>
             )}
             {state && !state.ok ? <span className="text-sm text-ink">{state.message}</span> : null}
           </div>
