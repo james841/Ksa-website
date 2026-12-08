@@ -55,23 +55,9 @@ export function WebinarRow({ w, past = false }: { w: WebinarListItem; past?: boo
       </Link>
 
       <div className="flex min-w-0 flex-col">
-        <div className="flex flex-wrap items-center gap-2">
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-[0.1em] ${
-              cancelled ? "bg-[#fdeaea] text-[#9c2a22]" : past ? "bg-mist text-muted" : "bg-blue-50 text-blue"
-            }`}
-          >
-            {cancelled ? null : (
-              <span className={`size-1.5 rounded-full ${past ? "bg-muted" : "bg-blue"}`} aria-hidden />
-            )}
-            {cancelled ? "Cancelled" : past ? "Past webinar" : "Live webinar"}
-          </span>
-          <span className="rounded-full bg-[#eaf6ef] px-2.5 py-1 text-[0.7rem] font-bold uppercase tracking-[0.1em] text-success">
-            {past ? "Recorded" : "Free"}
-          </span>
-        </div>
-
-        <h3 className="mt-2.5 font-display text-xl leading-snug text-ink sm:text-[1.4rem]">
+        {/* The title leads. There is no "Live webinar" badge above it: the page
+            is a list of webinars, so saying so on every row said nothing. */}
+        <h3 className="font-display text-xl leading-snug text-reading sm:text-[1.4rem]">
           <Link href={`/webinars/${w.slug}`} className="transition-colors hover:text-blue">
             {w.title}
           </Link>
@@ -81,14 +67,31 @@ export function WebinarRow({ w, past = false }: { w: WebinarListItem; past?: boo
 
         {/* mt-auto keeps this on the bottom line, so the text column and the
             poster beside it finish together however long the title runs. */}
-        <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-4 text-sm text-ink/75">
-          <span className="flex items-center gap-1.5 font-semibold text-ink">
+        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-4 text-sm text-reading/75">
+          {/* Price first, so it is never the word left stranded on a wrap. */}
+          <span className={`font-semibold ${cancelled ? "text-danger" : past ? "text-muted" : "text-success"}`}>
+            {cancelled ? "Cancelled" : past ? "Recording" : "Free"}
+          </span>
+          <span aria-hidden className="text-line">
+            |
+          </span>
+          <span className="flex items-center gap-1.5 font-semibold text-reading">
             <Calendar size={15} className="text-blue" /> <LocalTime iso={w.startsAt.toISOString()} />
           </span>
-          <span className="flex items-center gap-1.5">
-            <Globe size={15} className="text-muted" /> Online via Zoom
+          <span aria-hidden className="text-line">
+            |
           </span>
-          {w.speakerName ? <span className="text-muted">with {w.speakerName}</span> : null}
+          <span className="flex items-center gap-1.5">
+            <Globe size={15} className="text-muted" /> Zoom
+          </span>
+          {w.speakerName ? (
+            <>
+              <span aria-hidden className="text-line">
+                |
+              </span>
+              <span>{w.speakerName}</span>
+            </>
+          ) : null}
           <Link
             href={`/webinars/${w.slug}`}
             className="ml-auto hidden items-center gap-1.5 font-semibold text-blue sm:inline-flex"

@@ -13,7 +13,7 @@ import { LocalTime } from "@/components/ui/local-time";
 import { RegisterButton } from "@/components/webinars/register-button";
 import { JsonLd } from "@/components/seo/json-ld";
 import { markdownToHtml } from "@/lib/email";
-import { Calendar, Clock, Globe, Users, Download, CheckCircle } from "@/components/ui/icons";
+import { Globe, Users, Download, CheckCircle } from "@/components/ui/icons";
 import { absoluteUrl, siteUrl } from "@/lib/utils";
 import { nowMs } from "@/lib/now";
 
@@ -60,51 +60,141 @@ async function WebinarDetail({ params }: Pick<PageProps<"/webinars/[slug]">, "pa
 
   return (
     <>
-      <section className="paper-grain bg-mist">
-        <div className="container-x grid gap-10 pb-16 pt-10 lg:grid-cols-12 lg:pb-20">
+      {/*
+       * White at the top so the title and summary are plain black on white,
+       * which is the easiest thing on the page to read, then a soft field
+       * underneath so the description and the sign-up card sit on something.
+       *
+       * There is no "Free live webinar" line above the title any more. Every
+       * page under /webinars is a free live webinar, so the label took the
+       * most valuable line on the page to say nothing.
+       */}
+      <section className="bg-white">
+        <div className="container-x grid gap-10 pb-14 pt-10 lg:grid-cols-12 lg:gap-14 lg:pb-20">
           <div className="lg:col-span-7">
             <Breadcrumbs items={[{ name: "Webinars", path: "/webinars" }, { name: w.title, path: `/webinars/${w.slug}` }]} />
-            <p className="mt-10 text-xs font-semibold uppercase tracking-[0.12em] text-muted">
-              {w.status === "cancelled" ? "Cancelled" : isPast ? "Past webinar" : "Free live webinar"}
-            </p>
-            <h1 className="mt-3 text-[clamp(2.2rem,5.4vw,3.8rem)] leading-[1.1] text-ink">{w.title}</h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{w.summary}</p>
-            <ul className="mt-8 grid gap-3 text-ink sm:grid-cols-2">
-              <li className="flex items-center gap-2.5"><Calendar size={18} className="text-blue" /><LocalTime iso={w.startsAt.toISOString()} mode="date" /></li>
-              <li className="flex items-center gap-2.5"><Clock size={18} className="text-blue" /><LocalTime iso={w.startsAt.toISOString()} mode="time" /> ({minutes} min)</li>
-              <li className="flex items-center gap-2.5"><Globe size={18} className="text-blue" /> Online via Zoom</li>
-              {w.speakerName ? (
-                <li className="flex items-center gap-2.5"><Users size={18} className="text-blue" /> {w.speakerName}{w.speakerTitle ? `, ${w.speakerTitle}` : ""}</li>
-              ) : null}
-            </ul>
+            <h1 className="mt-8 font-display text-[clamp(2.1rem,5vw,3.4rem)] font-bold leading-[1.08] text-reading">{w.title}</h1>
+
+            {w.status === "cancelled" ? (
+              <p className="mt-5 inline-block rounded-xl bg-[#fdeaea] px-4 py-2.5 font-semibold text-danger">
+                This session has been cancelled.
+              </p>
+            ) : isPast ? (
+              <p className="mt-5 inline-block rounded-xl bg-mist px-4 py-2.5 text-reading">This session has already taken place.</p>
+            ) : null}
+
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-reading/80">{w.summary}</p>
+
+            {/* The date reads as a date, not as another line of text. */}
+            <div className="mt-8 flex flex-wrap items-stretch gap-x-6 gap-y-4 rounded-2xl bg-mist p-5 ring-1 ring-line sm:p-6">
+              <div className="flex min-w-0 items-center gap-4">
+                <span className="grid size-16 shrink-0 place-items-center rounded-2xl bg-blue text-white">
+                  <span className="text-[0.7rem] font-bold uppercase tracking-[0.1em] opacity-90">
+                    <LocalTime iso={w.startsAt.toISOString()} mode="month" />
+                  </span>
+                  <span className="font-display text-2xl font-bold leading-none">
+                    <LocalTime iso={w.startsAt.toISOString()} mode="day" />
+                  </span>
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-semibold text-reading">
+                    <LocalTime iso={w.startsAt.toISOString()} mode="date" />
+                  </span>
+                  <span className="mt-0.5 block text-sm text-muted">
+                    <LocalTime iso={w.startsAt.toISOString()} mode="time" /> · {minutes} minutes
+                  </span>
+                </span>
+              </div>
+
+              <ul className="flex min-w-0 flex-col justify-center gap-1.5 text-sm text-reading sm:border-l sm:border-line sm:pl-6">
+                <li className="flex items-center gap-2">
+                  <Globe size={16} className="shrink-0 text-blue" /> Online via Zoom
+                </li>
+                {w.speakerName ? (
+                  <li className="flex items-center gap-2">
+                    <Users size={16} className="shrink-0 text-blue" />
+                    <span className="min-w-0">
+                      {w.speakerName}
+                      {w.speakerTitle ? <span className="text-muted">, {w.speakerTitle}</span> : null}
+                    </span>
+                  </li>
+                ) : null}
+              </ul>
+            </div>
+
+            {/* On a phone the sign-up card is a long way down, so the hero
+                carries a link to it. */}
+            {w.status === "cancelled" || isPast ? null : (
+              <a href="#register" className="btn btn-primary mt-7 lg:hidden">
+                Save my free place
+              </a>
+            )}
           </div>
+
           <div className="lg:col-span-5">
-            <Cover title={w.title} image={w.coverImage} className="aspect-[4/3] rounded-[1.6rem] shadow-lift" sizes="(max-width:1024px) 92vw, 480px" priority />
+            <Cover
+              title={w.title}
+              image={w.coverImage}
+              fit="contain"
+              className="aspect-[4/3] rounded-[1.6rem] shadow-lift ring-1 ring-line"
+              sizes="(max-width:1024px) 92vw, 480px"
+              priority
+            />
           </div>
         </div>
       </section>
 
-      <section className="bg-white py-16">
-        <div className="container-x grid gap-12 lg:grid-cols-12">
-          <article className="prose-ksa max-w-none lg:col-span-7" dangerouslySetInnerHTML={{ __html: markdownToHtml(w.description || w.summary) }} />
-          <aside className="lg:col-span-5">
-            <div className="sticky top-28 rounded-[1.5rem] bg-mist p-7 ring-1 ring-line">
+      <section className="bg-mist py-14 lg:py-20">
+        <div className="container-x grid gap-8 lg:grid-cols-12 lg:gap-12">
+          <article
+            className="prose-ksa max-w-none rounded-[1.5rem] bg-white p-7 ring-1 ring-line sm:p-10 lg:col-span-7"
+            dangerouslySetInnerHTML={{ __html: markdownToHtml(w.description || w.summary) }}
+          />
+          <aside id="register" className="scroll-mt-24 lg:col-span-5">
+            <div className="sticky top-28 overflow-hidden rounded-[1.5rem] bg-white shadow-lift ring-1 ring-line">
               {w.status === "cancelled" ? (
-                <p className="font-semibold text-danger">This webinar has been cancelled.</p>
+                <p className="p-7 font-semibold text-danger">This webinar has been cancelled.</p>
               ) : isPast ? (
-                <p className="text-muted">This session has already taken place. See <Link href="/webinars" className="text-blue underline">upcoming webinars</Link>.</p>
+                <div className="p-7">
+                  <p className="font-display text-xl text-reading">This session is over</p>
+                  <p className="mt-2 text-muted">
+                    See{" "}
+                    <Link href="/webinars" className="font-semibold text-blue underline">
+                      what is coming up next
+                    </Link>
+                    .
+                  </p>
+                </div>
               ) : (
                 <>
-                  <p className="font-display text-2xl text-ink">Save your free place</p>
-                  <p className="mb-6 mt-2 text-sm text-muted">
-                    Registration uses your KSA account. The Zoom link is emailed to you and shown in your dashboard.
-                  </p>
-                  <Suspense fallback={<div className="h-12 animate-pulse rounded-full bg-mist-200" />}>
-                    <Registration slug={w.slug} webinarId={w.id} full={!!w.capacity && w.registrations >= w.capacity} />
-                  </Suspense>
-                  <a href={`/api/webinars/${w.slug}/ics`} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue hover:underline">
-                    <Download size={16} /> Add to calendar
-                  </a>
+                  <div className="border-b border-line bg-blue-50 px-7 py-5">
+                    <p className="font-display text-2xl text-reading">Save your free place</p>
+                    <p className="mt-1 text-sm text-muted">No charge, and no card needed.</p>
+                  </div>
+                  <div className="p-7">
+                    <Suspense fallback={<div className="h-12 animate-pulse rounded-full bg-mist-200" />}>
+                      <Registration slug={w.slug} webinarId={w.id} full={!!w.capacity && w.registrations >= w.capacity} />
+                    </Suspense>
+
+                    <ul className="mt-6 space-y-2.5 border-t border-line pt-5 text-sm text-reading">
+                      <li className="flex items-start gap-2.5">
+                        <CheckCircle size={17} className="mt-px shrink-0 text-success" /> The Zoom link is emailed to you
+                      </li>
+                      <li className="flex items-start gap-2.5">
+                        <CheckCircle size={17} className="mt-px shrink-0 text-success" /> It is also in your dashboard
+                      </li>
+                      <li className="flex items-start gap-2.5">
+                        <CheckCircle size={17} className="mt-px shrink-0 text-success" /> Cancel at any time
+                      </li>
+                    </ul>
+
+                    <a
+                      href={`/api/webinars/${w.slug}/ics`}
+                      className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue hover:underline"
+                    >
+                      <Download size={16} /> Add to my calendar
+                    </a>
+                  </div>
                 </>
               )}
             </div>
