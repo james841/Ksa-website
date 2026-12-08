@@ -13,6 +13,11 @@ import { workbookToDocx } from "@/lib/workbook/docx";
  *
  * A workbook holds a person's own writing, so it is built for the signed-in
  * learner and nobody else: there is no way to ask for someone else's.
+ *
+ * The full portfolio only downloads once the learner has reached the final
+ * unit and, where there is a fee, paid it. Both are checked here as well as
+ * on the page, because a hidden button is not a rule: the address is easy to
+ * guess and would otherwise hand over the whole document.
  */
 export async function GET(req: Request, { params }: RouteContext<"/api/workbook/[courseId]">) {
   const { courseId } = await params;
@@ -35,6 +40,12 @@ export async function GET(req: Request, { params }: RouteContext<"/api/workbook/
     moduleId: url.searchParams.get("unit") ?? undefined,
   });
   if (!doc) return new Response("There is nothing to download yet.", { status: 404 });
+  if (!doc.unlocked) {
+    return new Response(`Your portfolio becomes available to download when you reach ${doc.finalUnit}.`, { status: 403 });
+  }
+  if (!doc.feePaid) {
+    return new Response("Your portfolio download has not been paid for yet.", { status: 402 });
+  }
 
   const buffer = await workbookToDocx(doc);
   return new Response(new Uint8Array(buffer), {

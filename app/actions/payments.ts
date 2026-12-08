@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { and, eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth/session";
-import { paymentsEnabled } from "@/lib/payments/payfast";
+import { paymentsEnabled, portfolioFeeCents, portfolioFeeEnabled } from "@/lib/payments/payfast";
 
 /**
  * Starts a course payment: saves a pending payment and sends the learner to the
@@ -37,6 +37,62 @@ export async function startCoursePayment(slug: string) {
       courseId: course.id,
       amountCents: course.priceCents,
       currency: course.currency,
+      email: user.email,
+    })
+    .returning({ id: schema.payments.id });
+
+  redirect(`/checkout/${payment.id}`);
+}
+
+/**
+ * Starts the payment for the Topic Development Portfolio.
+ *
+ * The fee is for the finished document, so it is only offered to a learner who
+ * has reached the last unit; buildWorkbook decides that, and the download route
+ * checks it again. Nothing here releases the file: only PayFast's confirmation
+ * does, in the same way as a course payment.
+ */
+export async function startPortfolioPayment(courseId: string) {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+  if (!portfolioFeeEnabled()) redirect("/dashboard/courses");
+
+  const [course] = await db.select().from(schema.courses).where(eq(schema.courses.id, courseId)).limit(1);
+  if (!course) redirect("/dashboard/courses");
+  const workbookPath = `/learn/${course.slug}/workbook`;
+
+  // Only a learner on the course, and only one who has not already paid.
+  const [enrolled] = await db
+    .select({ id: schema.enrollments.id })
+    .from(schema.enrollments)
+    .where(and(eq(schema.enrollments.courseId, course.id), eq(schema.enrollments.userId, user.id)))
+    .limit(1);
+  if (!enrolled) redirect(`/courses/${course.slug}`);
+
+  const [paid] = await db
+    .select({ id: schema.payments.id })
+    .from(schema.payments)
+    .where(
+      and(
+        eq(schema.payments.courseId, course.id),
+        eq(schema.payments.userId, user.id),
+        eq(schema.payments.purpose, "portfolio"),
+        eq(schema.payments.status, "paid"),
+      ),
+    )
+    .limit(1);
+  if (paid) redirect(workbookPath);
+
+  const reference = `KSA-PF-${course.slug.slice(0, 10)}-${randomUUID().slice(0, 8)}`.toUpperCase();
+  const [payment] = await db
+    .insert(schema.payments)
+    .values({
+      reference,
+      userId: user.id,
+      courseId: course.id,
+      amountCents: portfolioFeeCents(),
+      currency: course.currency,
+      purpose: "portfolio",
       email: user.email,
     })
     .returning({ id: schema.payments.id });

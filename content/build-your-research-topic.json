@@ -49,8 +49,8 @@
                   "question": "What should the student do before deciding whether the topic is suitable for a PhD?",
                   "options": [
                     {
-                      "text": "Expand the study to five organisations to demonstrate sufficient scope.",
-                      "feedback": "Increasing the number of organisations may increase the workload and scope, but it does not automatically strengthen the intellectual contribution."
+                      "text": "Commit to developing a model to demonstrate doctoral-level originality.",
+                      "feedback": "Developing a model is one possible form of contribution. Adding it to a title does not establish originality or doctoral suitability."
                     },
                     {
                       "text": "Examine the programme expectations and clarify the intended original contribution.",
@@ -58,8 +58,8 @@
                       "feedback": "A topic should be evaluated against the programme expectations, the intended original contribution and the research needed to support that contribution."
                     },
                     {
-                      "text": "Commit to developing a model to demonstrate doctoral-level originality.",
-                      "feedback": "Developing a model is one possible form of contribution. Adding it to a title does not establish originality or doctoral suitability."
+                      "text": "Expand the study to five organisations to demonstrate sufficient scope.",
+                      "feedback": "Increasing the number of organisations may increase the workload and scope, but it does not automatically strengthen the intellectual contribution."
                     }
                   ]
                 },
@@ -71,17 +71,17 @@
                   "question": "Can this still be suitable for a PhD?",
                   "options": [
                     {
+                      "text": "Potentially. Suitability depends on the originality, depth, feasibility and programme expectations.",
+                      "correct": true,
+                      "feedback": "A focused study can make a meaningful original contribution. Its suitability depends on what it seeks to contribute and whether the proposed research can credibly support that contribution."
+                    },
+                    {
                       "text": "No. A doctoral study must involve multiple organisations.",
                       "feedback": "The number of research sites does not independently determine whether a study meets doctoral expectations."
                     },
                     {
                       "text": "Yes. It is automatically suitable because the student intends to extend theory.",
                       "feedback": "An intention to extend theory is promising, but the contribution must be justified and supported by a rigorous research design."
-                    },
-                    {
-                      "text": "Potentially. Suitability depends on the originality, depth, feasibility and programme expectations.",
-                      "correct": true,
-                      "feedback": "A focused study can make a meaningful original contribution. Its suitability depends on what it seeks to contribute and whether the proposed research can credibly support that contribution."
                     }
                   ]
                 }
@@ -188,20 +188,20 @@
                       "text": "Curiosity"
                     },
                     {
-                      "text": "Observation",
-                      "correct": true
-                    },
-                    {
-                      "text": "Frustration"
-                    },
-                    {
-                      "text": "Social or institutional concerns"
+                      "text": "Professional or personal experience"
                     },
                     {
                       "text": "Reading"
                     },
                     {
-                      "text": "Professional or personal experience"
+                      "text": "Social or institutional concerns"
+                    },
+                    {
+                      "text": "Frustration"
+                    },
+                    {
+                      "text": "Observation",
+                      "correct": true
                     }
                   ]
                 },
@@ -277,23 +277,23 @@
                   "explanation": "Other combinations can be reasonable. The important distinction is between what prompted the idea and what evidence would later support an argument.",
                   "options": [
                     {
-                      "text": "Curiosity"
-                    },
-                    {
-                      "text": "Observation"
-                    },
-                    {
                       "text": "Frustration"
+                    },
+                    {
+                      "text": "Professional or personal experience"
+                    },
+                    {
+                      "text": "Reading"
                     },
                     {
                       "text": "Social or institutional concerns",
                       "correct": true
                     },
                     {
-                      "text": "Reading"
+                      "text": "Observation"
                     },
                     {
-                      "text": "Professional or personal experience"
+                      "text": "Curiosity"
                     }
                   ]
                 },
@@ -338,23 +338,23 @@
                   "explanation": "Other combinations can be reasonable. The important distinction is between what prompted the idea and what evidence would later support an argument.",
                   "options": [
                     {
-                      "text": "Curiosity",
-                      "correct": true
+                      "text": "Frustration"
                     },
                     {
                       "text": "Observation"
                     },
                     {
-                      "text": "Frustration"
+                      "text": "Professional or personal experience"
                     },
                     {
                       "text": "Social or institutional concerns"
                     },
                     {
-                      "text": "Reading"
+                      "text": "Curiosity",
+                      "correct": true
                     },
                     {
-                      "text": "Professional or personal experience"
+                      "text": "Reading"
                     }
                   ]
                 }
@@ -420,6 +420,10 @@
                   "question": "Which next step would help the student develop a more sustainable research interest?",
                   "options": [
                     {
+                      "text": "Choose an AI topic that is likely to attract publication opportunities.",
+                      "feedback": "Publication opportunities are worth considering, but they do not replace a genuine intellectual reason for pursuing an inquiry."
+                    },
+                    {
                       "text": "Identify the most frequently published AI research topics.",
                       "feedback": "Popular topics can provide inspiration, but popularity alone may not sustain engagement throughout a research project."
                     },
@@ -427,10 +431,6 @@
                       "text": "Identify a specific issue involving AI that they genuinely want to understand.",
                       "correct": true,
                       "feedback": "A fashionable subject can become a meaningful research interest when it is connected to a specific issue the researcher genuinely wants to understand."
-                    },
-                    {
-                      "text": "Choose an AI topic that is likely to attract publication opportunities.",
-                      "feedback": "Publication opportunities are worth considering, but they do not replace a genuine intellectual reason for pursuing an inquiry."
                     }
                   ]
                 },
@@ -445,13 +445,13 @@
                       "feedback": "Selecting only supportive evidence risks confirmation bias. Research requires openness to evidence that challenges your expectations."
                     },
                     {
-                      "text": "Change the topic to avoid contradictory findings.",
-                      "feedback": "Contradictory evidence is not necessarily a reason to abandon an interest. It may reveal a more interesting research problem."
-                    },
-                    {
                       "text": "Explore why the effects of AI may differ, even if the findings challenge the original assumption.",
                       "correct": true,
                       "feedback": "Genuine intellectual curiosity involves wanting to understand what is happening, rather than simply proving what you already believe."
+                    },
+                    {
+                      "text": "Change the topic to avoid contradictory findings.",
+                      "feedback": "Contradictory evidence is not necessarily a reason to abandon an interest. It may reveal a more interesting research problem."
                     }
                   ]
                 },
@@ -467,12 +467,12 @@
                       "feedback": "A meaningful unresolved question can provide intellectual motivation even when the research process becomes demanding."
                     },
                     {
-                      "text": "The expectation that AI will remain a fashionable research subject.",
-                      "feedback": "Research trends can change. Depending primarily on popularity makes sustained engagement more difficult."
-                    },
-                    {
                       "text": "The amount of time already invested in the topic.",
                       "feedback": "Previous investment may encourage persistence, but it does not necessarily indicate that the research interest remains meaningful."
+                    },
+                    {
+                      "text": "The expectation that AI will remain a fashionable research subject.",
+                      "feedback": "Research trends can change. Depending primarily on popularity makes sustained engagement more difficult."
                     }
                   ]
                 }
@@ -621,18 +621,18 @@
                   "question": "Which kind of statement is this?",
                   "options": [
                     {
-                      "text": "Observed condition",
-                      "correct": true,
-                      "feedback": "An observation still needs credible support. The records describe an apparent condition, not a cause."
+                      "text": "Possible consequence"
+                    },
+                    {
+                      "text": "Preferred intervention"
                     },
                     {
                       "text": "Proposed explanation"
                     },
                     {
-                      "text": "Possible consequence"
-                    },
-                    {
-                      "text": "Preferred intervention"
+                      "text": "Observed condition",
+                      "correct": true,
+                      "feedback": "An observation still needs credible support. The records describe an apparent condition, not a cause."
                     }
                   ]
                 },
@@ -644,7 +644,10 @@
                   "question": "Which kind of statement is this?",
                   "options": [
                     {
-                      "text": "Observed condition"
+                      "text": "Preferred intervention"
+                    },
+                    {
+                      "text": "Possible consequence"
                     },
                     {
                       "text": "Proposed explanation",
@@ -652,10 +655,7 @@
                       "feedback": "A possible explanation should remain labelled as possible until evidence supports it."
                     },
                     {
-                      "text": "Possible consequence"
-                    },
-                    {
-                      "text": "Preferred intervention"
+                      "text": "Observed condition"
                     }
                   ]
                 },
@@ -667,18 +667,18 @@
                   "question": "Which kind of statement is this?",
                   "options": [
                     {
-                      "text": "Observed condition"
-                    },
-                    {
-                      "text": "Proposed explanation"
-                    },
-                    {
                       "text": "Possible consequence",
                       "correct": true,
                       "feedback": "This proposes what may follow, which is a consequence rather than a description of what is happening."
                     },
                     {
+                      "text": "Proposed explanation"
+                    },
+                    {
                       "text": "Preferred intervention"
+                    },
+                    {
+                      "text": "Observed condition"
                     }
                   ]
                 },
@@ -693,15 +693,15 @@
                       "text": "Observed condition"
                     },
                     {
+                      "text": "Preferred intervention",
+                      "correct": true,
+                      "feedback": "A call for workshops assumes an intervention before the circumstances are understood."
+                    },
+                    {
                       "text": "Proposed explanation"
                     },
                     {
                       "text": "Possible consequence"
-                    },
-                    {
-                      "text": "Preferred intervention",
-                      "correct": true,
-                      "feedback": "A call for workshops assumes an intervention before the circumstances are understood."
                     }
                   ]
                 },
@@ -716,15 +716,15 @@
                       "text": "Observed condition"
                     },
                     {
+                      "text": "Preferred intervention"
+                    },
+                    {
                       "text": "Proposed explanation",
                       "correct": true,
                       "feedback": "This is an explanation, but an unsupported one: it adds blame without establishing the cause."
                     },
                     {
                       "text": "Possible consequence"
-                    },
-                    {
-                      "text": "Preferred intervention"
                     }
                   ]
                 },
@@ -736,18 +736,18 @@
                   "question": "Which kind of statement is this?",
                   "options": [
                     {
-                      "text": "Observed condition",
-                      "correct": true,
-                      "feedback": "Like the attendance records, this describes an apparent condition in the case."
-                    },
-                    {
-                      "text": "Proposed explanation"
+                      "text": "Preferred intervention"
                     },
                     {
                       "text": "Possible consequence"
                     },
                     {
-                      "text": "Preferred intervention"
+                      "text": "Proposed explanation"
+                    },
+                    {
+                      "text": "Observed condition",
+                      "correct": true,
+                      "feedback": "Like the attendance records, this describes an apparent condition in the case."
                     }
                   ]
                 }
@@ -835,6 +835,8 @@
                 {
                   "label": "Low participation",
                   "title": "Low participation",
+                  "scenarioLabel": "The situation",
+                  "scenario": "Participation in academic support appears low. Four other things have been noticed alongside it: timetable clashes, stigma, missed learning opportunities and reduced confidence. None of the relationships between them has been verified.",
                   "question": "Where does this belong in the problem tree?",
                   "options": [
                     {
@@ -843,18 +845,20 @@
                       "correct": true
                     },
                     {
-                      "text": "Possible roots",
-                      "feedback": "The roots hold what may cause the problem. This is the problem itself."
-                    },
-                    {
                       "text": "Possible branches",
                       "feedback": "The branches hold what may follow from the problem. This is the problem itself."
+                    },
+                    {
+                      "text": "Possible roots",
+                      "feedback": "The roots hold what may cause the problem. This is the problem itself."
                     }
                   ]
                 },
                 {
                   "label": "Timetable clashes",
                   "title": "Timetable clashes",
+                  "scenarioLabel": "The situation",
+                  "scenario": "Participation in academic support appears low. Four other things have been noticed alongside it: timetable clashes, stigma, missed learning opportunities and reduced confidence. None of the relationships between them has been verified.",
                   "question": "Where does this belong in the problem tree?",
                   "options": [
                     {
@@ -862,19 +866,21 @@
                       "feedback": "The trunk holds the problem being investigated, not one of its possible causes."
                     },
                     {
+                      "text": "Possible branches",
+                      "feedback": "The branches hold possible consequences. A timetable clash would come before low participation, not after it."
+                    },
+                    {
                       "text": "Possible roots",
                       "feedback": "A timetable clash is a possible cause of low participation. It stays unverified until evidence supports it.",
                       "correct": true
-                    },
-                    {
-                      "text": "Possible branches",
-                      "feedback": "The branches hold possible consequences. A timetable clash would come before low participation, not after it."
                     }
                   ]
                 },
                 {
                   "label": "Stigma",
                   "title": "Stigma",
+                  "scenarioLabel": "The situation",
+                  "scenario": "Participation in academic support appears low. Four other things have been noticed alongside it: timetable clashes, stigma, missed learning opportunities and reduced confidence. None of the relationships between them has been verified.",
                   "question": "Where does this belong in the problem tree?",
                   "options": [
                     {
@@ -895,35 +901,39 @@
                 {
                   "label": "Missed learning opportunities",
                   "title": "Missed learning opportunities",
+                  "scenarioLabel": "The situation",
+                  "scenario": "Participation in academic support appears low. Four other things have been noticed alongside it: timetable clashes, stigma, missed learning opportunities and reduced confidence. None of the relationships between them has been verified.",
                   "question": "Where does this belong in the problem tree?",
                   "options": [
                     {
-                      "text": "Trunk",
-                      "feedback": "The trunk holds the problem being investigated, not one of its possible consequences."
+                      "text": "Possible branches",
+                      "feedback": "Missed learning opportunities are a possible consequence of low participation, and stay unverified until evidence supports the link.",
+                      "correct": true
                     },
                     {
                       "text": "Possible roots",
                       "feedback": "The roots hold possible causes. Missed learning opportunities would follow from low participation rather than cause it."
                     },
                     {
-                      "text": "Possible branches",
-                      "feedback": "Missed learning opportunities are a possible consequence of low participation, and stay unverified until evidence supports the link.",
-                      "correct": true
+                      "text": "Trunk",
+                      "feedback": "The trunk holds the problem being investigated, not one of its possible consequences."
                     }
                   ]
                 },
                 {
                   "label": "Reduced confidence",
                   "title": "Reduced confidence",
+                  "scenarioLabel": "The situation",
+                  "scenario": "Participation in academic support appears low. Four other things have been noticed alongside it: timetable clashes, stigma, missed learning opportunities and reduced confidence. None of the relationships between them has been verified.",
                   "question": "Where does this belong in the problem tree?",
                   "options": [
                     {
-                      "text": "Trunk",
-                      "feedback": "The trunk holds the problem being investigated, not one of its possible consequences."
-                    },
-                    {
                       "text": "Possible roots",
                       "feedback": "The roots hold possible causes. Reduced confidence would follow from low participation rather than cause it."
+                    },
+                    {
+                      "text": "Trunk",
+                      "feedback": "The trunk holds the problem being investigated, not one of its possible consequences."
                     },
                     {
                       "text": "Possible branches",
@@ -1140,6 +1150,10 @@
                   "question": "What is the focus of this inquiry?",
                   "options": [
                     {
+                      "text": "Novel",
+                      "feedback": "A novel is the study object of inquiry B, not the focus of this one."
+                    },
+                    {
                       "text": "Perceived barriers",
                       "correct": true,
                       "feedback": "The focus is what is being investigated: the barriers students perceive."
@@ -1147,10 +1161,6 @@
                     {
                       "text": "Achievement scores",
                       "feedback": "Achievement scores are not part of this inquiry."
-                    },
-                    {
-                      "text": "Novel",
-                      "feedback": "A novel is the study object of inquiry B, not the focus of this one."
                     }
                   ]
                 },
@@ -1207,13 +1217,13 @@
                   "question": "What is the focus of this inquiry?",
                   "options": [
                     {
+                      "text": "Student scores",
+                      "feedback": "Student scores are not part of this inquiry."
+                    },
+                    {
                       "text": "Representations of belonging",
                       "correct": true,
                       "feedback": "The focus is what is being investigated: how belonging is represented."
-                    },
-                    {
-                      "text": "Student scores",
-                      "feedback": "Student scores are not part of this inquiry."
                     }
                   ]
                 },
@@ -1265,13 +1275,13 @@
                   "question": "What is the focus of this inquiry?",
                   "options": [
                     {
+                      "text": "Farmer perceptions",
+                      "feedback": "Farmer perceptions would be a different inquiry, with a different study object."
+                    },
+                    {
                       "text": "Classification accuracy",
                       "correct": true,
                       "feedback": "The focus is what is being investigated: how accurately the classifier performs."
-                    },
-                    {
-                      "text": "Farmer perceptions",
-                      "feedback": "Farmer perceptions would be a different inquiry, with a different study object."
                     }
                   ]
                 },
@@ -1406,17 +1416,17 @@
                   "question": "What must the learner explain?",
                   "options": [
                     {
-                      "text": "Why the new setting could matter to the phenomenon.",
-                      "correct": true,
-                      "feedback": "Differences in support delivery or student circumstances may matter, but they must be evidenced and checked against the literature."
-                    },
-                    {
                       "text": "Why the institution's name sounds distinctive.",
                       "feedback": "This is cosmetic. A different name changes nothing about the inquiry."
                     },
                     {
                       "text": "Why a new date guarantees new knowledge.",
                       "feedback": "This confuses recency with contribution."
+                    },
+                    {
+                      "text": "Why the new setting could matter to the phenomenon.",
+                      "correct": true,
+                      "feedback": "Differences in support delivery or student circumstances may matter, but they must be evidenced and checked against the literature."
                     }
                   ]
                 }
@@ -1507,11 +1517,13 @@
               "stages": [
                 {
                   "label": "The question",
+                  "scenarioLabel": "The situation",
+                  "scenario": "A learner has narrowed an interest in academic support down to three possible questions. Only one of them can become the central question of the study.",
                   "question": "Which of these would you take forward?",
                   "options": [
                     {
-                      "text": "Why do lazy students refuse support?",
-                      "feedback": "This embeds a judgement and assumes refusal. Both would have to be established before the question could be asked."
+                      "text": "What is the impact of education on society?",
+                      "feedback": "This is too broad for the intended inquiry."
                     },
                     {
                       "text": "What barriers do first-year students perceive when deciding whether to participate in academic support at a selected university?",
@@ -1519,8 +1531,8 @@
                       "feedback": "This identifies the population, the phenomenon, the decision stage and the setting, without prescribing a particular barrier."
                     },
                     {
-                      "text": "What is the impact of education on society?",
-                      "feedback": "This is too broad for the intended inquiry."
+                      "text": "Why do lazy students refuse support?",
+                      "feedback": "This embeds a judgement and assumes refusal. Both would have to be established before the question could be asked."
                     }
                   ]
                 }
@@ -1658,16 +1670,18 @@
               "stages": [
                 {
                   "label": "The log",
+                  "scenarioLabel": "The situation",
+                  "scenario": "Two learners are asked to describe how they found their sources.",
                   "question": "Which log is reproducible?",
                   "options": [
-                    {
-                      "text": "I searched the internet.",
-                      "feedback": "This lacks the information needed to repeat the process."
-                    },
                     {
                       "text": "Service, date, exact query, filters, relevance decisions, sources retained.",
                       "correct": true,
                       "feedback": "Each of these is needed to repeat the search, and to show how the sources were chosen."
+                    },
+                    {
+                      "text": "I searched the internet.",
+                      "feedback": "This lacks the information needed to repeat the process."
                     }
                   ]
                 }
@@ -1746,21 +1760,21 @@
                   "question": "Which claim do they support?",
                   "options": [
                     {
+                      "text": "All students avoid support because of stigma.",
+                      "feedback": "This universalises. No claim about all students can rest on these cards."
+                    },
+                    {
                       "text": "No research exists.",
                       "feedback": "This overclaims absence. A handful of cards cannot show that nothing has been published."
+                    },
+                    {
+                      "text": "Interviews are always superior.",
+                      "feedback": "This asserts a methodological superiority the cards do not support."
                     },
                     {
                       "text": "The cards do not directly answer the current local decision-stage question.",
                       "correct": true,
                       "feedback": "This is what the cards support. They leave the local, decision-stage question unanswered."
-                    },
-                    {
-                      "text": "All students avoid support because of stigma.",
-                      "feedback": "This universalises. No claim about all students can rest on these cards."
-                    },
-                    {
-                      "text": "Interviews are always superior.",
-                      "feedback": "This asserts a methodological superiority the cards do not support."
                     }
                   ]
                 }
@@ -1840,6 +1854,8 @@
               "stages": [
                 {
                   "label": "The claim",
+                  "scenarioLabel": "The situation",
+                  "scenario": "A learner wants to claim there is a gap in the literature. Three different reasons are offered for it.",
                   "question": "Which of these is potentially defensible?",
                   "options": [
                     {
@@ -1847,13 +1863,13 @@
                       "feedback": "A different name, on its own, is cosmetic."
                     },
                     {
+                      "text": "The article is five years old, so it is invalid.",
+                      "feedback": "Age does not establish invalidity."
+                    },
+                    {
                       "text": "Earlier studies concern a materially different support system, so I need to examine how those conditions shape participation.",
                       "correct": true,
                       "feedback": "Potentially defensible. It still has to be verified: the material differences, their relevance to participation, and whether existing studies already address the question."
-                    },
-                    {
-                      "text": "The article is five years old, so it is invalid.",
-                      "feedback": "Age does not establish invalidity."
                     }
                   ]
                 }
@@ -2133,12 +2149,10 @@
               "stages": [
                 {
                   "label": "The title",
+                  "scenarioLabel": "The situation",
+                  "scenario": "Amara's inquiry concerns first-year students' perceived barriers to participation in academic support. Three possible titles are on the table for the next version.",
                   "question": "Which is a focused continuation of Amara's inquiry?",
                   "options": [
-                    {
-                      "text": "Students' experiences of academic support.",
-                      "feedback": "This broadens the focus."
-                    },
                     {
                       "text": "First-year students' perceived barriers to participation in academic support at a selected public university.",
                       "correct": true,
@@ -2147,6 +2161,10 @@
                     {
                       "text": "The causal impact of support on student achievement.",
                       "feedback": "This changes the claim to causation, which is a different study."
+                    },
+                    {
+                      "text": "Students' experiences of academic support.",
+                      "feedback": "This broadens the focus."
                     }
                   ]
                 }
@@ -2442,13 +2460,13 @@
                       "feedback": "This breaks the alignment between the question and the evidence."
                     },
                     {
+                      "text": "Claim access because you are an employee.",
+                      "feedback": "This confuses employment with permission."
+                    },
+                    {
                       "text": "Negotiate a legitimate alternative, or revise the question and the evidence plan.",
                       "correct": true,
                       "feedback": "Seek authorised anonymised records if they suit the question. Otherwise revise the question to fit evidence you can legitimately access."
-                    },
-                    {
-                      "text": "Claim access because you are an employee.",
-                      "feedback": "This confuses employment with permission."
                     }
                   ]
                 }
@@ -2988,13 +3006,13 @@
                   "question": "Which response would you choose?",
                   "options": [
                     {
-                      "text": "Delete it all.",
-                      "feedback": "Deleting the question changes the wording rather than the scope, and throws away the work behind it."
-                    },
-                    {
                       "text": "Explain the focus, propose boundaries, and ask whether these address the concern.",
                       "correct": true,
                       "feedback": "This answers the comment with something concrete for the supervisor to react to."
+                    },
+                    {
+                      "text": "Delete it all.",
+                      "feedback": "Deleting the question changes the wording rather than the scope, and throws away the work behind it."
                     },
                     {
                       "text": "Abandon the subject immediately.",
@@ -3349,6 +3367,8 @@
               "stages": [
                 {
                   "label": "The explanation",
+                  "scenarioLabel": "The situation",
+                  "scenario": "Two learners are asked the same question by a supervisor: what is your research about, and why does it matter?",
                   "question": "Which explanation is stronger?",
                   "options": [
                     {
@@ -3457,13 +3477,13 @@
                       "feedback": "This confuses learning with approval."
                     },
                     {
+                      "text": "All readiness concerns automatically resolved.",
+                      "feedback": "This conceals unresolved blockers."
+                    },
+                    {
                       "text": "Course requirements completed. The access issue and the next action remain in the portfolio.",
                       "correct": true,
                       "feedback": "Course completion can be recorded on its own. The access issue stays recorded, along with what you plan to do about it."
-                    },
-                    {
-                      "text": "All readiness concerns automatically resolved.",
-                      "feedback": "This conceals unresolved blockers."
                     }
                   ]
                 }

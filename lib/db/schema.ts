@@ -729,6 +729,13 @@ export const payments = pgTable(
       .references(() => courses.id, { onDelete: "cascade" }),
     amountCents: integer("amount_cents").notNull(),
     currency: text("currency").default("ZAR").notNull(),
+    /*
+     * What the money buys. "course" enrols the learner; "portfolio" releases
+     * the Topic Development Portfolio for download at the end of the course.
+     * Everything paid before this column existed was a course payment, which
+     * is why that is the default.
+     */
+    purpose: text("purpose").$type<"course" | "portfolio">().default("course").notNull(),
     status: paymentStatus("status").default("pending").notNull(),
     provider: text("provider").default("payfast").notNull(),
     providerPaymentId: text("provider_payment_id"),

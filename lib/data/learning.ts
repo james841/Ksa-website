@@ -22,6 +22,9 @@ export async function getCourseForLearner(slug: string, user: SessionUser | null
         isPreview: schema.lessons.isPreview,
         position: schema.lessons.position,
         published: schema.lessons.published,
+        // Only the field keys are wanted, to see whether the workbook is
+        // filled in, but jsonb comes back whole.
+        workbook: schema.lessons.workbook,
       })
       .from(schema.lessons)
       .where(and(eq(schema.lessons.courseId, course.id), isAdmin ? undefined : eq(schema.lessons.published, true)))
@@ -49,12 +52,58 @@ export async function getCourseForLearner(slug: string, user: SessionUser | null
 
   const ordered = modules.flatMap((m) => lessons.filter((l) => l.moduleId === m.id));
   const hasAccess = isAdmin || !!enrollment;
+
+  /*
+   * The workbook gate.
+   *
+   * A lesson opens once every lesson before it has its workbook filled in.
+   * The course is a portfolio built one lesson at a time, so arriving at
+   * Unit 4 with Units 1 to 3 empty leaves nothing to work from.
+   *
+   * A lesson with no workbook fields is already satisfied, and so is every
+   * lesson for an admin, who has to be able to look at the course without
+   * writing a portfolio of their own.
+   */
+  const written = user
+    ? await db
+        .select({ lessonId: schema.lessonAnswers.lessonId, fields: schema.lessonAnswers.fields })
+        .from(schema.lessonAnswers)
+        .where(and(eq(schema.lessonAnswers.userId, user.id), eq(schema.lessonAnswers.courseId, course.id)))
+    : [];
+  const byLesson = new Map(written.map((w) => [w.lessonId, w.fields ?? {}]));
+
+  const workbookDone = new Set(
+    ordered
+      .filter((l) => {
+        const keys = (l.workbook?.fields ?? []).map((f) => f.key);
+        if (!keys.length) return true;
+        const saved = byLesson.get(l.id) ?? {};
+        return keys.every((k) => (saved[k] ?? "").trim().length > 0);
+      })
+      .map((l) => l.id),
+  );
+
+  // Nobody is gated out of the free preview lessons: without an enrolment
+  // there is nowhere to save a workbook in the first place.
+  const locked = new Set<string>();
+  if (!isAdmin && hasAccess) {
+    let blocked = false;
+    for (const l of ordered) {
+      if (blocked) locked.add(l.id);
+      else if (!workbookDone.has(l.id)) blocked = true;
+    }
+  }
+
   return {
     course,
     enrollment,
     hasAccess,
     completed,
     ordered,
+    /** Lessons whose workbook is filled in, or that have no workbook. */
+    workbookDone,
+    /** Lessons that cannot be opened yet, because an earlier workbook is empty. */
+    locked,
     modules: modules.map((m) => ({ ...m, lessons: lessons.filter((l) => l.moduleId === m.id) })),
   };
 }

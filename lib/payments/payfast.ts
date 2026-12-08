@@ -55,6 +55,22 @@ export function payfastConfig() {
 /** True when the website can take card payments. */
 export const paymentsEnabled = () => payfastConfig().ready;
 
+/**
+ * What a learner pays to download their finished portfolio, in cents.
+ *
+ * Set PORTFOLIO_FEE_CENTS to switch the fee on, for example 29900 for R299.
+ * Left unset it is zero, and the portfolio simply opens for download once the
+ * learner reaches the last unit. A price nobody has agreed is worse than no
+ * price at all, so there is no default figure here.
+ */
+export function portfolioFeeCents() {
+  const raw = Number.parseInt(process.env.PORTFOLIO_FEE_CENTS?.trim() ?? "", 10);
+  return Number.isFinite(raw) && raw > 0 ? raw : 0;
+}
+
+/** True when the portfolio has to be paid for before it downloads. */
+export const portfolioFeeEnabled = () => portfolioFeeCents() > 0 && paymentsEnabled();
+
 export const randsFromCents = (cents: number) => (cents / 100).toFixed(2);
 export const formatPrice = (cents: number, currency = "ZAR") =>
   new Intl.NumberFormat("en-ZA", { style: "currency", currency, maximumFractionDigits: 2 }).format(cents / 100);
@@ -87,6 +103,9 @@ export function checkoutFields(o: {
   firstName?: string;
   email?: string;
   courseSlug: string;
+  /** Where PayFast sends the learner back to. Defaults to the course page. */
+  returnPath?: string;
+  cancelPath?: string;
 }) {
   const { merchantId, merchantKey, passphrase, sandbox } = payfastConfig();
   const local = siteIsLocal();
@@ -96,8 +115,8 @@ export function checkoutFields(o: {
   const fields: Array<[string, string]> = [
     ["merchant_id", merchantId],
     ["merchant_key", merchantKey],
-    ["return_url", local ? "" : absoluteUrl(`/courses/${o.courseSlug}?payment=done`)],
-    ["cancel_url", local ? "" : absoluteUrl(`/courses/${o.courseSlug}?payment=cancelled`)],
+    ["return_url", local ? "" : absoluteUrl(o.returnPath ?? `/courses/${o.courseSlug}?payment=done`)],
+    ["cancel_url", local ? "" : absoluteUrl(o.cancelPath ?? `/courses/${o.courseSlug}?payment=cancelled`)],
     ["notify_url", local ? "" : absoluteUrl("/api/payfast/notify")],
     ["name_first", (o.firstName ?? "").slice(0, 100)],
     ["email_address", (o.email ?? "").slice(0, 100)],

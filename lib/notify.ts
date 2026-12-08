@@ -22,6 +22,7 @@ export type NotifyEvent =
   | "webinar_registration"
   | "course_enrolment"
   | "course_interest"
+  | "portfolio_payment"
   | "subscriber"
   | "new_user"
   | "campaign"
@@ -32,6 +33,7 @@ const SECTION_OF: Record<NotifyEvent, Section> = {
   webinar_registration: "webinars",
   course_enrolment: "courses",
   course_interest: "courses",
+  portfolio_payment: "courses",
   subscriber: "subscribers",
   new_user: "users",
   campaign: "campaigns",

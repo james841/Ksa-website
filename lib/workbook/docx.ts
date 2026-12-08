@@ -6,8 +6,11 @@ import type { WorkbookDoc, WorkbookLesson } from "./build";
  * Builds the Word document a learner downloads.
  *
  * It follows the course author's own layout: lesson title, outcome, the
- * practice question, then the inquiry fields, then the review line. The one
- * change is that the "[Type your response here]" slots arrive filled in.
+ * inquiry fields, then the review line. The one change is that the
+ * "[Type your response here]" slots arrive filled in.
+ *
+ * The practice questions are deliberately absent. This document is the
+ * learner's own inquiry, not a copy of the course.
  *
  * Generated in plain JavaScript so it works on serverless hosting, where there
  * is no Word and no LibreOffice to convert anything.
@@ -55,32 +58,6 @@ function lessonBlock(l: WorkbookLesson) {
   );
   if (l.unit) out.push(new Paragraph({ spacing: { after: 60 }, children: [text(l.unit, { color: GREY, size: 20 })] }));
   if (l.outcome) out.push(new Paragraph({ spacing: { after: 160 }, children: [text("Outcome  ", { bold: true, size: 20 }), text(l.outcome, { size: 20 })] }));
-
-  if (l.question) {
-    out.push(new Paragraph({ heading: HeadingLevel.HEADING_2, spacing: { before: 200, after: 80 }, children: [text("Practice before feedback", { bold: true, size: 24 })] }));
-    for (const line of l.question.split(/\n+/)) out.push(body(line));
-    l.options.forEach((opt, i) => {
-      const letter = String.fromCharCode(65 + i);
-      const picked = l.choice === i;
-      out.push(
-        new Paragraph({
-          spacing: { after: 60 },
-          indent: { left: 280 },
-          children: [
-            text(`${picked ? "☒" : "☐"} ${letter}  `, { bold: true, color: picked ? BLUE : GREY }),
-            text(opt, picked ? { bold: true } : {}),
-          ],
-        }),
-      );
-    });
-    if (l.task) out.push(body(l.task));
-    // A multiple-choice question is answered by the tick above. Only a written
-    // question needs space for prose, so only that one gets it.
-    if (!l.options.length || l.answer.trim()) {
-      out.push(label("Your answer"));
-      out.push(...response(l.answer));
-    }
-  }
 
   if (l.fields.length) {
     out.push(new Paragraph({ heading: HeadingLevel.HEADING_2, spacing: { before: 260, after: 80 }, children: [text("Develop your own inquiry", { bold: true, size: 24 })] }));

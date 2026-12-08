@@ -28,6 +28,12 @@ const expectedColumns: Array<[string, string]> = [
   ["course_modules", "outcome"],
   ["lessons", "code"],
   ["lessons", "practice"],
+  ["lessons", "workbook"],
+  ["lessons", "clinic"],
+  ["lesson_answers", "fields"],
+  // Added for the portfolio download fee. Without it every page that reads a
+  // payment fails, because select() with no column list asks for every column.
+  ["payments", "purpose"],
 ];
 
 async function main() {

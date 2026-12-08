@@ -15,7 +15,7 @@ import { ReadingProgress } from "@/components/courses/reading-progress";
 import { WorkbookForm } from "@/components/courses/workbook-form";
 import { ClinicBox } from "@/components/courses/clinic-box";
 import { DataSaverToggle } from "@/components/ui/data-saver-toggle";
-import { ArrowLeft, ArrowRight, Check, Download, File, X } from "@/components/ui/icons";
+import { ArrowLeft, ArrowRight, Check, Download, File, Lock, X } from "@/components/ui/icons";
 
 const fileSize = (n: number) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 
@@ -26,16 +26,17 @@ const fileSize = (n: number) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed
  */
 export const instant = false;
 
-export default function LessonPage({ params }: PageProps<"/learn/[slug]/[lessonId]">) {
+export default function LessonPage({ params, searchParams }: PageProps<"/learn/[slug]/[lessonId]">) {
   return (
     <Suspense fallback={<div className="grid min-h-dvh place-items-center text-muted">Loading lesson…</div>}>
-      <Lesson params={params} />
+      <Lesson params={params} searchParams={searchParams} />
     </Suspense>
   );
 }
 
-async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "params">) {
+async function Lesson({ params, searchParams }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "params" | "searchParams">) {
   const { slug, lessonId } = await params;
+  const sentBack = (await searchParams)?.finish === "1";
   const user = await getCurrentUser();
   const data = await getCourseForLearner(slug, user);
   if (!data) notFound();
@@ -45,6 +46,16 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
   // Server-side access check: enrolled learners and admins see everything; others only preview lessons.
   if (!data.hasAccess && !meta.isPreview) {
     redirect(user ? `/courses/${slug}` : `/login?next=${encodeURIComponent(`/learn/${slug}/${lessonId}`)}`);
+  }
+
+  /*
+   * The workbook gate, enforced here rather than only on the buttons. A
+   * learner sent back lands on the lesson they still owe, with a note saying
+   * so, instead of on an error.
+   */
+  if (data.locked.has(lessonId)) {
+    const owed = data.ordered.find((l) => !data.workbookDone.has(l.id));
+    redirect(owed ? `/learn/${slug}/${owed.id}?finish=1` : `/learn/${slug}`);
   }
 
   const content = await getLessonContent(lessonId, user?.id);
@@ -66,6 +77,8 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
   // knows where they are without opening the contents.
   const unitIndex = data.modules.findIndex((m) => m.lessons.some((l) => l.id === lessonId));
   const unitLabel = unitIndex >= 0 ? moduleLabel(data.modules[unitIndex].title, unitIndex) : null;
+  // How much of this lesson's workbook is still empty, for the Next button.
+  const workbookLeft = (lesson.workbook?.fields ?? []).filter((f) => !(answer?.fields?.[f.key] ?? "").trim()).length;
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -115,8 +128,9 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
             lessons: mod.lessons.map((l) => ({
               id: l.id,
               title: l.title,
-              open: canOpen(l),
+              open: canOpen(l) && !data.locked.has(l.id),
               done: data.completed.has(l.id),
+              locked: data.locked.has(l.id),
             })),
           }))}
         />
@@ -126,6 +140,17 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
             {!data.hasAccess ? (
               <p className="mb-6 rounded-xl bg-blue-50 px-4 py-3 text-sm text-blue">
                 You are watching a free preview. <Link href={`/courses/${slug}`} className="font-semibold underline">Enrol</Link> to unlock every lesson.
+              </p>
+            ) : null}
+            {sentBack ? (
+              <p className="mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl bg-[#fff6e6] px-4 py-3 text-sm text-[#6d4b0b]">
+                <Lock size={15} />
+                <span>
+                  Finish this lesson&rsquo;s workbook before moving on.{" "}
+                  <a href="#workbook-title" className="font-semibold underline">
+                    Go to the workbook
+                  </a>
+                </span>
               </p>
             ) : null}
             <div className="rounded-3xl bg-white p-6 ring-1 ring-line sm:p-10">
@@ -279,7 +304,21 @@ async function Lesson({ params }: Pick<PageProps<"/learn/[slug]/[lessonId]">, "p
                   <span className="hidden sm:block" />
                 )}
 
-                {next && canOpen(next) ? (
+                {next && canOpen(next) && data.locked.has(next.id) ? (
+                  /* The way forward is shown, not hidden, with what opens it. */
+                  <a
+                    href="#workbook-title"
+                    className="flex items-center justify-end gap-3 rounded-2xl border border-dashed border-line bg-mist/50 px-4 py-3.5 text-right transition-colors hover:border-blue/50"
+                  >
+                    <span className="min-w-0">
+                      <span className="block text-xs font-semibold uppercase tracking-wide text-muted">Next</span>
+                      <span className="block truncate text-muted">
+                        {workbookLeft === 1 ? "1 workbook entry to fill in" : `${workbookLeft} workbook entries to fill in`}
+                      </span>
+                    </span>
+                    <Lock size={17} className="shrink-0 text-muted" />
+                  </a>
+                ) : next && canOpen(next) ? (
                   <Link
                     href={`/learn/${slug}/${next.id}`}
                     className="group flex items-center justify-end gap-3 rounded-2xl border border-line px-4 py-3.5 text-right transition-colors hover:border-blue/50 hover:bg-blue-50/50"

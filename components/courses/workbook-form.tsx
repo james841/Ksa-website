@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { saveLessonWorkbook } from "@/app/actions/learning";
 import type { LessonWorkbook } from "@/lib/db/schema";
-import { Check, Download } from "@/components/ui/icons";
+import { Check, Eye } from "@/components/ui/icons";
 
 /*
  * "Develop your own inquiry": the learner's workbook for this lesson.
@@ -56,7 +56,7 @@ export function WorkbookForm({
         {/* One way out, not two. A per-lesson download produced a drawer full of
             near-identical files; the portfolio is the thing worth keeping. */}
         <a href={portfolioHref} className="btn btn-ghost btn-sm shrink-0">
-          <Download size={15} /> Review your current portfolio status
+          <Eye size={15} /> Review your current portfolio status
         </a>
       </div>
 

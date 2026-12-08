@@ -33,16 +33,28 @@ export default async function CheckoutPage({ params }: PageProps<"/checkout/[id]
     .where(and(eq(schema.payments.id, id), eq(schema.payments.userId, user.id)))
     .limit(1);
   if (!row) notFound();
-  if (row.payment.status === "paid") redirect(`/courses/${row.courseSlug}?payment=done`);
+
+  /*
+   * Two things can be paid for: joining the course, and downloading the
+   * finished portfolio at the end of it. They differ only in what they are
+   * called and where PayFast sends the learner back to.
+   */
+  const forPortfolio = row.payment.purpose === "portfolio";
+  const paidPath = forPortfolio ? `/learn/${row.courseSlug}/workbook` : `/courses/${row.courseSlug}?payment=done`;
+  if (row.payment.status === "paid") redirect(paidPath);
+
+  const itemName = forPortfolio ? `Topic Development Portfolio — ${row.courseTitle}` : row.courseTitle;
 
   const { action, fields, local } = checkoutFields({
     reference: row.payment.reference,
     amountCents: row.payment.amountCents,
-    itemName: row.courseTitle,
-    itemDescription: row.courseSummary,
+    itemName,
+    itemDescription: forPortfolio ? "Your completed portfolio, to download and keep." : row.courseSummary,
     firstName: user.name.split(" ")[0],
     email: user.email,
     courseSlug: row.courseSlug,
+    returnPath: forPortfolio ? `${paidPath}?payment=done` : undefined,
+    cancelPath: forPortfolio ? `/learn/${row.courseSlug}/workbook?payment=cancelled` : undefined,
   });
 
   return (
@@ -51,7 +63,7 @@ export default async function CheckoutPage({ params }: PageProps<"/checkout/[id]
         <Logo className="mx-auto h-9 w-auto" />
         <h1 className="mt-7 font-display text-2xl text-ink">Taking you to PayFast</h1>
         <p className="mt-2 text-muted">
-          {row.courseTitle} — <strong className="text-ink">{formatPrice(row.payment.amountCents, row.payment.currency)}</strong>
+          {itemName} — <strong className="text-ink">{formatPrice(row.payment.amountCents, row.payment.currency)}</strong>
         </p>
         <p className="mt-4 text-sm text-muted">
           PayFast handles the card details. Your card number never reaches this website.

@@ -21,7 +21,8 @@ export type ContentsUnit = {
   id: string;
   label: string;
   title: string;
-  lessons: { id: string; title: string; open: boolean; done: boolean }[];
+  /** `locked` means an earlier workbook is unfinished, not that it is paid for. */
+  lessons: { id: string; title: string; open: boolean; done: boolean; locked?: boolean }[];
 };
 
 export function CourseContents({ units, slug, lessonId }: { units: ContentsUnit[]; slug: string; lessonId: string }) {
@@ -88,7 +89,10 @@ export function CourseContents({ units, slug, lessonId }: { units: ContentsUnit[
                         {l.done ? <Check size={14} className="shrink-0 text-success" /> : null}
                       </Link>
                     ) : (
-                      <span className={cn(row, "border-transparent text-muted")}>
+                      <span
+                        className={cn(row, "border-transparent text-muted")}
+                        title={l.locked ? "Fill in the workbook of the lesson before this one to open it" : undefined}
+                      >
                         <span className="grid h-5 shrink-0 place-items-center gap-1 rounded px-1 ring-1 ring-line">
                           <Lock size={11} />
                         </span>

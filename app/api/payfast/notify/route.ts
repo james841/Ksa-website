@@ -41,20 +41,31 @@ export async function POST(req: Request) {
 
   if (status !== "paid") return new Response("ok");
 
-  // Give access. The unique index means a repeated notification changes nothing.
-  await db
-    .insert(schema.enrollments)
-    .values({ courseId: payment.courseId, userId: payment.userId, source: "self" })
-    .onConflictDoNothing();
+  /*
+   * A course payment enrols the learner. A portfolio payment does not: they
+   * are already enrolled, and the paid row itself is what releases the
+   * download, which the workbook route checks for.
+   */
+  const forPortfolio = payment.purpose === "portfolio";
+  if (!forPortfolio) {
+    // Give access. The unique index means a repeated notification changes nothing.
+    await db
+      .insert(schema.enrollments)
+      .values({ courseId: payment.courseId, userId: payment.userId, source: "self" })
+      .onConflictDoNothing();
+  }
 
   const [course] = await db.select({ title: schema.courses.title, id: schema.courses.id }).from(schema.courses).where(eq(schema.courses.id, payment.courseId)).limit(1);
   const [learner] = await db.select({ name: schema.users.name, email: schema.users.email }).from(schema.users).where(eq(schema.users.id, payment.userId)).limit(1);
 
   await notifyTeam({
-    event: "course_enrolment",
-    subject: `Course paid for: ${course?.title ?? "course"}`,
-    headline: `${learner?.name ?? "A learner"} paid for ${course?.title ?? "a course"}`,
+    event: forPortfolio ? "portfolio_payment" : "course_enrolment",
+    subject: forPortfolio ? `Portfolio paid for: ${course?.title ?? "course"}` : `Course paid for: ${course?.title ?? "course"}`,
+    headline: forPortfolio
+      ? `${learner?.name ?? "A learner"} paid to download their portfolio`
+      : `${learner?.name ?? "A learner"} paid for ${course?.title ?? "a course"}`,
     rows: [
+      ["Paid for", forPortfolio ? "Topic Development Portfolio" : "Course access"],
       ["Course", course?.title ?? ""],
       ["Learner", `${learner?.name ?? ""} (${learner?.email ?? ""})`],
       ["Amount", `${payment.currency} ${(payment.amountCents / 100).toFixed(2)}`],
