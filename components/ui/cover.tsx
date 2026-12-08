@@ -26,6 +26,7 @@ export function Cover({
   sizes = "400px",
   priority = false,
   hideTitle = false,
+  fit = "cover",
 }: {
   title: string;
   label?: string;
@@ -34,8 +35,22 @@ export function Cover({
   sizes?: string;
   priority?: boolean;
   hideTitle?: boolean;
+  /**
+   * "contain" shows the whole picture, over a blurred copy of itself that
+   * fills the rest of the box. Webinar artwork is a poster with writing on
+   * it, so cropping the edges off to fill a shape loses the thing it says.
+   */
+  fit?: "cover" | "contain";
 }) {
   if (image) {
+    if (fit === "contain") {
+      return (
+        <div className={cn("relative overflow-hidden bg-ink/5", className)}>
+          <Image src={image} alt="" fill sizes={sizes} aria-hidden className="scale-125 object-cover blur-xl saturate-150" priority={priority} />
+          <Image src={image} alt="" fill sizes={sizes} className="object-contain" priority={priority} />
+        </div>
+      );
+    }
     return (
       <div className={cn("relative overflow-hidden", className)}>
         <Image src={image} alt="" fill sizes={sizes} className="object-cover" priority={priority} />
