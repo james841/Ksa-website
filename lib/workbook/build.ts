@@ -6,10 +6,17 @@ import { portfolioFeeCents, portfolioFeeEnabled } from "@/lib/payments/payfast";
 /*
  * Gathers one learner's workbook and turns it into the document they download.
  *
- * The workbook holds the learner's own inquiry and nothing else. The practice
- * questions are not in it: those are answered on the lesson page, where the
- * feedback is, and reprinting them here only buried the learner's own writing
- * under course material they already have.
+ * The portfolio holds the learner's own writing and nothing else. That means
+ * three things, because the course asks them to write in three places: the
+ * workbook fields, the practice stages that are answered in writing, and the
+ * clinic. All three are their own work and all three belong in the document
+ * they pay to keep.
+ *
+ * The practice QUESTIONS are still not in it, nor which option anyone ticked.
+ * Those are course material with feedback attached, answered on the lesson
+ * page where the feedback is, and reprinting them buried the learner's own
+ * writing underneath. The distinction is deliberate: their words are in, the
+ * course's words are not.
  *
  * Anything left blank is still printed, with a thin rule where the answer goes,
  * so a half-finished workbook prints as a usable paper worksheet rather than a
@@ -21,6 +28,19 @@ import { portfolioFeeCents, portfolioFeeEnabled } from "@/lib/payments/payfast";
  * is decided here rather than in the page, so the download route and the page
  * cannot disagree, and so locked writing is never sent to the browser at all.
  */
+export type WorkbookEntry = { label: string; help?: string; value: string };
+
+/** One clinic case the learner worked through, with their own writing on it. */
+export type WorkbookClinicCase = {
+  /** The topic they were given to diagnose. */
+  patient: string;
+  /** Which route through the clinic it belongs to, in the author's words. */
+  route: string | null;
+  /** Whether they wrote their own attempt or opened the worked example. */
+  openedExample: boolean;
+  entries: WorkbookEntry[];
+};
+
 export type WorkbookLesson = {
   code: string | null;
   title: string;
@@ -28,13 +48,20 @@ export type WorkbookLesson = {
   moduleId: string;
   outcome: string | null;
   intro: string | null;
-  fields: { label: string; help?: string; value: string }[];
+  fields: WorkbookEntry[];
+  /** What they wrote on the practice stages that are answered in writing. */
+  practice: WorkbookEntry[];
+  /** What they wrote in the clinic, case by case. */
+  clinic: WorkbookClinicCase[];
   review: string | null;
   /** Held back until the portfolio unlocks: the writing is not included. */
   locked: boolean;
   /** Counts survive locking, so progress can be shown without the content. */
   written: number;
   total: number;
+  /** Pieces of practice and clinic writing, so a locked lesson can still say
+   * that the work is saved without showing any of it. */
+  extra: number;
 };
 
 export type WorkbookDoc = {
@@ -56,6 +83,8 @@ export type WorkbookDoc = {
   /** Fields written and fields in total, across everything. */
   written: number;
   total: number;
+  /** Pieces of practice and clinic writing across the whole course. */
+  extra: number;
   /** The fee for the finished document, in cents; 0 when there is none. */
   feeCents: number;
   /** The fee has been paid, or there is none to pay. */
@@ -142,7 +171,9 @@ export async function buildWorkbook(opts: {
 
   const hasWork = (lessonId: string) => {
     const a = byLesson.get(lessonId);
-    return Object.values(a?.fields ?? {}).some((v) => (v ?? "").trim());
+    // Any writing at all counts, including the clinic and the written practice
+    // stages, so a unit the learner really worked in is never passed over.
+    return Object.entries(a?.fields ?? {}).some(([k, v]) => k !== "" && !/^activity\.\d+$/.test(k) && (v ?? "").trim());
   };
 
   /*
@@ -168,6 +199,7 @@ export async function buildWorkbook(opts: {
 
   let written = 0;
   let total = 0;
+  let extra = 0;
 
   const built = ordered.map((l): WorkbookLesson => {
     const stored = byLesson.get(l.id)?.fields ?? {};
@@ -179,6 +211,45 @@ export async function buildWorkbook(opts: {
     const filled = all.filter((f) => f.value.trim()).length;
     written += filled;
     total += all.length;
+
+    /*
+     * The practice stages that ask for writing. Keyed by stage and field, which
+     * is how saveActivityProgress stores them. Only stages the lesson actually
+     * declares are read, and only ones with something in them are kept: an
+     * empty practice box is not a hole in the document the way an empty
+     * workbook field is, because nobody prints it to write on by hand.
+     */
+    const practice: WorkbookEntry[] = [];
+    (l.practice?.activity?.stages ?? []).forEach((stage, i) => {
+      for (const f of stage.write ?? []) {
+        const value = (stored[`activity.${i}.${f.key}`] ?? "").trim();
+        if (value) practice.push({ label: f.label, ...(f.help ? { help: f.help } : {}), value });
+      }
+    });
+
+    /*
+     * The clinic, case by case, in the author's own order. A case the learner
+     * never touched is left out entirely rather than printed empty, so the
+     * portfolio shows the cases they worked rather than all eighteen.
+     */
+    const clinicFields = [...(l.clinic?.attemptFields ?? []), ...(l.clinic?.reflectionFields ?? [])];
+    const clinic: WorkbookClinicCase[] = [];
+    for (const c of l.clinic?.cases ?? []) {
+      const entries = clinicFields
+        .map((f) => ({ label: f.label, value: (stored[`clinic.${c.id}.${f.key}`] ?? "").trim() }))
+        .filter((e) => e.value);
+      if (!entries.length) continue;
+      clinic.push({
+        patient: c.patient,
+        route: l.clinic?.routes.find((r) => r.code === c.route)?.name ?? null,
+        openedExample: stored[`clinic.${c.id}.mode`] === "worked_example",
+        entries,
+      });
+    }
+
+    const extraHere = practice.length + clinic.reduce((n, c) => n + c.entries.length, 0);
+    extra += extraHere;
+
     const locked = !unlocked && l.moduleId !== previewModuleId;
     return {
       code: l.code,
@@ -189,10 +260,13 @@ export async function buildWorkbook(opts: {
       intro: locked ? null : (l.workbook?.intro ?? null),
       // Locked writing never leaves the server, not even inside the markup.
       fields: locked ? [] : all,
+      practice: locked ? [] : practice,
+      clinic: locked ? [] : clinic,
       review: locked ? null : (l.workbook?.review ?? null),
       locked,
       written: filled,
       total: all.length,
+      extra: extraHere,
     };
   });
 
@@ -211,6 +285,7 @@ export async function buildWorkbook(opts: {
     lessonsToUnlock: outstanding.length,
     written,
     total,
+    extra,
     feeCents,
     feePaid,
     downloadable: unlocked && feePaid,

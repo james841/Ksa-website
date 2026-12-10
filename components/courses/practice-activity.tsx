@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { PracticeActivity as Activity, PracticeEvidenceCard, PracticeStage } from "@/lib/db/schema";
 import { saveActivityProgress } from "@/app/actions/learning";
 import { ArrowRight, Check, X } from "@/components/ui/icons";
@@ -44,10 +44,17 @@ export function PracticeActivityBox({
   };
 
   const done = restore();
-  const [step, setStep] = useState(Math.min(done.length, total));
+  const first = Math.min(done.length, total);
+  /** What they already wrote on a given stage, so returning shows it back. */
+  const writtenFor = (i: number) =>
+    Object.fromEntries(
+      (activity.stages[i]?.write ?? []).map((f) => [f.key, saved[`activity.${i}.${f.key}`] ?? ""]),
+    );
+
+  const [step, setStep] = useState(first);
   const [chosen, setChosen] = useState<number[]>([]);
   const [checked, setChecked] = useState(false);
-  const [written, setWritten] = useState<Record<string, string>>({});
+  const [written, setWritten] = useState<Record<string, string>>(() => writtenFor(first));
   const feedbackRef = useRef<HTMLDivElement>(null);
 
   const stage: PracticeStage | undefined = activity.stages[step];
@@ -69,17 +76,18 @@ export function PracticeActivityBox({
     if (canSave) void saveActivityProgress({ lessonId, step, chosen, written });
   };
 
-  const next = useCallback(() => {
-    setStep((s) => s + 1);
+  const next = () => {
+    const to = step + 1;
+    setStep(to);
     setChosen([]);
-    setWritten({});
+    setWritten(writtenFor(to));
     setChecked(false);
-  }, []);
+  };
 
   const restart = () => {
     setStep(0);
     setChosen([]);
-    setWritten({});
+    setWritten(writtenFor(0));
     setChecked(false);
   };
 

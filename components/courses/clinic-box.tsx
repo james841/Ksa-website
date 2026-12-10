@@ -112,7 +112,7 @@ export function ClinicBox({
 
         <div className="mt-6 space-y-4">
           {mine.map((c, i) => (
-            <Case key={c.id} n={i + 1} c={c} lessonId={lessonId} saved={saved} canSave={canSave} attemptFields={attemptFields} reflectionFields={reflectionFields} />
+            <Case key={c.id} n={i + 1} c={c} lessonId={lessonId} route={route} saved={saved} canSave={canSave} attemptFields={attemptFields} reflectionFields={reflectionFields} />
           ))}
         </div>
 
@@ -122,7 +122,7 @@ export function ClinicBox({
             <p className="mt-0.5 text-sm text-muted">One case from a route that is not your own. Carrying the reasoning across is the point of it.</p>
             <div className="mt-4 space-y-4">
               {transfer.slice(0, 1).map((c) => (
-                <Case key={c.id} n={4} c={c} lessonId={lessonId} saved={saved} canSave={canSave} attemptFields={attemptFields} reflectionFields={reflectionFields} transfer />
+                <Case key={c.id} n={4} c={c} lessonId={lessonId} route={route} saved={saved} canSave={canSave} attemptFields={attemptFields} reflectionFields={reflectionFields} transfer />
               ))}
             </div>
           </div>
@@ -184,6 +184,7 @@ function Case({
   n,
   c,
   lessonId,
+  route,
   saved,
   canSave,
   attemptFields,
@@ -193,6 +194,8 @@ function Case({
   n: number;
   c: LessonClinic["cases"][number];
   lessonId: string;
+  /** The route the learner is working, saved with the case so it survives. */
+  route: string;
   saved: Record<string, string>;
   canSave: boolean;
   attemptFields: Field[];
@@ -233,6 +236,7 @@ function Case({
         <input type="hidden" name="lessonId" value={lessonId} />
         <input type="hidden" name="caseId" value={c.id} />
         <input type="hidden" name="mode" value={mode || "attempt"} />
+        <input type="hidden" name="route" value={route} />
 
         {attemptFields.map((f) => (
           <label key={f.key} className="block">
@@ -292,6 +296,7 @@ function Case({
             <input type="hidden" name="lessonId" value={lessonId} />
             <input type="hidden" name="caseId" value={c.id} />
             <input type="hidden" name="mode" value={mode || "attempt"} />
+            <input type="hidden" name="route" value={route} />
             {attemptFields.map((f) => (
               <input key={f.key} type="hidden" name={f.key} value={draft[f.key] ?? ""} />
             ))}

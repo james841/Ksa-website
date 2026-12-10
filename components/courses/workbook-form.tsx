@@ -1,8 +1,9 @@
 "use client";
 
-import { useActionState, useEffect, useRef, useState } from "react";
+import { type FormEvent, useActionState, useEffect, useRef, useState } from "react";
 import { saveLessonWorkbook } from "@/app/actions/learning";
 import type { LessonWorkbook } from "@/lib/db/schema";
+import type { ActionState } from "@/lib/validation";
 import { Check, Eye } from "@/components/ui/icons";
 
 /*
@@ -23,6 +24,11 @@ import { Check, Eye } from "@/components/ui/icons";
  * The button being the only way to save is also the reason for the two guards
  * below: the form says plainly when there is something unsaved, and the
  * browser asks before the tab is closed on it.
+ *
+ * A save sends only the boxes the learner actually touched, listed in the
+ * hidden "changed" field. Without that, a second tab left open from earlier
+ * would post its own stale, usually empty boxes over work done since, and
+ * wipe it. Saving nothing is the right answer for a tab nobody typed in.
  */
 export function WorkbookForm({
   lessonId,
@@ -38,14 +44,28 @@ export function WorkbookForm({
   /** Null until the final unit, where the finished portfolio is read. */
   portfolioHref: string | null;
 }) {
-  const [state, action, pending] = useActionState(saveLessonWorkbook, null);
-  const formRef = useRef<HTMLFormElement>(null);
-  const [dirty, setDirty] = useState(false);
+  const [touched, setTouched] = useState<string[]>([]);
+  const dirty = touched.length > 0;
 
-  // A save that worked means there is nothing outstanding any more.
-  useEffect(() => {
-    if (state?.ok) setDirty(false);
-  }, [state]);
+  /*
+   * The list of touched boxes is cleared here, inside the action, rather than
+   * in an effect watching the result. A save that failed must keep the list,
+   * or the next attempt would send nothing and quietly save nothing.
+   */
+  const [state, action, pending] = useActionState(async (prev: ActionState, fd: FormData) => {
+    const result = await saveLessonWorkbook(prev, fd);
+    if (result?.ok) setTouched([]);
+    return result;
+  }, null);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  /** Remember which box was typed in, so only that one is written. */
+  const noteChange = (e: FormEvent<HTMLFormElement>) => {
+    const name = (e.target as HTMLElement & { name?: string }).name ?? "";
+    if (!name.startsWith("wb_")) return;
+    const key = name.slice(3);
+    setTouched((t) => (t.includes(key) ? t : [...t, key]));
+  };
 
   /*
    * Closing the tab on unsaved writing is the one way this can still lose
@@ -90,8 +110,10 @@ export function WorkbookForm({
         ) : null}
       </div>
 
-      <form ref={formRef} action={action} onInput={() => setDirty(true)} className="space-y-5 p-6 sm:p-8">
+      <form ref={formRef} action={action} onInput={noteChange} className="space-y-5 p-6 sm:p-8">
         <input type="hidden" name="lessonId" value={lessonId} />
+        {/* Which boxes to write. Empty means this tab changed nothing. */}
+        <input type="hidden" name="changed" value={touched.join(",")} />
 
         {workbook.fields.map((f) => (
           <div key={f.key}>
@@ -100,7 +122,16 @@ export function WorkbookForm({
             </label>
             {f.help ? <p className="mb-1.5 max-w-prose text-sm leading-relaxed text-muted">{f.help}</p> : null}
             {f.kind === "choice" ? (
-              <select suppressHydrationWarning id={`wb_${f.key}`} name={`wb_${f.key}`} defaultValue={saved[f.key] ?? ""} disabled={!canSave} className="field disabled:bg-mist">
+              <select
+                suppressHydrationWarning
+                id={`wb_${f.key}`}
+                name={`wb_${f.key}`}
+                defaultValue={saved[f.key] ?? ""}
+                disabled={!canSave}
+                // A dropdown does not always fire "input", so listen for the change too.
+                onChange={() => setTouched((t) => (t.includes(f.key) ? t : [...t, f.key]))}
+                className="field disabled:bg-mist"
+              >
                 <option value="">Choose one…</option>
                 {(f.choices ?? []).map((c) => (
                   <option key={c} value={c}>

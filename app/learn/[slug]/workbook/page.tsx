@@ -1,16 +1,26 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getCourseEvaluation, getCourseForLearner, hasFinishedCourse } from "@/lib/data/learning";
-import { buildWorkbook, type WorkbookLesson } from "@/lib/workbook/build";
+import { buildWorkbook, type WorkbookEntry, type WorkbookLesson } from "@/lib/workbook/build";
 import { PrintButton } from "@/components/courses/print-button";
 import { startPortfolioPayment } from "@/app/actions/payments";
 import { CourseEvaluation } from "@/components/courses/course-evaluation";
 import { formatPrice } from "@/lib/payments/payfast";
-import { ArrowLeft, Check, Download, Eye, Lock } from "@/components/ui/icons";
+import { ArrowLeft, Book, Check, Download, Eye, File, Lock } from "@/components/ui/icons";
 
 /*
  * The learner's whole Topic Development Portfolio on one page.
+ *
+ * It is laid out as a document, not as a dashboard: a title page, a contents
+ * strip, then one section per lesson. That is what it is going to be once it
+ * is printed or opened in Word, so it is worth looking like one on screen too.
+ *
+ * Everything the learner wrote is here: the workbook fields, the practice
+ * stages answered in writing, and their clinic work, each in its own labelled
+ * block so a reader can tell their own thinking apart from the course's
+ * prompts.
  *
  * Two ways out of it: a Word file for anyone who will keep editing, and the
  * browser's own print dialogue for a PDF. Printing is how the PDF is made on
@@ -50,61 +60,83 @@ export default async function WorkbookPage({ params }: PageProps<"/learn/[slug]/
   const open = doc.lessons.filter((l) => !l.locked);
   const held = doc.lessons.filter((l) => l.locked);
   const pct = doc.total ? Math.round((doc.written / doc.total) * 100) : 0;
+  const clinicCases = doc.lessons.reduce((n, l) => n + l.clinic.length, 0);
+  const practiceNotes = doc.lessons.reduce((n, l) => n + l.practice.length, 0);
 
   return (
-    <div className="min-h-dvh bg-mist py-8 print:bg-white print:py-0">
-      <div className="mx-auto max-w-3xl px-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
-          <Link href={`/learn/${slug}/${data.ordered[0]?.id ?? ""}`} className="btn btn-ghost btn-sm">
-            <ArrowLeft size={16} /> Back to the course
+    <div className="min-h-dvh bg-mist pb-16 print:bg-white print:pb-0">
+      {/* Kept to hand while scrolling a long document, and out of the printed copy. */}
+      <div className="sticky top-0 z-20 border-b border-line bg-mist/90 backdrop-blur print:hidden">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-5 py-3">
+          <Link href={`/learn/${slug}/${data.ordered[0]?.id ?? ""}`} className="btn btn-ghost btn-sm shrink-0">
+            <ArrowLeft size={16} /> <span className="hidden sm:inline">Back to the course</span>
+            <span className="sm:hidden">Course</span>
           </Link>
           {doc.downloadable ? (
-            <div className="flex flex-wrap gap-2">
+            <div className="flex shrink-0 gap-2">
               <a href={`/api/workbook/${data.course.id}`} className="btn btn-ghost btn-sm">
                 <Download size={15} /> Word
               </a>
               <PrintButton />
             </div>
           ) : doc.unlocked ? (
-            <form action={startPortfolioPayment.bind(null, data.course.id)}>
+            <form action={startPortfolioPayment.bind(null, data.course.id)} className="shrink-0">
               <button type="submit" className="btn btn-primary btn-sm">
-                <Download size={15} /> Unlock the download · {formatPrice(doc.feeCents, data.course.currency)}
+                <Download size={15} /> Unlock · {formatPrice(doc.feeCents, data.course.currency)}
               </button>
             </form>
           ) : (
-            <p className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-xs font-semibold text-muted ring-1 ring-line">
-              <Lock size={14} /> Download opens in {doc.finalUnit}
+            <p className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-muted ring-1 ring-line">
+              <Lock size={13} /> Opens in {doc.finalUnit}
             </p>
           )}
         </div>
+      </div>
 
+      <div className="mx-auto max-w-3xl px-5">
         {doc.unlocked ? null : <Unlocking doc={doc} pct={pct} />}
         {doc.unlocked && !doc.feePaid ? <PayForIt courseId={data.course.id} currency={data.course.currency} feeCents={doc.feeCents} /> : null}
 
-        <article className="mt-5 rounded-2xl bg-white p-7 ring-1 ring-line sm:p-10 print:rounded-none print:p-0 print:ring-0">
-          <header className="border-b border-line pb-6 text-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-blue">Knowledge Space Academy</p>
-            <h1 className="mt-2 font-display text-3xl text-reading">{doc.courseTitle}</h1>
-            <p className="mt-2 text-sm text-muted">
-              Topic Development Portfolio · {doc.learner} ·{" "}
-              {new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
-            </p>
-            <p className="mt-1 text-sm text-muted print:hidden">
-              {doc.written} of {doc.total} entries written
+        <article className="mt-5 overflow-hidden rounded-2xl bg-white ring-1 ring-line print:rounded-none print:ring-0">
+          {/* The title page. Navy, so the document opens on something that reads
+              as a cover rather than as the first paragraph. */}
+          <header className="bg-ink px-7 py-10 text-center sm:px-10 print:bg-white print:px-0 print:py-0 print:text-left">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky print:text-blue">Knowledge Space Academy</p>
+            <h1 className="mt-3 font-display text-3xl leading-tight text-white sm:text-4xl print:text-reading">{doc.courseTitle}</h1>
+            <p className="mt-4 font-display text-lg text-cream print:text-reading">Topic Development Portfolio</p>
+            <p className="mt-1 text-sm text-sky/90 print:text-muted">
+              {doc.learner} · {new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
             </p>
           </header>
 
-          {doc.unlocked ? null : (
-            <p className="mt-6 flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-blue">
-              <Eye size={14} /> Sneak peek · {doc.previewUnit} · {doc.previewUnitTitle}
-            </p>
-          )}
+          {/* What is in the document, in numbers. Worth saying plainly: the
+              clinic and the practice writing used to be missing from it. */}
+          <div className="grid grid-cols-3 divide-x divide-line border-b border-line text-center print:hidden">
+            <Stat value={`${doc.written}/${doc.total}`} label={doc.total === 1 ? "workbook entry" : "workbook entries"} />
+            <Stat value={practiceNotes} label={practiceNotes === 1 ? "practice note" : "practice notes"} />
+            <Stat value={clinicCases} label={clinicCases === 1 ? "clinic case" : "clinic cases"} />
+          </div>
 
-          {open.map((l) => (
-            <Entry key={`${l.code}-${l.title}`} lesson={l} />
-          ))}
+          <div className="px-7 sm:px-10 print:px-0">
+            {open.length > 1 ? <Contents lessons={open} /> : null}
 
-          {held.length ? <Held lessons={held} finalUnit={doc.finalUnit} /> : null}
+            {doc.unlocked ? null : (
+              <p className="mt-7 flex items-start gap-2 text-xs font-bold uppercase tracking-[0.12em] text-blue print:hidden">
+                <span className="mt-px shrink-0">
+                  <Eye size={14} />
+                </span>
+                <span>
+                  Sneak peek · {doc.previewUnit} · {doc.previewUnitTitle}
+                </span>
+              </p>
+            )}
+
+            {open.map((l) => (
+              <Entry key={`${l.code}-${l.title}`} lesson={l} />
+            ))}
+
+            {held.length ? <Held lessons={held} finalUnit={doc.finalUnit} /> : null}
+          </div>
         </article>
 
         <div className="print:hidden">
@@ -117,31 +149,137 @@ export default async function WorkbookPage({ params }: PageProps<"/learn/[slug]/
   );
 }
 
+function Stat({ value, label }: { value: string | number; label: string }) {
+  return (
+    <div className="px-3 py-4">
+      <p className="font-display text-xl text-reading">{value}</p>
+      <p className="mt-0.5 text-[0.7rem] font-semibold uppercase tracking-[0.1em] text-muted">{label}</p>
+    </div>
+  );
+}
+
+/** Jumps down a long document. Anchors, so it works on a printed copy's own terms. */
+function Contents({ lessons }: { lessons: WorkbookLesson[] }) {
+  const units: { unit: string; lessons: WorkbookLesson[] }[] = [];
+  lessons.forEach((l) => {
+    const last = units.at(-1);
+    if (last && last.unit === l.unit) last.lessons.push(l);
+    else units.push({ unit: l.unit, lessons: [l] });
+  });
+
+  return (
+    <nav className="mt-7 rounded-xl bg-mist p-5 print:hidden" aria-label="Contents">
+      <p className="text-xs font-bold uppercase tracking-[0.12em] text-muted">Contents</p>
+      <div className="mt-3 space-y-3">
+        {units.map((u) => (
+          <div key={u.unit}>
+            <p className="text-sm font-semibold text-reading">{u.unit}</p>
+            <ul className="mt-1 space-y-1">
+              {u.lessons.map((l) => (
+                <li key={`${l.code}-${l.title}`}>
+                  <a href={`#${anchor(l)}`} className="text-sm text-muted underline-offset-2 hover:text-blue hover:underline">
+                    {l.code ? <span className="mr-1.5 font-semibold">{l.code}</span> : null}
+                    {l.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
+const anchor = (l: WorkbookLesson) =>
+  `entry-${(l.code ?? l.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+
 /** One lesson of the portfolio, as it reads when it is open. */
 function Entry({ lesson: l }: { lesson: WorkbookLesson }) {
   return (
-    <section className="break-inside-avoid border-b border-line py-7 last:border-0">
-      <p className="text-sm text-muted">{l.unit}</p>
-      <h2 className="mt-1 font-display text-xl text-reading">
+    <section
+      id={anchor(l)}
+      className="break-inside-avoid scroll-mt-20 border-t border-line py-8 print:py-6"
+    >
+      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{l.unit}</p>
+      <h2 className="mt-1.5 font-display text-2xl leading-snug text-reading">
         {l.code ? <span className="mr-2 text-blue">{l.code}</span> : null}
         {l.title}
       </h2>
-      {l.outcome ? <p className="mt-2 text-sm leading-relaxed text-muted">{l.outcome}</p> : null}
+      {l.outcome ? <p className="mt-2 max-w-prose text-sm leading-relaxed text-muted">{l.outcome}</p> : null}
 
       {l.fields.length ? (
-        <div className="mt-6">
-          <p className="font-semibold text-reading">Develop your own inquiry</p>
-          {l.intro ? <p className="mt-1 text-sm leading-relaxed text-muted">{l.intro}</p> : null}
+        <Block icon={<Book size={14} />} title="Develop your own inquiry" note={l.intro}>
           {l.fields.map((f) => (
-            <div key={f.label} className="mt-3">
-              <Answer value={f.value} label={f.label} help={f.help} />
-            </div>
+            <Answer key={f.label} value={f.value} label={f.label} help={f.help} />
           ))}
-        </div>
+        </Block>
       ) : null}
 
-      {l.review ? <p className="mt-5 text-sm leading-relaxed text-muted">Review: {l.review}</p> : null}
+      {l.practice.length ? (
+        <Block icon={<Check size={14} />} title="Your practice notes" note="What you wrote while working through the practice in this lesson.">
+          {l.practice.map((f, i) => (
+            <Answer key={`${f.label}-${i}`} value={f.value} label={f.label} help={f.help} />
+          ))}
+        </Block>
+      ) : null}
+
+      {l.clinic.length ? (
+        <Block icon={<File size={14} />} title={l.clinic.length === 1 ? "Clinic case" : `Clinic · ${l.clinic.length} cases`}>
+          <div className="space-y-4">
+            {l.clinic.map((c, i) => (
+              <div key={`${c.patient}-${i}`} className="break-inside-avoid rounded-xl bg-mist p-5 print:bg-white print:p-0 print:pt-4">
+                <p className="font-display text-base leading-snug text-reading">{c.patient}</p>
+                {c.route || c.openedExample ? (
+                  <p className="mt-1 text-xs text-muted">
+                    {[c.route, c.openedExample ? "worked example opened" : null].filter(Boolean).join("  ·  ")}
+                  </p>
+                ) : null}
+                <div className="mt-3 space-y-3">
+                  {c.entries.map((e) => (
+                    <div key={e.label}>
+                      <p className="text-sm font-semibold text-reading">{e.label}</p>
+                      <p className="mt-1 whitespace-pre-line leading-relaxed text-reading">{e.value}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </Block>
+      ) : null}
+
+      {l.review ? (
+        <p className="mt-6 rounded-lg bg-mist px-4 py-3 text-sm leading-relaxed text-muted print:bg-white print:px-0">
+          <span className="font-semibold text-reading">Review: </span>
+          {l.review}
+        </p>
+      ) : null}
     </section>
+  );
+}
+
+/** A labelled group inside one lesson, so the three kinds of writing read apart. */
+function Block({
+  icon,
+  title,
+  note,
+  children,
+}: {
+  icon: ReactNode;
+  title: string;
+  note?: string | null;
+  children: ReactNode;
+}) {
+  return (
+    <div className="mt-7">
+      <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-blue">
+        <span className="text-blue">{icon}</span>
+        {title}
+      </p>
+      {note ? <p className="mt-1.5 max-w-prose text-sm leading-relaxed text-muted">{note}</p> : null}
+      <div className="mt-3 space-y-4">{children}</div>
+    </div>
   );
 }
 
@@ -159,7 +297,7 @@ function Held({ lessons, finalUnit }: { lessons: WorkbookLesson[]; finalUnit: st
   }
 
   return (
-    <section className="mt-8 border-t border-line pt-7">
+    <section className="mt-4 border-t border-line pt-8 pb-2">
       <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-muted">
         <Lock size={14} /> Saved, and waiting for {finalUnit}
       </p>
@@ -170,15 +308,18 @@ function Held({ lessons, finalUnit }: { lessons: WorkbookLesson[]; finalUnit: st
             <p className="text-sm font-semibold text-reading">{u.unit}</p>
             <ul className="mt-2 divide-y divide-line overflow-hidden rounded-xl ring-1 ring-line">
               {u.lessons.map((l) => (
-                <li key={`${l.code}-${l.title}`} className="flex items-center gap-3 bg-mist/40 px-4 py-2.5">
-                  <span className="shrink-0 text-muted/70">{l.written ? <Check size={14} /> : <Lock size={13} />}</span>
-                  <span className="min-w-0 flex-1 truncate text-sm text-muted">
-                    {l.code ? <span className="mr-2 font-semibold text-muted/80">{l.code}</span> : null}
-                    {l.title}
+                <li key={`${l.code}-${l.title}`} className="flex items-start gap-3 bg-mist/50 px-4 py-2.5 sm:items-center">
+                  <span className={`mt-0.5 shrink-0 sm:mt-0 ${l.written || l.extra ? "text-success" : "text-muted/60"}`}>
+                    {l.written || l.extra ? <Check size={14} /> : <Lock size={13} />}
                   </span>
-                  <span className="shrink-0 text-xs text-muted/80">
-                    {l.total === 0 ? "—" : l.written ? `${l.written} of ${l.total} written` : "not started"}
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm text-muted">
+                      {l.code ? <span className="mr-2 font-semibold text-muted/80">{l.code}</span> : null}
+                      {l.title}
+                    </span>
+                    {heldCount(l) ? <span className="mt-0.5 block text-xs text-muted/80 sm:hidden">{heldCount(l)}</span> : null}
                   </span>
+                  <span className="hidden shrink-0 text-xs text-muted/80 sm:block">{heldCount(l)}</span>
                 </li>
               ))}
             </ul>
@@ -190,6 +331,18 @@ function Held({ lessons, finalUnit }: { lessons: WorkbookLesson[]; finalUnit: st
 }
 
 /**
+ * How much is saved for a locked lesson, counting every kind of writing.
+ * Empty when there is genuinely nothing to count, so the row says nothing
+ * rather than printing a placeholder.
+ */
+function heldCount(l: WorkbookLesson) {
+  const bits: string[] = [];
+  if (l.total) bits.push(`${l.written} of ${l.total} written`);
+  if (l.extra) bits.push(`${l.extra} more`);
+  return bits.join(" · ");
+}
+
+/**
  * The portfolio is finished and readable; the file costs something.
  *
  * It says what the money is for and what is already free, because a charge
@@ -197,23 +350,25 @@ function Held({ lessons, finalUnit }: { lessons: WorkbookLesson[]; finalUnit: st
  */
 function PayForIt({ courseId, currency, feeCents }: { courseId: string; currency: string; feeCents: number }) {
   return (
-    <section className="mt-4 rounded-2xl bg-white p-6 ring-1 ring-line print:hidden">
-      <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-blue">
-        <Check size={14} /> Your portfolio is complete
-      </p>
-      <p className="mt-2 max-w-prose leading-relaxed text-reading">
-        You have reached the end of the course, so your whole portfolio is below to read, as often as you like. To take it
-        with you as a Word document or a PDF, there is a one-off fee of{" "}
-        <strong className="font-semibold">{formatPrice(feeCents, currency)}</strong>.
-      </p>
-      <form action={startPortfolioPayment.bind(null, courseId)} className="mt-5">
-        <button type="submit" className="btn btn-primary">
-          <Download size={16} /> Pay and download
-        </button>
-      </form>
-      <p className="mt-3 text-xs text-muted">
-        PayFast handles the card details. Your card number never reaches this website.
-      </p>
+    <section className="mt-5 overflow-hidden rounded-2xl bg-white ring-1 ring-line print:hidden">
+      <div className="bg-success/10 px-6 py-3">
+        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-success">
+          <Check size={14} /> Your portfolio is complete
+        </p>
+      </div>
+      <div className="p-6">
+        <p className="max-w-prose leading-relaxed text-reading">
+          You have reached the end of the course, so your whole portfolio is below to read, as often as you like. To take it
+          with you as a Word document or a PDF, there is a one-off fee of{" "}
+          <strong className="font-semibold">{formatPrice(feeCents, currency)}</strong>.
+        </p>
+        <form action={startPortfolioPayment.bind(null, courseId)} className="mt-5">
+          <button type="submit" className="btn btn-primary">
+            <Download size={16} /> Pay and download
+          </button>
+        </form>
+        <p className="mt-3 text-xs text-muted">PayFast handles the card details. Your card number never reaches this website.</p>
+      </div>
     </section>
   );
 }
@@ -235,7 +390,7 @@ function Unlocking({
   pct: number;
 }) {
   return (
-    <section className="mt-4 rounded-2xl bg-blue-50 p-6 ring-1 ring-blue/15 print:hidden">
+    <section className="mt-5 rounded-2xl bg-blue-50 p-6 ring-1 ring-blue/15 print:hidden">
       <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-blue">
         <Lock size={14} /> Your portfolio is still being written
       </p>
@@ -271,10 +426,10 @@ function Unlocking({
 }
 
 /** One answer, or a ruled space so a printed copy can still be written on. */
-function Answer({ value, label, help }: { value: string; label: string; help?: string }) {
+function Answer({ value, label, help }: Pick<WorkbookEntry, "label" | "help" | "value">) {
   const written = value.trim();
   return (
-    <div className="mt-3">
+    <div>
       <p className="text-sm font-semibold text-reading">{label}</p>
       {help ? <p className="mt-0.5 text-sm italic leading-relaxed text-muted">{help}</p> : null}
       {written ? (

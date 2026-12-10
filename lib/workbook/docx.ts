@@ -1,6 +1,6 @@
 import "server-only";
 import { AlignmentType, BorderStyle, Document, HeadingLevel, Packer, Paragraph, TextRun } from "docx";
-import type { WorkbookDoc, WorkbookLesson } from "./build";
+import type { WorkbookDoc, WorkbookEntry, WorkbookLesson } from "./build";
 
 /*
  * Builds the Word document a learner downloads.
@@ -9,8 +9,11 @@ import type { WorkbookDoc, WorkbookLesson } from "./build";
  * inquiry fields, then the review line. The one change is that the
  * "[Type your response here]" slots arrive filled in.
  *
- * The practice questions are deliberately absent. This document is the
- * learner's own inquiry, not a copy of the course.
+ * It carries everything the learner wrote: the workbook fields, the practice
+ * stages they answered in writing, and their clinic work. The practice
+ * questions themselves are deliberately absent, and so is which option anyone
+ * ticked. This document is the learner's own thinking, not a copy of the
+ * course.
  *
  * Generated in plain JavaScript so it works on serverless hosting, where there
  * is no Word and no LibreOffice to convert anything.
@@ -47,6 +50,25 @@ function response(value: string) {
   return trimmed.split(/\n+/).map((line) => body(line));
 }
 
+const h2 = (s: string) =>
+  new Paragraph({ heading: HeadingLevel.HEADING_2, spacing: { before: 260, after: 80 }, children: [text(s, { bold: true, size: 24 })] });
+
+/**
+ * Writing the learner did somewhere other than the workbook: a practice stage
+ * answered in prose, or a clinic case. Printed without a ruled space, because
+ * there is nothing to fill in by hand here; if they did not write it, it is
+ * simply not part of their portfolio.
+ */
+function wrote(entries: WorkbookEntry[]) {
+  const out: Paragraph[] = [];
+  for (const f of entries) {
+    out.push(label(f.label));
+    if (f.help) out.push(body(f.help, { color: GREY, italics: true }));
+    for (const line of f.value.trim().split(/\n+/)) out.push(body(line));
+  }
+  return out;
+}
+
 function lessonBlock(l: WorkbookLesson) {
   const out: Paragraph[] = [];
   out.push(
@@ -60,13 +82,27 @@ function lessonBlock(l: WorkbookLesson) {
   if (l.outcome) out.push(new Paragraph({ spacing: { after: 160 }, children: [text("Outcome  ", { bold: true, size: 20 }), text(l.outcome, { size: 20 })] }));
 
   if (l.fields.length) {
-    out.push(new Paragraph({ heading: HeadingLevel.HEADING_2, spacing: { before: 260, after: 80 }, children: [text("Develop your own inquiry", { bold: true, size: 24 })] }));
+    out.push(h2("Develop your own inquiry"));
     if (l.intro) out.push(body(l.intro, { color: GREY }));
     for (const f of l.fields) {
       out.push(label(f.label));
       if (f.help) out.push(body(f.help, { color: GREY, italics: true }));
       out.push(...response(f.value));
     }
+  }
+
+  if (l.practice.length) {
+    out.push(h2("Your practice notes"));
+    out.push(body("What you wrote while working through this lesson's practice.", { color: GREY }));
+    out.push(...wrote(l.practice));
+  }
+
+  for (const c of l.clinic) {
+    out.push(h2("Clinic"));
+    out.push(new Paragraph({ spacing: { after: 40 }, children: [text(c.patient, { bold: true, size: 21 })] }));
+    const note = [c.route, c.openedExample ? "worked example opened" : null].filter(Boolean).join("  ·  ");
+    if (note) out.push(body(note, { color: GREY }));
+    out.push(...wrote(c.entries));
   }
 
   if (l.review) {

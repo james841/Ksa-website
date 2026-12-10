@@ -1,6 +1,8 @@
 import "server-only";
 import { promises as dns } from "node:dns";
-import { PAYFAST_LIVE, PAYFAST_SANDBOX, payfastConfig, signature } from "./payfast-core";
+// `export *` below re-exports these for other files, but does not put them in
+// this file's own scope, so anything used here has to be imported by name too.
+import { PAYFAST_LIVE, PAYFAST_SANDBOX, payfastConfig, randsFromCents, signature } from "./payfast-core";
 
 /*
  * Building and signing a payment lives in payfast-core, and is re-exported

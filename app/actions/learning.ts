@@ -300,6 +300,37 @@ export async function saveLessonAnswer(_prev: ActionState | null, fd: FormData):
 }
 
 /**
+ * Writes a patch into one learner's answers for a lesson.
+ *
+ * Everything a learner types in a lesson lives in the same `fields` object: the
+ * workbook, the written practice stages and the clinic. Each of those is saved
+ * by a different action, so building the object in JavaScript and writing it
+ * whole means the last save wins and erases the others. The merge is therefore
+ * done by the database, with jsonb `||`, which also means nothing has to be
+ * read first and two saves at the same moment cannot lose each other's work.
+ *
+ * `excluded.fields` is the patch from the INSERT above, so the merge reads as
+ * "what is already stored, with the patch laid over it".
+ */
+async function mergeLessonFields(opts: {
+  userId: string;
+  lessonId: string;
+  courseId: string;
+  patch: Record<string, string>;
+}) {
+  await db
+    .insert(schema.lessonAnswers)
+    .values({ userId: opts.userId, lessonId: opts.lessonId, courseId: opts.courseId, fields: opts.patch })
+    .onConflictDoUpdate({
+      target: [schema.lessonAnswers.userId, schema.lessonAnswers.lessonId],
+      set: {
+        fields: sql`coalesce(${schema.lessonAnswers.fields}, '{}'::jsonb) || excluded.fields`,
+        updatedAt: new Date(),
+      },
+    });
+}
+
+/**
  * Saves the learner's workbook for one lesson.
  *
  * Only keys the lesson actually defines are kept, so a tampered form cannot put
@@ -325,18 +356,27 @@ export async function saveLessonWorkbook(_prev: ActionState | null, fd: FormData
     .limit(1);
   if (!enrolled) return { ok: false, message: "Enrol on this course to save your workbook." };
 
-  const fields: Record<string, string> = {};
+  /*
+   * Only the boxes this tab actually changed, which the form lists. A page
+   * left open in another tab holds whatever was on screen when it loaded,
+   * usually nothing; writing all of its boxes would blank out work done since.
+   *
+   * A missing "changed" field means a form that could not tell us, so every
+   * box is written, as before. An empty one means a tab that changed nothing,
+   * and nothing is written.
+   */
+  const changed = fd.get("changed");
+  const only = changed === null ? null : new Set(String(changed).split(",").filter(Boolean));
+
+  const patch: Record<string, string> = {};
   for (const f of lesson.workbook?.fields ?? []) {
-    fields[f.key] = String(fd.get(`wb_${f.key}`) ?? "").slice(0, 8000);
+    if (only && !only.has(f.key)) continue;
+    patch[f.key] = String(fd.get(`wb_${f.key}`) ?? "").slice(0, 8000);
   }
 
-  await db
-    .insert(schema.lessonAnswers)
-    .values({ userId: user.id, lessonId, courseId: lesson.courseId, fields })
-    .onConflictDoUpdate({
-      target: [schema.lessonAnswers.userId, schema.lessonAnswers.lessonId],
-      set: { fields, updatedAt: new Date() },
-    });
+  if (Object.keys(patch).length) {
+    await mergeLessonFields({ userId: user.id, lessonId, courseId: lesson.courseId, patch });
+  }
 
   return { ok: true, message: "Saved." };
 }
@@ -373,29 +413,29 @@ export async function saveClinicCase(_prev: ActionState | null, fd: FormData): P
     .limit(1);
   if (!enrolled) return { ok: false, message: "Enrol on this course to save your work." };
 
-  const [row] = await db
-    .select({ fields: schema.lessonAnswers.fields })
-    .from(schema.lessonAnswers)
-    .where(and(eq(schema.lessonAnswers.lessonId, lessonId), eq(schema.lessonAnswers.userId, user.id)))
-    .limit(1);
-
   const mode = String(fd.get("mode") ?? "attempt") === "worked_example" ? "worked_example" : "attempt";
-  const fields = { ...(row?.fields ?? {}) };
-  fields[`clinic.${caseId}.mode`] = mode;
-  // The author's four attempt fields plus the two reflections. Listed, so a
-  // tampered form cannot write anything else into the learner's record.
-  for (const f of ["uncertainty", "boundary", "revision", "reason", "comparison", "transfer"]) {
+  const patch: Record<string, string> = { [`clinic.${caseId}.mode`]: mode };
+  /*
+   * The attempt fields and the reflections the clinic itself declares, taken
+   * from the lesson rather than written out here, so changing the clinic's
+   * questions can never silently stop the answers being saved. Anything not
+   * declared is ignored, so a tampered form cannot write into the record.
+   */
+  const allowed = [
+    ...(lesson.clinic?.attemptFields ?? []).map((f) => f.key),
+    ...(lesson.clinic?.reflectionFields ?? []).map((f) => f.key),
+  ];
+  for (const f of allowed) {
     const v = fd.get(f);
-    if (v !== null) fields[`clinic.${caseId}.${f}`] = String(v).slice(0, 4000);
+    if (v !== null) patch[`clinic.${caseId}.${f}`] = String(v).slice(0, 4000);
   }
 
-  await db
-    .insert(schema.lessonAnswers)
-    .values({ userId: user.id, lessonId, courseId: lesson.courseId, fields })
-    .onConflictDoUpdate({
-      target: [schema.lessonAnswers.userId, schema.lessonAnswers.lessonId],
-      set: { fields, updatedAt: new Date() },
-    });
+  // Which route through the clinic they are working, so coming back does not
+  // drop them into somebody else's cases. Only a route this clinic defines.
+  const route = String(fd.get("route") ?? "");
+  if (lesson.clinic?.routes.some((r) => r.code === route)) patch["clinic.route"] = route;
+
+  await mergeLessonFields({ userId: user.id, lessonId, courseId: lesson.courseId, patch });
 
   return { ok: true, message: "Saved." };
 }
@@ -442,26 +482,14 @@ export async function saveActivityProgress({
     .limit(1);
   if (!enrolled) return { ok: false };
 
-  const [row] = await db
-    .select({ fields: schema.lessonAnswers.fields })
-    .from(schema.lessonAnswers)
-    .where(and(eq(schema.lessonAnswers.lessonId, lessonId), eq(schema.lessonAnswers.userId, user.id)))
-    .limit(1);
-
-  const fields: Record<string, string> = { ...(row?.fields ?? {}), [`activity.${step}`]: JSON.stringify(picks) };
+  const patch: Record<string, string> = { [`activity.${step}`]: JSON.stringify(picks) };
   // Only the keys this stage actually declares, so nothing else can be written
   // into the learner's answers through this action.
   for (const f of stage?.write ?? []) {
-    fields[`activity.${step}.${f.key}`] = (written?.[f.key] ?? "").slice(0, 4000);
+    patch[`activity.${step}.${f.key}`] = (written?.[f.key] ?? "").slice(0, 4000);
   }
 
-  await db
-    .insert(schema.lessonAnswers)
-    .values({ userId: user.id, lessonId, courseId: lesson.courseId, fields })
-    .onConflictDoUpdate({
-      target: [schema.lessonAnswers.userId, schema.lessonAnswers.lessonId],
-      set: { fields, updatedAt: new Date() },
-    });
+  await mergeLessonFields({ userId: user.id, lessonId, courseId: lesson.courseId, patch });
 
   return { ok: true };
 }
