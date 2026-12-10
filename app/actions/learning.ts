@@ -382,7 +382,9 @@ export async function saveClinicCase(_prev: ActionState | null, fd: FormData): P
   const mode = String(fd.get("mode") ?? "attempt") === "worked_example" ? "worked_example" : "attempt";
   const fields = { ...(row?.fields ?? {}) };
   fields[`clinic.${caseId}.mode`] = mode;
-  for (const f of ["uncertainty", "boundary", "revision", "comparison"]) {
+  // The author's four attempt fields plus the two reflections. Listed, so a
+  // tampered form cannot write anything else into the learner's record.
+  for (const f of ["uncertainty", "boundary", "revision", "reason", "comparison", "transfer"]) {
     const v = fd.get(f);
     if (v !== null) fields[`clinic.${caseId}.${f}`] = String(v).slice(0, 4000);
   }

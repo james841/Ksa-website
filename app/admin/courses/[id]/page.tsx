@@ -11,7 +11,7 @@ import { Badge, EmptyState, PageHeader, Panel, Table } from "@/components/admin/
 import { CourseForm } from "@/components/admin/course-form";
 import { SubmitButton } from "@/components/forms/fields";
 import { formatDate } from "@/lib/utils";
-import { ChevronDown, Edit, Eye, Lock, Play } from "@/components/ui/icons";
+import { Chart, ChevronDown, Edit, Eye, Lock, Play } from "@/components/ui/icons";
 
 /*
  * Private page: it is rendered fresh for each signed-in person (the server checks the
@@ -94,11 +94,17 @@ export default async function EditCourse({ params, searchParams }: PageProps<"/a
           </span>
         }
         actions={
-          c.status === "published" || c.status === "coming_soon" ? (
-            <Link href={`/courses/${c.slug}`} target="_blank" className="btn btn-ghost btn-sm">
-              <Eye size={16} /> View course page
+          <div className="flex flex-wrap gap-2">
+            {/* What learners said once they had finished it. */}
+            <Link href={`/admin/courses/${c.id}/evaluation`} className="btn btn-ghost btn-sm">
+              <Chart size={16} /> Course feedback
             </Link>
-          ) : null
+            {c.status === "published" || c.status === "coming_soon" ? (
+              <Link href={`/courses/${c.slug}`} target="_blank" className="btn btn-ghost btn-sm">
+                <Eye size={16} /> View course page
+              </Link>
+            ) : null}
+          </div>
         }
       />
       {sp.created ? (

@@ -133,3 +133,18 @@ export async function getUserCourseIds(userId: string) {
 }
 
 export { inArray };
+
+/**
+ * A learner's evaluation of a course, if they have sent one.
+ *
+ * Kept out of getCourseForLearner on purpose: it is needed on one page at the
+ * very end of the course, and that is no reason to query it on every lesson.
+ */
+export async function getCourseEvaluation(userId: string, courseId: string) {
+  const [row] = await db
+    .select({ answers: schema.courseEvaluations.answers })
+    .from(schema.courseEvaluations)
+    .where(and(eq(schema.courseEvaluations.userId, userId), eq(schema.courseEvaluations.courseId, courseId)))
+    .limit(1);
+  return row ?? null;
+}

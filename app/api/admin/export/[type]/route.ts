@@ -3,9 +3,10 @@ import { db, schema } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth/session";
 import { audit } from "@/lib/audit";
 import { can, type Section } from "@/lib/auth/permissions";
+import { QUESTIONS } from "@/lib/course-evaluation";
 
 // Which admin section each export belongs to.
-const exportSection: Record<string, Section> = { quotes: "quotes", users: "users", subscribers: "subscribers", attendees: "webinars", learners: "courses" };
+const exportSection: Record<string, Section> = { quotes: "quotes", users: "users", subscribers: "subscribers", attendees: "webinars", learners: "courses", evaluations: "courses" };
 
 const csvCell = (v: unknown) => {
   const s = v instanceof Date ? v.toISOString() : v == null ? "" : String(v);
@@ -45,6 +46,26 @@ export async function GET(req: Request, ctx: RouteContext<"/api/admin/export/[ty
       .from(schema.webinarRegistrations)
       .innerJoin(schema.users, eq(schema.users.id, schema.webinarRegistrations.userId))
       .where(eq(schema.webinarRegistrations.webinarId, webinarId));
+  } else if (type === "evaluations") {
+    /*
+     * Course feedback, one row per learner, one column per question.
+     *
+     * No name and no email: the author's specification asks for pseudonymous
+     * reporting, and a spreadsheet of who said what about a course would be
+     * passed around far more easily than it should be.
+     */
+    const courseId = url.searchParams.get("course") ?? "";
+    const found = await db
+      .select({ answers: schema.courseEvaluations.answers, version: schema.courseEvaluations.version, submitted: schema.courseEvaluations.updatedAt })
+      .from(schema.courseEvaluations)
+      .where(eq(schema.courseEvaluations.courseId, courseId))
+      .orderBy(desc(schema.courseEvaluations.updatedAt));
+    rows = found.map((r, i) => ({
+      response: i + 1,
+      submitted: r.submitted,
+      questionnaire_version: r.version,
+      ...Object.fromEntries(QUESTIONS.map((q) => [q.id, r.answers[q.id] ?? ""])),
+    }));
   } else {
     return new Response("Unknown export", { status: 404 });
   }

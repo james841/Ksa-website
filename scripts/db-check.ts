@@ -9,7 +9,7 @@ const expected = [
   "users", "sessions", "auth_tokens", "email_subscriptions", "consent_events", "quote_requests", "quote_notes", "media",
   "webinars", "webinar_registrations", "courses", "course_modules", "lessons", "lesson_resources", "enrollments",
   "lesson_progress", "course_interest", "email_campaigns", "campaign_recipients", "site_settings", "faqs", "board_members",
-  "home_slides", "audit_logs", "staff_invites", "payments", "page_views", "lesson_answers",
+  "home_slides", "audit_logs", "staff_invites", "payments", "page_views", "lesson_answers", "course_evaluations",
 ];
 
 /**

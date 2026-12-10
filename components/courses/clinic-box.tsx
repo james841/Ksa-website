@@ -18,11 +18,17 @@ import { Check } from "@/components/ui/icons";
  * recovered title is one possible refinement, not the correct answer, so the
  * clinic records engagement and leaves judgement to the learner.
  */
-const FIELDS = [
-  { key: "uncertainty", label: "Main uncertainty or weakness", rows: 2 },
-  { key: "boundary", label: "A boundary to decide", rows: 2 },
-  { key: "revision", label: "Your revised question or title", rows: 3 },
-] as const;
+/* Used only if a clinic arrives without the author's own field labels. */
+const FALLBACK_ATTEMPT = [
+  { key: "uncertainty", label: "What is the main uncertainty or weakness?", rows: 2 },
+  { key: "boundary", label: "Which boundary must be decided?", rows: 2 },
+  { key: "revision", label: "Propose a revised research question or title.", rows: 3 },
+  { key: "reason", label: "Why does your revision improve the inquiry?", rows: 2 },
+];
+const FALLBACK_REFLECTION = [
+  { key: "comparison", label: "Compare your reasoning with the worked analysis.", rows: 3 },
+  { key: "transfer", label: "What lesson applies to your own topic? Name a decision or next action.", rows: 3 },
+];
 
 export function ClinicBox({
   lessonId,
@@ -36,6 +42,8 @@ export function ClinicBox({
   canSave: boolean;
 }) {
   const ready = clinic.cases.filter((c) => c.patient.trim());
+  const attemptFields = clinic.attemptFields?.length ? clinic.attemptFields : FALLBACK_ATTEMPT;
+  const reflectionFields = clinic.reflectionFields?.length ? clinic.reflectionFields : FALLBACK_REFLECTION;
   const [route, setRoute] = useState(saved["clinic.route"] || clinic.routes[0]?.code || "");
 
   if (!ready.length) {
@@ -104,7 +112,7 @@ export function ClinicBox({
 
         <div className="mt-6 space-y-4">
           {mine.map((c, i) => (
-            <Case key={c.id} n={i + 1} c={c} lessonId={lessonId} saved={saved} canSave={canSave} />
+            <Case key={c.id} n={i + 1} c={c} lessonId={lessonId} saved={saved} canSave={canSave} attemptFields={attemptFields} reflectionFields={reflectionFields} />
           ))}
         </div>
 
@@ -114,7 +122,7 @@ export function ClinicBox({
             <p className="mt-0.5 text-sm text-muted">One case from a route that is not your own. Carrying the reasoning across is the point of it.</p>
             <div className="mt-4 space-y-4">
               {transfer.slice(0, 1).map((c) => (
-                <Case key={c.id} n={4} c={c} lessonId={lessonId} saved={saved} canSave={canSave} transfer />
+                <Case key={c.id} n={4} c={c} lessonId={lessonId} saved={saved} canSave={canSave} attemptFields={attemptFields} reflectionFields={reflectionFields} transfer />
               ))}
             </div>
           </div>
@@ -170,12 +178,16 @@ function Cap({ size = 14 }: { size?: number }) {
   );
 }
 
+type Field = { key: string; label: string; rows?: number };
+
 function Case({
   n,
   c,
   lessonId,
   saved,
   canSave,
+  attemptFields,
+  reflectionFields,
   transfer,
 }: {
   n: number;
@@ -183,6 +195,8 @@ function Case({
   lessonId: string;
   saved: Record<string, string>;
   canSave: boolean;
+  attemptFields: Field[];
+  reflectionFields: Field[];
   transfer?: boolean;
 }) {
   const key = (f: string) => `clinic.${c.id}.${f}`;
@@ -190,6 +204,16 @@ function Case({
   const [mode, setMode] = useState(already);
   const [state, action, pending] = useActionState(saveClinicCase, null);
   const open = Boolean(mode || state?.ok);
+
+  /*
+   * The analysis opens on a real attempt or on an explicit request to see the
+   * example, never by default. So the attempt route needs all four answers
+   * before it unlocks, and the other route is a button that says what it is.
+   */
+  const [draft, setDraft] = useState<Record<string, string>>(() =>
+    Object.fromEntries(attemptFields.map((f) => [f.key, saved[key(f.key)] ?? ""])),
+  );
+  const attempted = attemptFields.every((f) => (draft[f.key] ?? "").trim());
 
   return (
     <article className="overflow-hidden rounded-2xl border border-line">
@@ -200,7 +224,8 @@ function Case({
             {c.id}
             {transfer ? " · transfer" : ""}
           </p>
-          <p className="mt-0.5 leading-relaxed text-reading">{c.patient}</p>
+          <p className="mt-0.5 font-semibold leading-relaxed text-reading">{c.patient}</p>
+          {c.context ? <p className="mt-1 leading-relaxed text-muted">{c.context}</p> : null}
         </div>
       </div>
 
@@ -209,13 +234,14 @@ function Case({
         <input type="hidden" name="caseId" value={c.id} />
         <input type="hidden" name="mode" value={mode || "attempt"} />
 
-        {FIELDS.map((f) => (
+        {attemptFields.map((f) => (
           <label key={f.key} className="block">
             <span className="field-label text-reading">{f.label}</span>
             <textarea
               name={f.key}
-              rows={f.rows}
-              defaultValue={saved[key(f.key)] ?? ""}
+              rows={f.rows ?? 2}
+              value={draft[f.key] ?? ""}
+              onChange={(e) => setDraft((d) => ({ ...d, [f.key]: e.target.value }))}
               disabled={!canSave}
               className="field disabled:bg-mist disabled:text-muted"
             />
@@ -224,9 +250,10 @@ function Case({
 
         {canSave && !open ? (
           <div className="flex flex-wrap items-center gap-3">
-            <button className="btn btn-dark btn-sm" disabled={pending} onClick={() => setMode("attempt")}>
+            <button className="btn btn-dark btn-sm disabled:opacity-40" disabled={pending || !attempted} onClick={() => setMode("attempt")}>
               {pending ? "Saving…" : "Reveal worked analysis"}
             </button>
+            {!attempted ? <span className="text-sm text-muted">Answer all four to open the analysis.</span> : null}
             {/* Offered openly, and recorded as what it is. */}
             <button type="submit" className="btn btn-ghost btn-sm" disabled={pending} onClick={() => setMode("worked_example")}>
               Show the worked example instead
@@ -259,22 +286,30 @@ function Case({
             <Row term="Treatment" value={c.treatment} />
             <Row term="Recovery" value={c.recovery} highlight />
             <Row term="Clinical lesson" value={c.clinicalLesson} />
+            {c.verification ? <Row term="Still to be checked" value={c.verification} /> : null}
           </dl>
-          <p className="mt-4 text-sm leading-relaxed text-muted">{c.reflectionPrompt}</p>
-          <form action={action} className="mt-3">
+          <form action={action} className="mt-4 space-y-4 border-t border-line pt-4">
             <input type="hidden" name="lessonId" value={lessonId} />
             <input type="hidden" name="caseId" value={c.id} />
             <input type="hidden" name="mode" value={mode || "attempt"} />
-            {FIELDS.map((f) => (
-              <input key={f.key} type="hidden" name={f.key} value={saved[key(f.key)] ?? ""} />
+            {attemptFields.map((f) => (
+              <input key={f.key} type="hidden" name={f.key} value={draft[f.key] ?? ""} />
             ))}
-            <label className="block">
-              <span className="field-label text-reading">What you would carry to your own topic</span>
-              <textarea name="comparison" rows={3} defaultValue={saved[key("comparison")] ?? ""} disabled={!canSave} className="field disabled:bg-mist" />
-            </label>
+            {reflectionFields.map((f) => (
+              <label key={f.key} className="block">
+                <span className="field-label text-reading">{f.label}</span>
+                <textarea
+                  name={f.key}
+                  rows={f.rows ?? 3}
+                  defaultValue={saved[key(f.key)] ?? ""}
+                  disabled={!canSave}
+                  className="field disabled:bg-mist"
+                />
+              </label>
+            ))}
             {canSave ? (
-              <button className="btn btn-dark btn-sm mt-3" disabled={pending}>
-                Save my comparison
+              <button className="btn btn-dark btn-sm" disabled={pending}>
+                {pending ? "Saving…" : "Save my reflection"}
               </button>
             ) : null}
           </form>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getCurrentUser, IDLE_MINUTES } from "@/lib/auth/session";
 import { IdleGuard } from "@/components/auth/idle-guard";
-import { getCourseForLearner, getLessonContent } from "@/lib/data/learning";
+import { getCourseEvaluation, getCourseForLearner, getLessonContent } from "@/lib/data/learning";
 import { markdownToHtml } from "@/lib/email";
 import { toEmbedUrl, moduleLabel } from "@/lib/utils";
 import { Logo } from "@/components/layout/logo";
@@ -15,6 +15,7 @@ import { ReadingProgress } from "@/components/courses/reading-progress";
 import { ResumePoint } from "@/components/courses/resume-point";
 import { WorkbookForm } from "@/components/courses/workbook-form";
 import { ClinicBox } from "@/components/courses/clinic-box";
+import { CourseEvaluation } from "@/components/courses/course-evaluation";
 import { DataSaverToggle } from "@/components/ui/data-saver-toggle";
 import { ArrowLeft, ArrowRight, Check, Download, File, Lock, X } from "@/components/ui/icons";
 
@@ -83,6 +84,15 @@ async function Lesson({ params, searchParams }: Pick<PageProps<"/learn/[slug]/[l
    * then there is no link to it from a lesson.
    */
   const inFinalUnit = unitIndex >= 0 && unitIndex === data.modules.length - 1;
+
+  /*
+   * The evaluation belongs at the very end: the last lesson of the course,
+   * once every lesson is behind them. Asking what someone thought of a course
+   * they are halfway through is asking the wrong question.
+   */
+  const finished = data.ordered.length > 0 && data.ordered.every((l) => data.completed.has(l.id));
+  const lastLesson = data.ordered.at(-1)?.id === lessonId;
+  const evaluation = user && finished && lastLesson ? await getCourseEvaluation(user.id, data.course.id) : null;
   // How much of this lesson's workbook is still empty, for the Next button.
   const workbookLeft = (lesson.workbook?.fields ?? []).filter((f) => !(answer?.fields?.[f.key] ?? "").trim()).length;
 
@@ -247,6 +257,11 @@ async function Lesson({ params, searchParams }: Pick<PageProps<"/learn/[slug]/[l
                 workbook's record field is a record of. */}
             {lesson.clinic?.cases?.length ? (
               <ClinicBox lessonId={lesson.id} clinic={lesson.clinic} saved={answer?.fields ?? {}} canSave={Boolean(data.enrollment)} />
+            ) : null}
+
+            {/* What they thought of the course, asked only at the end of it. */}
+            {finished && lastLesson ? (
+              <CourseEvaluation courseId={data.course.id} answered={Boolean(evaluation)} saved={evaluation?.answers ?? {}} />
             ) : null}
 
             {/* Their own workbook for this lesson, which becomes the Word

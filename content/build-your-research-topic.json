@@ -3007,207 +3007,259 @@
               },
               {
                 "code": "STEM",
-                "name": "STEM"
+                "name": "Science, Technology, Engineering and Mathematics"
+              }
+            ],
+            "attemptFields": [
+              {
+                "key": "uncertainty",
+                "label": "What is the main uncertainty or weakness?",
+                "rows": 2
+              },
+              {
+                "key": "boundary",
+                "label": "Which boundary must be decided?",
+                "rows": 2
+              },
+              {
+                "key": "revision",
+                "label": "Propose a revised research question or title.",
+                "rows": 3
+              },
+              {
+                "key": "reason",
+                "label": "Why does your revision improve the inquiry?",
+                "rows": 2
+              }
+            ],
+            "reflectionFields": [
+              {
+                "key": "comparison",
+                "label": "Compare your reasoning with the worked analysis. If you chose the example route, explain one decision and a plausible alternative.",
+                "rows": 3
+              },
+              {
+                "key": "transfer",
+                "label": "What lesson applies to your own topic? Name a decision or next action.",
+                "rows": 3
               }
             ],
             "cases": [
               {
                 "id": "CL_EDU_01",
                 "route": "EDU",
-                "patient": "",
-                "diagnosis": "Field rather than focus; unspecified technology, users and purpose.",
-                "supervisorComment": "Which technology, users and educational practice?",
-                "treatment": "Specify an application and perspective.",
-                "recovery": "Teachers’ perceptions of using generative artificial intelligence to support formative assessment in public secondary schools.",
-                "clinicalLesson": "A technology label is a beginning, not the inquiry.",
-                "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+                "patient": "Technology in Education",
+                "context": "A student is interested in digital quizzes in Grade 9 mathematics but has not decided whether to investigate learning outcomes or teachers’ use of feedback.",
+                "diagnosis": "The technology, educational purpose and object of inquiry are unspecified.",
+                "supervisorComment": "What exactly about technology do you want to understand?",
+                "treatment": "Choose digital formative quizzes, teachers’ feedback practices and a bounded school context. Do not promise improved attainment without an appropriate design.",
+                "recovery": "How do Grade 9 mathematics teachers in selected schools use digital quiz feedback to adapt instruction?",
+                "clinicalLesson": "Specify the educational practice, not merely the tool.",
+                "verification": "Check school access, actual quiz use and literature on formative feedback."
               },
               {
                 "id": "CL_EDU_02",
                 "route": "EDU",
-                "patient": "",
-                "diagnosis": "Teacher group and dimension of inclusion remain broad.",
-                "supervisorComment": "Which teachers and which aspect?",
-                "treatment": "Bound the professional group and practice; explain any shift from attitudes to preparedness.",
-                "recovery": "Primary school teachers’ perceptions of their preparedness to implement inclusive education in public schools.",
-                "clinicalLesson": "Changing the construct is a conceptual decision, not just word replacement.",
-                "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+                "patient": "Teachers’ Attitudes Towards Inclusive Education",
+                "context": "A researcher wants to understand teachers’ attitudes but has not distinguished beliefs about inclusion from practical constraints in classrooms.",
+                "diagnosis": "Attitudes and implementation barriers are different constructs.",
+                "supervisorComment": "Are you investigating what teachers believe or what they can do?",
+                "treatment": "Focus on teachers’ accounts of implementing inclusive classroom practices in a defined school phase; distinguish beliefs from resource constraints.",
+                "recovery": "How do teachers in selected primary schools describe the barriers and supports they encounter when implementing inclusive classroom practices?",
+                "clinicalLesson": "A broad construct may conceal several different inquiries.",
+                "verification": "Check definitions of inclusion, recruitment and confidentiality."
               },
               {
                 "id": "CL_EDU_03",
                 "route": "EDU",
-                "patient": "",
-                "diagnosis": "Platform, outcome and group unclear; impact implies a causal ambition.",
-                "supervisorComment": "What platform and outcome can you investigate?",
-                "treatment": "Specify use and outcome; choose a claim the design can support.",
-                "recovery": "The relationship between TikTok use and academic procrastination among first-year undergraduate students at a selected South African university.",
-                "clinicalLesson": "A relationship question differs from a causal effect question.",
-                "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+                "patient": "The Impact of Social Media on Education",
+                "context": "A student proposes a one-time questionnaire on social media use and study habits among undergraduates.",
+                "diagnosis": "Impact implies causality that the proposed evidence cannot establish.",
+                "supervisorComment": "How will you distinguish an effect from an association?",
+                "treatment": "Define the type of use and outcome; frame an association question unless a credible causal design is available.",
+                "recovery": "What is the association between self-reported academic social media use and study routines among first-year students at a selected university?",
+                "clinicalLesson": "Match claim strength to evidence, not ambition.",
+                "verification": "Check measurement quality, confounding and access."
               },
               {
                 "id": "CL_BUS_01",
                 "route": "BUS",
-                "patient": "",
-                "diagnosis": "An organisational goal without an investigable focus.",
-                "supervisorComment": "What about performance needs understanding?",
-                "treatment": "Select a justified inquiry; a relationship is one route, not mandatory for all business studies.",
-                "recovery": "The relationship between employee engagement and job performance among administrative staff at a public university.",
-                "clinicalLesson": "A desired outcome needs translation into a research question.",
-                "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+                "patient": "Improving Employee Performance",
+                "context": "A manager wants research to improve employee performance, but the student has access only to voluntary interviews with customer service staff.",
+                "diagnosis": "A desired improvement is not yet an investigable uncertainty.",
+                "supervisorComment": "What can your evidence actually tell you about performance?",
+                "treatment": "Investigate perceived obstacles to task performance in one role; avoid claiming that an intervention improves measured performance.",
+                "recovery": "What workplace barriers do customer service employees in a selected organisation perceive as affecting their ability to perform their duties?",
+                "clinicalLesson": "Distinguish a managerial goal from a research question.",
+                "verification": "Check voluntary recruitment, confidentiality and whether performance records are needed."
               },
               {
                 "id": "CL_BUS_02",
                 "route": "BUS",
-                "patient": "",
-                "diagnosis": "Customer group, service and purpose unclear.",
-                "supervisorComment": "Which service experience concerns you?",
-                "treatment": "Bound the service and population; align the wording with available evidence.",
-                "recovery": "Retail banking customers’ perceptions of digital service quality and satisfaction in Lagos State.",
-                "clinicalLesson": "The focus and claim require justification beyond the revised title.",
-                "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+                "patient": "Customer Satisfaction in Banks",
+                "context": "A student plans to survey customers immediately after using mobile banking support.",
+                "diagnosis": "Customer satisfaction needs a service encounter, population and measurement boundary.",
+                "supervisorComment": "Satisfaction with which service and at what point?",
+                "treatment": "Focus on a defined support encounter and measure reported satisfaction; a descriptive study can be legitimate.",
+                "recovery": "How do customers rate their satisfaction with mobile banking support after a recent support interaction at a selected bank?",
+                "clinicalLesson": "Description is legitimate when the question and measurement are justified.",
+                "verification": "Check sampling coverage, instrument validity and bank permission."
               },
               {
                 "id": "CL_BUS_03",
                 "route": "BUS",
-                "patient": "",
-                "diagnosis": "Technology and business are broad; effect implies a different claim from perceptions.",
-                "supervisorComment": "Which application and business process?",
-                "treatment": "Choose an application and an explicitly revised inquiry.",
-                "recovery": "Employees’ perceptions of adopting generative artificial intelligence for customer service delivery in Nigerian commercial banks.",
-                "clinicalLesson": "The recovery changes the ambition from effects to perceptions; acknowledge that change.",
-                "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+                "patient": "The Effect of Artificial Intelligence on Business",
+                "context": "A researcher is interested in generative AI use by small retailers but has no baseline or comparison group.",
+                "diagnosis": "AI and business are overly broad; effect is unsupported by the available design.",
+                "supervisorComment": "Which business process and which evidence of change?",
+                "treatment": "Focus on adoption experiences in a particular task, or redesign for causal evaluation.",
+                "recovery": "How do small retailers in a selected municipality describe their use of generative AI for marketing content production?",
+                "clinicalLesson": "Refine the process and evidence before claiming business impact.",
+                "verification": "Check actual adoption, access and confidentiality."
               },
               {
                 "id": "CL_HS_01",
                 "route": "HS",
-                "patient": "",
-                "diagnosis": "Broad construct and group; no particular context.",
-                "supervisorComment": "Which mental health dimension and students?",
-                "treatment": "Choose a bounded construct and relevant educational context.",
-                "recovery": "Factors associated with perceived stress among first-year nursing students during clinical placement.",
-                "clinicalLesson": "Associated factors are not established causes.",
-                "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+                "patient": "Mental Health Among University Students",
+                "context": "A student wants to investigate mental health using an anonymous survey of first-year students, but has not selected a construct or instrument.",
+                "diagnosis": "Mental health is broad; screening scores are not clinical diagnoses.",
+                "supervisorComment": "Which aspect of mental health can you responsibly measure?",
+                "treatment": "Select self-reported psychological distress, a suitable validated instrument and a defined population.",
+                "recovery": "What is the distribution of self-reported psychological distress scores among first-year students at a selected university?",
+                "clinicalLesson": "A bounded descriptive health inquiry need not invent a causal factor.",
+                "verification": "Check instrument suitability, ethics, support referrals and sampling."
               },
               {
                 "id": "CL_HS_02",
                 "route": "HS",
-                "patient": "",
-                "diagnosis": "Service dimension and patient group unspecified.",
-                "supervisorComment": "Satisfaction with what, and among whom?",
-                "treatment": "Define a service question; a descriptive assessment is also possible if justified.",
-                "recovery": "The relationship between nurse–patient communication and patient satisfaction in outpatient departments of public hospitals.",
-                "clinicalLesson": "The relationship is one possible inquiry, not the only legitimate design.",
-                "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+                "patient": "Patient Satisfaction in Hospitals",
+                "context": "A researcher can recruit adults leaving an outpatient clinic but originally proposes studying all hospital patients.",
+                "diagnosis": "The accessible population does not match the proposed population.",
+                "supervisorComment": "Whose experience can your sampling actually represent?",
+                "treatment": "Bound the inquiry to adult outpatient encounters and specify the aspect of experience.",
+                "recovery": "How do adult outpatients at a selected hospital describe their experience of communication during consultations?",
+                "clinicalLesson": "Define the population through the evidence you can ethically obtain.",
+                "verification": "Check consent, privacy, recruitment bias and language access."
               },
               {
                 "id": "CL_HS_03",
                 "route": "HS",
-                "patient": "",
-                "diagnosis": "Group, experience, setting and time boundary unclear.",
-                "supervisorComment": "Which workers and which period?",
-                "treatment": "Choose an experience and explicitly decide whether to keep or change the period.",
-                "recovery": "Nurses’ experiences of occupational burnout during the post-pandemic recovery period in tertiary public hospitals.",
-                "clinicalLesson": "This source recovery changes the period. Do not present it as a wording-only edit.",
-                "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+                "patient": "Healthcare Workers’ Experiences During COVID19",
+                "context": "A researcher plans retrospective interviews with nurses about the pandemic, without specifying a period or work setting.",
+                "diagnosis": "The historical period and professional experience are underspecified; recall is a limitation.",
+                "supervisorComment": "Which phase of the pandemic and which aspect of work?",
+                "treatment": "Bound the period, setting and experience; treat retrospective accounts as recollections.",
+                "recovery": "How do nurses in a selected hospital recall changes to teamwork during the first year of the COVID-19 pandemic?",
+                "clinicalLesson": "Time boundaries change what evidence means.",
+                "verification": "Check recall limitations, distress safeguards and institutional access."
               },
               {
                 "id": "CL_SOC_01",
                 "route": "SOC",
-                "patient": "",
-                "diagnosis": "National social issue without a bounded inquiry.",
-                "supervisorComment": "Whose experience and what aspect?",
-                "treatment": "Specify an experience, a group and a context.",
-                "recovery": "Graduates’ perceptions of barriers to securing employment within one year of completing university in Gauteng Province.",
-                "clinicalLesson": "A large issue can motivate a focused question.",
-                "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+                "patient": "Youth Unemployment in South Africa",
+                "context": "A student has access to interviews with unemployed graduates in one municipality, but wants to explain national youth unemployment.",
+                "diagnosis": "National structural explanations exceed the accessible evidence.",
+                "supervisorComment": "Are you explaining unemployment rates or investigating job-seeking experiences?",
+                "treatment": "Bound the group and locality and investigate experiences of labour-market entry.",
+                "recovery": "How do unemployed recent graduates in a selected municipality describe barriers to entering paid employment?",
+                "clinicalLesson": "A local experiential inquiry is not a national causal explanation.",
+                "verification": "Check graduate definition, recruitment and existing labour-market research."
               },
               {
                 "id": "CL_SOC_02",
                 "route": "SOC",
-                "patient": "",
-                "diagnosis": "Platform, behaviour, group and period still ambiguous.",
-                "supervisorComment": "Which political behaviour and which young people?",
-                "treatment": "Bound platform and political process; avoid unsupported causal language.",
-                "recovery": "X use and reported political engagement among first-time voters during municipal elections in Johannesburg.",
-                "clinicalLesson": "A platform boundary does not by itself establish an effect or contribution.",
-                "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+                "patient": "Social Media and Political Participation Among Young People",
+                "context": "A student is interested in online political discussion and voting among young adults, using interviews rather than voting records.",
+                "diagnosis": "Political participation has multiple forms; online expression is not equivalent to voting.",
+                "supervisorComment": "Which form of participation are you studying?",
+                "treatment": "Focus on perceived connections between online discussion and a specified civic practice; avoid inferring actual turnout.",
+                "recovery": "How do young adults in a selected community describe the role of online political discussion in their decisions to attend local civic meetings?",
+                "clinicalLesson": "Define the social practice before interpreting relationships.",
+                "verification": "Check privacy, political sensitivity and recruitment diversity."
               },
               {
                 "id": "CL_SOC_03",
                 "route": "SOC",
-                "patient": "",
-                "diagnosis": "Type of migration and relational experience undefined.",
-                "supervisorComment": "Which migration and which relationship?",
-                "treatment": "Choose a bounded social experience.",
-                "recovery": "Experiences of family separation among migrant mine workers employed in South Africa’s platinum mining sector.",
-                "clinicalLesson": "Retain conceptual depth while making the inquiry clear.",
-                "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+                "patient": "Migration and Family Relationships",
+                "context": "A researcher wants to study families separated by labour migration but has access only to adult migrants.",
+                "diagnosis": "Family relationships are relational; one perspective cannot represent every family member.",
+                "supervisorComment": "Whose account of the relationship will you investigate?",
+                "treatment": "Focus on adult migrants’ accounts of maintaining contact with family members across distance.",
+                "recovery": "How do adult labour migrants in a selected city describe maintaining relationships with family members living elsewhere?",
+                "clinicalLesson": "Specify whose perspective the evidence represents.",
+                "verification": "Check safe recruitment, confidentiality and language needs."
               },
               {
                 "id": "CL_HUM_01",
                 "route": "HUM",
-                "patient": "",
-                "diagnosis": "Unbounded corpus, identity concept and analytical focus.",
-                "supervisorComment": "Whose identity in which text?",
-                "treatment": "Specify a text and perspective; explain the interpretation to investigate.",
-                "recovery": "The construction of postcolonial identity in Chimamanda Ngozi Adichie’s Americanah.",
-                "clinicalLesson": "Texts can be study objects; human participants are not required.",
-                "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+                "patient": "African Literature and Identity",
+                "context": "A student wants to examine identity in African literature and has access to two novels selected for their treatment of belonging.",
+                "diagnosis": "The corpus, identity dimension and interpretive lens are undefined.",
+                "supervisorComment": "Which texts and which representation of identity?",
+                "treatment": "Select and justify two named novels, a dimension of belonging and a close-reading approach.",
+                "recovery": "How is belonging negotiated through narrative voice in two selected African novels?",
+                "clinicalLesson": "Humanities refinement can concern texts and interpretive lenses rather than participants.",
+                "verification": "Name and justify the texts; verify scholarship and textual access."
               },
               {
                 "id": "CL_HUM_02",
                 "route": "HUM",
-                "patient": "",
-                "diagnosis": "No defined period, place, actors or source base.",
-                "supervisorComment": "Which history and what evidence?",
-                "treatment": "Bound the period and source base; justify any causal or interpretive claim.",
-                "recovery": "Colonial education policies and indigenous schooling in Northern Nigeria between 1900 and 1935.",
-                "clinicalLesson": "A title can leave source selection to the project description, but the inquiry still needs it.",
-                "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+                "patient": "Historical Perspectives on Colonialism",
+                "context": "A student is interested in colonial rule and has identified a collection of administrative letters from one district.",
+                "diagnosis": "Colonialism spans many periods and places; the archive has a particular perspective.",
+                "supervisorComment": "What can these records illuminate, and whose voices are absent?",
+                "treatment": "Bound the archive, district and dates; investigate administrative representations rather than claiming to reconstruct all experiences.",
+                "recovery": "How did administrative correspondence in a selected district represent local resistance during a defined period of colonial rule?",
+                "clinicalLesson": "A source boundary is also an interpretive boundary.",
+                "verification": "Verify archive dates, provenance, omissions and access."
               },
               {
                 "id": "CL_HUM_03",
                 "route": "HUM",
-                "patient": "",
-                "diagnosis": "Two broad fields without a particular ethical problem.",
-                "supervisorComment": "Which ethical issue in which application?",
-                "treatment": "Choose an issue and application; identify an analytical lens in the project plan.",
-                "recovery": "Ethical implications of algorithmic bias in artificial intelligence-assisted recruitment systems.",
-                "clinicalLesson": "A philosophical inquiry needs a focus, not necessarily a measurable variable.",
-                "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+                "patient": "Ethics in Artificial Intelligence",
+                "context": "A student wants to determine whether AI is ethical, focusing on automated hiring decisions and philosophical literature.",
+                "diagnosis": "The normative question is too general; ethical criteria and decision context are unclear.",
+                "supervisorComment": "Which ethical principle and which contested practice?",
+                "treatment": "Frame a normative inquiry about procedural fairness and explanation in automated hiring, using a justified philosophical framework.",
+                "recovery": "What obligations of explanation follow from a procedural fairness account of automated hiring decisions?",
+                "clinicalLesson": "Normative inquiry needs reasons and conceptual clarity, not necessarily empirical participants.",
+                "verification": "Verify the theoretical literature, definitions and scope of the normative argument."
               },
               {
                 "id": "CL_STEM_01",
                 "route": "STEM",
-                "patient": "",
-                "diagnosis": "Field rather than a defined technical question.",
-                "supervisorComment": "Which technology and performance condition?",
-                "treatment": "Specify a system and evaluation objective, then define test conditions.",
-                "recovery": "Performance evaluation of rooftop solar photovoltaic systems under varying climatic conditions in northern Nigeria.",
-                "clinicalLesson": "The technical objective and evidence must match.",
-                "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+                "patient": "Renewable Energy Systems",
+                "context": "A student has access to a simulation environment for rooftop solar and battery systems but no field installation.",
+                "diagnosis": "System configuration, operating conditions and evaluation metric are unspecified.",
+                "supervisorComment": "What system will you compare, under which conditions, and using what metric?",
+                "treatment": "Bound the system and load profile; compare battery sizing scenarios using a defined reliability metric.",
+                "recovery": "How does simulated battery capacity relate to unmet electricity demand in a rooftop solar system under a specified household load profile?",
+                "clinicalLesson": "Technical refinement requires system boundaries, test conditions and metrics.",
+                "verification": "Verify model assumptions, input data and sensitivity to load profiles."
               },
               {
                 "id": "CL_STEM_02",
                 "route": "STEM",
-                "patient": "",
-                "diagnosis": "Oversized development ambition with no bounded evaluation.",
-                "supervisorComment": "Which component can you design and evaluate?",
-                "treatment": "Bound the prototype and define evaluation criteria.",
-                "recovery": "Design and evaluation of an Internet of Things-based smart parking prototype for a university campus.",
-                "clinicalLesson": "Building a prototype alone does not establish its research contribution.",
-                "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+                "patient": "Developing a Smart City System",
+                "context": "A team wants to develop a smart city system but has resources for a prototype of a parking occupancy sensor.",
+                "diagnosis": "A development ambition lacks a bounded function and evaluation objective.",
+                "supervisorComment": "What will the prototype do, and how will you know whether it works?",
+                "treatment": "Specify occupancy detection, test conditions and accuracy and latency metrics; distinguish prototype performance from city-wide impact.",
+                "recovery": "How accurately and quickly does a prototype parking occupancy sensor detect occupancy under specified lighting conditions?",
+                "clinicalLesson": "Building a system and evaluating it are distinct research tasks.",
+                "verification": "Check ground truth, test coverage and hardware feasibility."
               },
               {
                 "id": "CL_STEM_03",
                 "route": "STEM",
-                "patient": "",
-                "diagnosis": "Threat, institution and evaluation outcome unclear.",
-                "supervisorComment": "Which security problem can you investigate safely?",
-                "treatment": "Specify authentication and an authorised evaluation; distinguish attack attempts from successful compromise.",
-                "recovery": "Evaluation of multifactor authentication against phishing-related account compromise in an authorised simulated banking environment.",
-                "clinicalLesson": "An authentication defence does not necessarily reduce the number of phishing attempts.",
-                "reflectionPrompt": "How does your revision compare? What decision will you transfer to your own topic?"
+                "patient": "Cybersecurity in Financial Institutions",
+                "context": "A student can evaluate synthetic transaction logs in a controlled environment but cannot access bank production systems.",
+                "diagnosis": "Cybersecurity is too broad and synthetic evaluation cannot establish operational bank effectiveness.",
+                "supervisorComment": "Which detection task can you evaluate without confidential production data?",
+                "treatment": "Specify an anomaly detection task, synthetic dataset, baseline and evaluation metrics; limit claims to the test environment.",
+                "recovery": "How does a selected anomaly detection model compare with a baseline on precision and recall using synthetic financial transaction logs?",
+                "clinicalLesson": "A defensible technical claim is bounded by its evaluation environment.",
+                "verification": "Check dataset realism, leakage, baseline fairness and authorised data use."
               }
             ]
           }

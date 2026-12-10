@@ -373,17 +373,25 @@ export type LessonWorkbook = {
  */
 export type LessonClinic = {
   routes: { code: string; name: string }[];
+  /** The questions asked before the analysis opens, in the author's words. */
+  attemptFields?: { key: string; label: string; rows?: number }[];
+  /** The questions asked after it opens. */
+  reflectionFields?: { key: string; label: string; rows?: number }[];
   cases: {
     id: string;
     route: string;
     /** The starting topic presented for diagnosis. */
     patient: string;
+    /** How the case arose, and what the learner has to work with. */
+    context?: string;
     diagnosis: string;
     supervisorComment: string;
     treatment: string;
     recovery: string;
     clinicalLesson: string;
-    reflectionPrompt: string;
+    /** What still has to be checked once the question has been revised. */
+    verification?: string;
+    reflectionPrompt?: string;
   }[];
 };
 
@@ -620,6 +628,37 @@ export const lessonAnswers = pgTable(
 );
 
 export type LessonAnswer = typeof lessonAnswers.$inferSelect;
+
+/*
+ * What a learner thought of a course, once they have finished it.
+ *
+ * One row per learner per course, replaced when they update it, so a person
+ * cannot be counted twice. Answering is voluntary and partial answers are
+ * kept: the course author asked for at least one question, not all thirteen.
+ *
+ * Deliberately separate from everything that decides access. Nothing here
+ * affects completion, the portfolio or payment, and nothing there decides
+ * whether this can be filled in.
+ */
+export const courseEvaluations = pgTable(
+  "course_evaluations",
+  {
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    courseId: uuid("course_id")
+      .notNull()
+      .references(() => courses.id, { onDelete: "cascade" }),
+    /** Question id to answer, e.g. { Q01: 4, Q11: "yes", Q12: "…" }. */
+    answers: jsonb("answers").$type<Record<string, string | number>>().notNull(),
+    /** Which version of the questionnaire was answered. */
+    version: text("version").default("1.0").notNull(),
+    ...timestamps,
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.courseId] }), index("course_evaluations_course_idx").on(t.courseId)],
+);
+
+export type CourseEvaluation = typeof courseEvaluations.$inferSelect;
 
 export const lessonProgress = pgTable(
   "lesson_progress",
