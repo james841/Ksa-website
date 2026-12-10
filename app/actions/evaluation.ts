@@ -1,8 +1,9 @@
 "use server";
 
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth/session";
+import { hasFinishedCourse } from "@/lib/data/learning";
 import { cleanAnswers, VERSION } from "@/lib/course-evaluation";
 
 type State = { ok: boolean; message?: string } | null;
@@ -27,27 +28,10 @@ export async function saveCourseEvaluation(_prev: State, fd: FormData): Promise<
     .limit(1);
   if (!enrolled) return { ok: false, message: "This course is not on your account." };
 
-  // Finished means every published lesson, counted here rather than trusted.
-  const lessons = await db
-    .select({ id: schema.lessons.id })
-    .from(schema.lessons)
-    .where(and(eq(schema.lessons.courseId, courseId), eq(schema.lessons.published, true)));
-  const done = lessons.length
-    ? await db
-        .select({ lessonId: schema.lessonProgress.lessonId })
-        .from(schema.lessonProgress)
-        .where(
-          and(
-            eq(schema.lessonProgress.userId, user.id),
-            inArray(
-              schema.lessonProgress.lessonId,
-              lessons.map((l) => l.id),
-            ),
-          ),
-        )
-    : [];
-  if (!lessons.length || done.length < lessons.length) {
-    return { ok: false, message: "The evaluation opens once you have finished every lesson." };
+  // Read from the database, never from the form: a page can be wrong, and a
+  // form can be made to say anything.
+  if (!(await hasFinishedCourse(user.id, courseId))) {
+    return { ok: false, message: "The evaluation opens once you have finished the last lesson." };
   }
 
   const answers = cleanAnswers(fd.entries());

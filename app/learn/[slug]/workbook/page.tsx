@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth/session";
-import { getCourseForLearner } from "@/lib/data/learning";
+import { getCourseEvaluation, getCourseForLearner, hasFinishedCourse } from "@/lib/data/learning";
 import { buildWorkbook, type WorkbookLesson } from "@/lib/workbook/build";
 import { PrintButton } from "@/components/courses/print-button";
 import { startPortfolioPayment } from "@/app/actions/payments";
+import { CourseEvaluation } from "@/components/courses/course-evaluation";
 import { formatPrice } from "@/lib/payments/payfast";
 import { ArrowLeft, Check, Download, Eye, Lock } from "@/components/ui/icons";
 
@@ -36,6 +37,15 @@ export default async function WorkbookPage({ params }: PageProps<"/learn/[slug]/
 
   const doc = await buildWorkbook({ courseId: data.course.id, userId: user.id, learnerName: user.name || user.email });
   if (!doc) notFound();
+
+  /*
+   * The portfolio page is the other end-of-course screen, and the one a
+   * learner is actually looking at in the final unit, so the evaluation is
+   * offered here as well as on the last lesson. It is the same single row
+   * either way: answering in one place shows as answered in the other.
+   */
+  const finished = await hasFinishedCourse(user.id, data.course.id);
+  const evaluation = finished ? await getCourseEvaluation(user.id, data.course.id) : null;
 
   const open = doc.lessons.filter((l) => !l.locked);
   const held = doc.lessons.filter((l) => l.locked);
@@ -96,6 +106,12 @@ export default async function WorkbookPage({ params }: PageProps<"/learn/[slug]/
 
           {held.length ? <Held lessons={held} finalUnit={doc.finalUnit} /> : null}
         </article>
+
+        <div className="print:hidden">
+          {finished ? (
+            <CourseEvaluation courseId={data.course.id} answered={Boolean(evaluation)} saved={evaluation?.answers ?? {}} />
+          ) : null}
+        </div>
       </div>
     </div>
   );

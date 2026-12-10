@@ -43,7 +43,7 @@ export default async function CheckoutPage({ params }: PageProps<"/checkout/[id]
   const paidPath = forPortfolio ? `/learn/${row.courseSlug}/workbook` : `/courses/${row.courseSlug}?payment=done`;
   if (row.payment.status === "paid") redirect(paidPath);
 
-  const itemName = forPortfolio ? `Topic Development Portfolio — ${row.courseTitle}` : row.courseTitle;
+  const itemName = forPortfolio ? `Topic Development Portfolio: ${row.courseTitle}` : row.courseTitle;
 
   const { action, fields, local } = checkoutFields({
     reference: row.payment.reference,

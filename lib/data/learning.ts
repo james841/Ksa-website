@@ -148,3 +148,37 @@ export async function getCourseEvaluation(userId: string, courseId: string) {
     .limit(1);
   return row ?? null;
 }
+
+/**
+ * Whether someone has reached the end of a course.
+ *
+ * The course author's trigger for the evaluation is "completion of the final
+ * required learning activity", so that is what this asks: the last lesson of
+ * the last unit, marked complete. Because lessons open only once the workbook
+ * before them is filled in, finishing the last one already means finishing
+ * the rest; counting all of them as well would only add a second way for this
+ * to disagree with itself.
+ */
+export async function hasFinishedCourse(userId: string, courseId: string) {
+  const modules = await db
+    .select({ id: schema.courseModules.id })
+    .from(schema.courseModules)
+    .where(eq(schema.courseModules.courseId, courseId))
+    .orderBy(asc(schema.courseModules.position));
+  const lessons = await db
+    .select({ id: schema.lessons.id, moduleId: schema.lessons.moduleId })
+    .from(schema.lessons)
+    .where(and(eq(schema.lessons.courseId, courseId), eq(schema.lessons.published, true)))
+    .orderBy(asc(schema.lessons.position));
+
+  const ordered = modules.flatMap((m) => lessons.filter((l) => l.moduleId === m.id));
+  const last = ordered.at(-1);
+  if (!last) return false;
+
+  const [done] = await db
+    .select({ lessonId: schema.lessonProgress.lessonId })
+    .from(schema.lessonProgress)
+    .where(and(eq(schema.lessonProgress.userId, userId), eq(schema.lessonProgress.lessonId, last.id)))
+    .limit(1);
+  return Boolean(done);
+}

@@ -90,8 +90,8 @@ async function Lesson({ params, searchParams }: Pick<PageProps<"/learn/[slug]/[l
    * once every lesson is behind them. Asking what someone thought of a course
    * they are halfway through is asking the wrong question.
    */
-  const finished = data.ordered.length > 0 && data.ordered.every((l) => data.completed.has(l.id));
   const lastLesson = data.ordered.at(-1)?.id === lessonId;
+  const finished = lastLesson && data.completed.has(lessonId);
   const evaluation = user && finished && lastLesson ? await getCourseEvaluation(user.id, data.course.id) : null;
   // How much of this lesson's workbook is still empty, for the Next button.
   const workbookLeft = (lesson.workbook?.fields ?? []).filter((f) => !(answer?.fields?.[f.key] ?? "").trim()).length;
