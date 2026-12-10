@@ -40,30 +40,53 @@ export function ClinicBox({
 
   if (!ready.length) {
     return (
-      <section className="mt-5 rounded-3xl bg-white p-6 ring-1 ring-line sm:p-8">
-        <h2 className="font-display text-lg text-reading">Topic refinement clinic</h2>
-        <p className="mt-2 leading-relaxed text-muted">
-          The worked analyses are loaded, but the starting topic for each case has not been added yet. Until it is, work from the case handouts and record your
-          attempts in the workbook below.
-        </p>
+      <section aria-labelledby="clinic-title" className="mt-5 overflow-hidden rounded-3xl bg-white ring-1 ring-line">
+        <Header />
+        <div className="px-6 py-6 sm:px-8">
+          <div className="rounded-2xl border border-line bg-mist px-5 py-4">
+            <p className="mb-1.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-blue">
+              <Cap /> The situation
+            </p>
+            <p className="leading-relaxed text-reading">
+              The clinic holds cases across Education, Business, Health Sciences, Social Sciences, Humanities and STEM.
+              For each one you read the starting topic, find the main uncertainty, choose a boundary and propose a
+              revision, before the worked analysis opens.
+            </p>
+          </div>
+          <div className="mt-5 rounded-2xl bg-blue-50 p-5">
+            <p className="font-display font-bold text-reading">The cases are not loaded yet</p>
+            <p className="mt-2 leading-relaxed text-reading">
+              The worked analyses are in place, but the starting topic for each case is still to come from the course
+              author's handouts. Until then, work from the handouts themselves and record each case in the workbook
+              below.
+            </p>
+          </div>
+        </div>
       </section>
     );
   }
 
   const mine = ready.filter((c) => c.route === route);
   const transfer = ready.filter((c) => c.route !== route);
+  // Four cases make the lesson: three in the chosen route and one from another.
+  const worked = Math.min(ready.filter((c) => saved[`clinic.${c.id}.mode`]).length, 4);
 
   return (
     <section aria-labelledby="clinic-title" className="mt-5 overflow-hidden rounded-3xl bg-white ring-1 ring-line">
-      <div className="border-b border-line px-6 py-4 sm:px-8">
-        <h2 id="clinic-title" className="font-display text-lg text-reading">
-          Topic refinement clinic
-        </h2>
-        <p className="mt-0.5 text-sm text-muted">Three cases in your own route, then one from another.</p>
-      </div>
+      <Header done={worked} total={4} />
 
       <div className="p-6 sm:p-8">
-        <p className="field-label text-reading">Your clinic route</p>
+        <div className="rounded-2xl border border-line bg-mist px-5 py-4">
+          <p className="mb-1.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-blue">
+            <Cap /> The situation
+          </p>
+          <p className="leading-relaxed text-reading">
+            Each case is somebody else's starting topic. Read it, find the main uncertainty, choose a boundary and
+            propose a revision. The worked analysis stays shut until you have tried, or have said you want to see it.
+          </p>
+        </div>
+
+        <p className="field-label mt-6 text-reading">Your clinic route</p>
         <div className="mt-2 flex flex-wrap gap-2">
           {clinic.routes.map((r) => (
             <button
@@ -101,6 +124,52 @@ export function ClinicBox({
   );
 }
 
+/**
+ * The same header every pause-and-practise has: the eyebrow, the title, what
+ * the activity is, and how far through it you are.
+ */
+function Header({ done, total }: { done?: number; total?: number }) {
+  const pct = total ? Math.round(((done ?? 0) / total) * 100) : 0;
+  return (
+    <div className="border-b border-line px-6 py-5 sm:px-8">
+      <p className="text-xs font-bold uppercase tracking-[0.14em] text-muted">Pause and practise</p>
+      <h2 id="clinic-title" className="mt-1.5 font-display text-xl leading-snug text-reading">
+        The topic refinement clinic
+      </h2>
+      <p className="mt-2 max-w-prose leading-relaxed text-muted">
+        Three cases in your own route, then one from another. Diagnose each before the analysis opens.
+      </p>
+      {total ? (
+        <>
+          <div className="mt-5 flex items-baseline justify-between gap-4 text-xs">
+            <span className="font-semibold text-reading">
+              {done === total ? "Completed" : `Case ${Math.min((done ?? 0) + 1, total)} of ${total}`}
+            </span>
+            <span className="text-muted">{pct}% completed</span>
+          </div>
+          <ol className="mt-2 flex gap-2">
+            {Array.from({ length: total }, (_, i) => (
+              <li key={i} className="min-w-0 flex-1">
+                <div className={`h-1 rounded-full ${i < (done ?? 0) ? "bg-blue" : "bg-mist-200"}`} />
+              </li>
+            ))}
+          </ol>
+        </>
+      ) : null}
+    </div>
+  );
+}
+
+/** A mortarboard, matching the eyebrow on every other situation card. */
+function Cap({ size = 14 }: { size?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M22 9 12 5 2 9l10 4 10-4Z" />
+      <path d="M6 11v5c0 1.1 2.7 2 6 2s6-.9 6-2v-5" />
+    </svg>
+  );
+}
+
 function Case({
   n,
   c,
@@ -125,7 +194,7 @@ function Case({
   return (
     <article className="overflow-hidden rounded-2xl border border-line">
       <div className="flex items-start gap-3 border-b border-line bg-mist px-5 py-3.5">
-        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-ink text-xs font-bold text-white">{n}</span>
+        <span className="grid size-6 shrink-0 place-items-center rounded-full bg-blue text-xs font-bold text-white">{n}</span>
         <div className="min-w-0 flex-1">
           <p className="font-mono text-xs font-semibold text-muted">
             {c.id}

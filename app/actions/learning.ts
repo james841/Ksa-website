@@ -406,7 +406,18 @@ export async function saveClinicCase(_prev: ActionState | null, fd: FormData): P
  * A failure here is silent on purpose: losing a saved stage is a smaller harm
  * than an error message over the explanation they are reading.
  */
-export async function saveActivityProgress({ lessonId, step, chosen }: { lessonId: string; step: number; chosen: number[] }) {
+export async function saveActivityProgress({
+  lessonId,
+  step,
+  chosen,
+  written,
+}: {
+  lessonId: string;
+  step: number;
+  chosen: number[];
+  /** What the learner typed, for a stage answered in writing. */
+  written?: Record<string, string>;
+}) {
   const user = await getCurrentUser();
   if (!user) return { ok: false };
 
@@ -418,7 +429,8 @@ export async function saveActivityProgress({ lessonId, step, chosen }: { lessonI
   const stages = lesson?.practice?.activity?.stages?.length ?? 0;
   // Only a stage this lesson actually has, and only real option numbers.
   if (!lesson || step < 0 || step >= stages) return { ok: false };
-  const options = lesson.practice?.activity?.stages[step]?.options.length ?? 0;
+  const stage = lesson.practice?.activity?.stages[step];
+  const options = stage?.options?.length ?? 0;
   const picks = [...new Set(chosen)].filter((n) => Number.isInteger(n) && n >= 0 && n < options).slice(0, options);
 
   const [enrolled] = await db
@@ -434,7 +446,12 @@ export async function saveActivityProgress({ lessonId, step, chosen }: { lessonI
     .where(and(eq(schema.lessonAnswers.lessonId, lessonId), eq(schema.lessonAnswers.userId, user.id)))
     .limit(1);
 
-  const fields = { ...(row?.fields ?? {}), [`activity.${step}`]: JSON.stringify(picks) };
+  const fields: Record<string, string> = { ...(row?.fields ?? {}), [`activity.${step}`]: JSON.stringify(picks) };
+  // Only the keys this stage actually declares, so nothing else can be written
+  // into the learner's answers through this action.
+  for (const f of stage?.write ?? []) {
+    fields[`activity.${step}.${f.key}`] = (written?.[f.key] ?? "").slice(0, 4000);
+  }
 
   await db
     .insert(schema.lessonAnswers)

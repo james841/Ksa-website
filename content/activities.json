@@ -702,6 +702,76 @@
       "restartLabel": "Practise again"
     }
   },
+  "U02L03": {
+    "title": "Rewrite the judgement as a research problem",
+    "intro": "Replace this judgement with an open research problem. Complete the five fields using the fictional academic-support situation; do not invent statistics.",
+    "stageWord": "Rewrite",
+    "correctHeading": "Sound research judgement",
+    "otherHeading": "Reconsider your reasoning",
+    "modelHeading": "One way of writing it",
+    "checkLabel": "Compare with a model response",
+    "continueLabel": "Continue",
+    "finishLabel": "See what this shows",
+    "stages": [
+      {
+        "label": "Rewrite",
+        "scenarioLabel": "The situation",
+        "scenario": "A learner writes: “Students do not attend support because they are lazy.” No evidence for laziness is supplied.",
+        "question": "Write the five parts of an open problem statement.",
+        "hint": "Use the situation above. Do not invent statistics.",
+        "options": [],
+        "write": [
+          {
+            "key": "observation",
+            "label": "Describe the apparent observation without asserting a cause.",
+            "rows": 3
+          },
+          {
+            "key": "context",
+            "label": "Specify the group and setting you would investigate.",
+            "rows": 3
+          },
+          {
+            "key": "uncertainty",
+            "label": "State what remains unknown.",
+            "rows": 3
+          },
+          {
+            "key": "significance",
+            "label": "Explain why understanding it could matter.",
+            "rows": 3
+          },
+          {
+            "key": "verification",
+            "label": "Identify what evidence is needed to verify the observation or explanation.",
+            "rows": 3
+          }
+        ],
+        "model": "At a selected university, participation in academic support appears low. The reasons for first-year students' participation decisions remain unclear. Understanding these decisions may inform support provision.",
+        "explanation": "Avoid asserting laziness, or low attendance, as fact without evidence. Ask which statement still needs verifying."
+      }
+    ],
+    "completion": {
+      "heading": "Practice completed!",
+      "cards": [
+        {
+          "label": "What is observed",
+          "text": "What appears to be the case, with no cause asserted."
+        },
+        {
+          "label": "What is unknown",
+          "text": "The part the research would find out."
+        },
+        {
+          "label": "Why it matters",
+          "text": "What understanding it could inform."
+        }
+      ],
+      "takeawayHeading": "The key principle",
+      "takeaway": "A useful problem statement distinguishes an observation from an explanation and leaves the cause open to investigation.",
+      "restartLabel": "Practise again"
+    }
+  },
   "U03L01": {
     "title": "What is being studied, and who?",
     "intro": "For each inquiry select its main focus, its study object and whether direct human participation is necessary. For A, the answer depends on whether new accounts or existing records are used.",
@@ -1391,6 +1461,71 @@
       "restartLabel": "Practise again"
     }
   },
+  "U05L03": {
+    "title": "Repair the alignment",
+    "intro": "Identify the mismatch. Propose two alternative repairs: keep the original problem and revise the question; or keep the outcome question and redesign the study. Choose one route and justify it.",
+    "stageWord": "Repair",
+    "correctHeading": "Sound research judgement",
+    "otherHeading": "Reconsider your reasoning",
+    "modelHeading": "One way of repairing it",
+    "checkLabel": "Compare with a model response",
+    "continueLabel": "Continue",
+    "finishLabel": "See what this shows",
+    "stages": [
+      {
+        "label": "Repair",
+        "scenarioLabel": "The situation",
+        "scenario": "The research problem concerns barriers to using academic support, but the research question asks whether support raises examination scores.",
+        "question": "Identify the mismatch, then draft both repairs and choose one.",
+        "hint": "Both routes can be legitimate. What matters is that the parts line up.",
+        "options": [],
+        "write": [
+          {
+            "key": "mismatch",
+            "label": "Explain the mismatch between the problem and question.",
+            "rows": 3
+          },
+          {
+            "key": "repair_question",
+            "label": "Write a revised question that addresses participation barriers.",
+            "rows": 3
+          },
+          {
+            "key": "repair_design",
+            "label": "Explain how the problem, gap and design would need to change for a causal outcome study.",
+            "rows": 3
+          },
+          {
+            "key": "route",
+            "label": "Choose one route and explain why it is suitable.",
+            "rows": 3
+          }
+        ],
+        "model": "The mismatch: the problem is about participation barriers, while the question asks about causal effects on achievement.\n\nRepair one: revise the question. What barriers do students perceive when deciding to use support?\n\nRepair two: keep the outcome question, establish a justified achievement-effect problem, and use a design capable of causal inference.",
+        "explanation": "Other coherent formulations work too. Either repair means checking the title, the gap, the evidence and the feasibility again."
+      }
+    ],
+    "completion": {
+      "heading": "Practice completed!",
+      "cards": [
+        {
+          "label": "The mismatch",
+          "text": "Participation barriers against causal achievement effects."
+        },
+        {
+          "label": "Repair one",
+          "text": "Revise the question back to participation barriers."
+        },
+        {
+          "label": "Repair two",
+          "text": "Keep the outcome question and rebuild the problem and the design."
+        }
+      ],
+      "takeawayHeading": "The key principle",
+      "takeaway": "Both repairs can be legitimate if the components and evidence align.",
+      "restartLabel": "Practise again"
+    }
+  },
   "U06L01": {
     "title": "Five sources. Is the gap verified?",
     "intro": "Decide whether the number alone establishes the gap. Explain what checks are missing, how both small and extensive literatures may support inquiry, and what to do next.",
@@ -1810,5 +1945,5 @@
       "restartLabel": "Practise again"
     }
   },
-  "_note": "Staged practice activities, keyed by lesson code. Loaded by npm run course:import. U01L01 to U02L01 come from the client's earlier briefs. U02L02 onwards are built from his self-study practice specification, version 4: its situations, instructions, option copy, answer keys and closing principles are his words. The one-line response to each individual option is written from his answer keys. U02L03 and U05L03 have no options in that specification and keep their written practice. U07L01 is the Topic Refinement Clinic, which still needs the learner case handouts."
+  "_note": "Staged practice activities, keyed by lesson code. Loaded by npm run course:import. U01L01 to U02L01 come from the client's earlier briefs. U02L02 onwards are built from his self-study practice specification, version 4: its situations, instructions, option copy, answer keys and closing principles are his words. The one-line response to each individual option is written from his answer keys. U02L03 and U05L03 have no options in that specification, so they run as written stages: the learner writes, commits, and is shown his model response to compare against. U07L01 is the Topic Refinement Clinic, which still needs the learner case handouts."
 }

@@ -452,6 +452,16 @@ export type PracticeStage = {
   /** Several answers are each acceptable on their own, not as a set. */
   anyCorrect?: boolean;
   options: PracticeOption[];
+  /*
+   * A stage answered in writing rather than by choosing. There is nothing to
+   * mark: the learner writes, commits, and is then shown a model response to
+   * compare their own against. Some lessons are rewriting tasks, and turning
+   * those into multiple choice would be inventing a question the course does
+   * not ask.
+   */
+  write?: { key: string; label: string; help?: string; rows?: number }[];
+  /** The model response, opened only once the learner has written their own. */
+  model?: string;
   /** Said after checking, whatever was chosen. */
   explanation?: string;
 };
@@ -470,6 +480,8 @@ export type PracticeActivity = {
   strongerHeading?: string;
   /** Heading used on an open stage, where no answer is the right one. */
   openHeading?: string;
+  /** Heading above the model response on a written stage. */
+  modelHeading?: string;
   checkLabel?: string;
   continueLabel?: string;
   finishLabel?: string;

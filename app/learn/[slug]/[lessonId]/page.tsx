@@ -230,7 +230,10 @@ async function Lesson({ params, searchParams }: Pick<PageProps<"/learn/[slug]/[l
 
             {/* Attempt it, then apply it, then check yourself. The same three
                 steps close every lesson, so the rhythm is learnable. */}
-            {lesson.practice?.question ? (
+            {/* A lesson with a clinic has no separate question box: the clinic
+                is its pause-and-practise, and showing both put two of them on
+                the page, in two different designs. */}
+            {lesson.practice?.question && !lesson.clinic?.cases?.length ? (
               <PracticeBox
                 lessonId={lesson.id}
                 practice={lesson.practice}

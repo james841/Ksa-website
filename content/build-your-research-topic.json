@@ -1006,7 +1006,77 @@
           "body": "## Read and understand\n\nFor a practical problem, explain the expected condition, the apparent difficulty, why it matters and what remains unclear. Use a template only when it fits. A conceptual, interpretive or historical problem may begin with a tension between explanations, readings or accounts rather than a failed service. In either case, distinguish supporting evidence from an untested claim. Write \"Possible explanations to investigate\" rather than \"The problem exists because\". This is a preliminary statement to strengthen through reading.\n\n## Give the reader a reason to investigate\n\nFor a practical issue, a preliminary paragraph can identify an expected condition, the apparent difficulty, its significance and the uncertainty. The expectation needs a basis: a stated purpose, relevant standard or justified argument. The difficulty needs evidence. Its importance should be explained rather than asserted through words such as serious or urgent alone.\n\nFor a conceptual, historical or interpretive inquiry, begin with the dispute or tension that needs examination. You might need to clarify how two interpretations account for the same material. Do not invent a service deficit merely to fit a template.\n\n## Keep the paragraph open to revision\n\nAmara's illustrative statement connects apparently low participation with reported academic difficulty, the possible loss of opportunities for timely support and uncertainty about participation decisions. These are fictional case elements in our example. A real paragraph would need traceable sources for the condition and a reasoned account of significance.\n\n- Read your draft for phrases that settle the answer before investigation.\n\n- Replace an untested explanation with a question about possible explanations.\n\n- Identify missing evidence explicitly.\n\n- Save the paragraph as a version and note its weakest claim.\n\nIn Unit 3, you will use this concern to choose a more focused phenomenon, study object and central question.",
           "practice": {
             "question": "Revise \"The problem is that the university does not provide enough workshops because students need more training.\"\n\nIdentify both the assumed solution and the missing uncertainty.",
-            "explanation": "The original prescribes workshops and training before establishing what affects participation. One possible revision is: “Participation in available academic-support programmes appears low despite reported academic difficulty. What students perceive as relevant or difficult about participation remains unclear.” Add credible evidence and significance in a real study."
+            "explanation": "The original prescribes workshops and training before establishing what affects participation. One possible revision is: “Participation in available academic-support programmes appears low despite reported academic difficulty. What students perceive as relevant or difficult about participation remains unclear.” Add credible evidence and significance in a real study.",
+            "activity": {
+              "title": "Rewrite the judgement as a research problem",
+              "intro": "Replace this judgement with an open research problem. Complete the five fields using the fictional academic-support situation; do not invent statistics.",
+              "stageWord": "Rewrite",
+              "correctHeading": "Sound research judgement",
+              "otherHeading": "Reconsider your reasoning",
+              "modelHeading": "One way of writing it",
+              "checkLabel": "Compare with a model response",
+              "continueLabel": "Continue",
+              "finishLabel": "See what this shows",
+              "stages": [
+                {
+                  "label": "Rewrite",
+                  "scenarioLabel": "The situation",
+                  "scenario": "A learner writes: “Students do not attend support because they are lazy.” No evidence for laziness is supplied.",
+                  "question": "Write the five parts of an open problem statement.",
+                  "hint": "Use the situation above. Do not invent statistics.",
+                  "options": [],
+                  "write": [
+                    {
+                      "key": "observation",
+                      "label": "Describe the apparent observation without asserting a cause.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "context",
+                      "label": "Specify the group and setting you would investigate.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "uncertainty",
+                      "label": "State what remains unknown.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "significance",
+                      "label": "Explain why understanding it could matter.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "verification",
+                      "label": "Identify what evidence is needed to verify the observation or explanation.",
+                      "rows": 3
+                    }
+                  ],
+                  "model": "At a selected university, participation in academic support appears low. The reasons for first-year students' participation decisions remain unclear. Understanding these decisions may inform support provision.",
+                  "explanation": "Avoid asserting laziness, or low attendance, as fact without evidence. Ask which statement still needs verifying."
+                }
+              ],
+              "completion": {
+                "heading": "Practice completed!",
+                "cards": [
+                  {
+                    "label": "What is observed",
+                    "text": "What appears to be the case, with no cause asserted."
+                  },
+                  {
+                    "label": "What is unknown",
+                    "text": "The part the research would find out."
+                  },
+                  {
+                    "label": "Why it matters",
+                    "text": "What understanding it could inform."
+                  }
+                ],
+                "takeawayHeading": "The key principle",
+                "takeaway": "A useful problem statement distinguishes an observation from an explanation and leaves the cause open to investigation.",
+                "restartLabel": "Practise again"
+              }
+            }
           },
           "applyTask": "Record the expected or established condition where relevant, observed difficulty or conceptual tension, supporting evidence, significance and uncertainty. Combine these in a preliminary paragraph. For a conceptual problem, use wording that fits the inquiry rather than forcing an Although template.",
           "review": "Complete the separate Unit 2 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Then continue to U03L01.",
@@ -2332,7 +2402,72 @@
           "body": "## Read and understand\n\nRead the components as one argument: the problem motivates the inquiry; the gap positions its contribution; the question states what must be answered; the title represents the focus. Proposed methods should generate relevant evidence. Check the phenomenon, group or material, context and intended kind of claim across the components. If a key element changes, flag connected fields for review. A coherence checklist prompts judgement; completing it cannot automatically verify scholarly quality.\n\n## Check the components as one argument\n\nThe problem motivates investigation. The gap positions the intended contribution in scholarship. The question states what the study will answer. The title communicates its focus. The evidence plan explains how relevant material could inform that answer. Read these components in sequence and check the phenomenon, study object, context and kind of claim throughout.\n\nFor example, an interpretive question about representations in a text cannot be answered solely by counting how often readers purchase the text. The count may be relevant to a different question, but it does not replace the interpretive evidence. A mismatch is a planning decision to resolve, not a formatting problem.\n\n## Choose a deliberate response to misalignment\n\nOne response may restore a component to the inquiry you intended. Another may redesign the inquiry around a newly justified focus, then rebuild the affected components. State which routes you chose and why. Do not leave a stronger title attached to an older question or keep a gap paragraph that justifies a previous version.\n\nUse your coherence review to identify decisions, not to award automatic scholarly approval. For each relationship, record the basis for your judgement or an action needed. Preserve earlier versions. The next unit tests whether this connected inquiry also has a supported contribution and a realistic, ethically considered evidence plan.",
           "practice": {
             "question": "A problem concerns barriers to using support, but the question asks whether support raises examination scores. Identify the mismatch and propose two legitimate responses.",
-            "explanation": "One response restores the question to perceived participation barriers. Another explicitly redesigns the project around support outcomes and rebuilds the problem, gap and evidence plan. Merely changing the title would conceal the mismatch."
+            "explanation": "One response restores the question to perceived participation barriers. Another explicitly redesigns the project around support outcomes and rebuilds the problem, gap and evidence plan. Merely changing the title would conceal the mismatch.",
+            "activity": {
+              "title": "Repair the alignment",
+              "intro": "Identify the mismatch. Propose two alternative repairs: keep the original problem and revise the question; or keep the outcome question and redesign the study. Choose one route and justify it.",
+              "stageWord": "Repair",
+              "correctHeading": "Sound research judgement",
+              "otherHeading": "Reconsider your reasoning",
+              "modelHeading": "One way of repairing it",
+              "checkLabel": "Compare with a model response",
+              "continueLabel": "Continue",
+              "finishLabel": "See what this shows",
+              "stages": [
+                {
+                  "label": "Repair",
+                  "scenarioLabel": "The situation",
+                  "scenario": "The research problem concerns barriers to using academic support, but the research question asks whether support raises examination scores.",
+                  "question": "Identify the mismatch, then draft both repairs and choose one.",
+                  "hint": "Both routes can be legitimate. What matters is that the parts line up.",
+                  "options": [],
+                  "write": [
+                    {
+                      "key": "mismatch",
+                      "label": "Explain the mismatch between the problem and question.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "repair_question",
+                      "label": "Write a revised question that addresses participation barriers.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "repair_design",
+                      "label": "Explain how the problem, gap and design would need to change for a causal outcome study.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "route",
+                      "label": "Choose one route and explain why it is suitable.",
+                      "rows": 3
+                    }
+                  ],
+                  "model": "The mismatch: the problem is about participation barriers, while the question asks about causal effects on achievement.\n\nRepair one: revise the question. What barriers do students perceive when deciding to use support?\n\nRepair two: keep the outcome question, establish a justified achievement-effect problem, and use a design capable of causal inference.",
+                  "explanation": "Other coherent formulations work too. Either repair means checking the title, the gap, the evidence and the feasibility again."
+                }
+              ],
+              "completion": {
+                "heading": "Practice completed!",
+                "cards": [
+                  {
+                    "label": "The mismatch",
+                    "text": "Participation barriers against causal achievement effects."
+                  },
+                  {
+                    "label": "Repair one",
+                    "text": "Revise the question back to participation barriers."
+                  },
+                  {
+                    "label": "Repair two",
+                    "text": "Keep the outcome question and rebuild the problem and the design."
+                  }
+                ],
+                "takeawayHeading": "The key principle",
+                "takeaway": "Both repairs can be legitimate if the components and evidence align.",
+                "restartLabel": "Practise again"
+              }
+            }
           },
           "applyTask": "Review the problem-question, gap-contribution, question-title and question-evidence connections. Record the basis for each judgement. Describe mismatches and revise affected fields or record a dated next action. Identify the preferred current topic version.",
           "review": "Complete the separate Unit 5 check after this lesson. Review its feedback after submission and retain your Topic Builder work when retrying. Then continue to U06L01.",

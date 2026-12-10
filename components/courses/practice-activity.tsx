@@ -47,6 +47,7 @@ export function PracticeActivityBox({
   const [step, setStep] = useState(Math.min(done.length, total));
   const [chosen, setChosen] = useState<number[]>([]);
   const [checked, setChecked] = useState(false);
+  const [written, setWritten] = useState<Record<string, string>>({});
   const feedbackRef = useRef<HTMLDivElement>(null);
 
   const stage: PracticeStage | undefined = activity.stages[step];
@@ -65,18 +66,20 @@ export function PracticeActivityBox({
 
   const check = () => {
     setChecked(true);
-    if (canSave) void saveActivityProgress({ lessonId, step, chosen });
+    if (canSave) void saveActivityProgress({ lessonId, step, chosen, written });
   };
 
   const next = useCallback(() => {
     setStep((s) => s + 1);
     setChosen([]);
+    setWritten({});
     setChecked(false);
   }, []);
 
   const restart = () => {
     setStep(0);
     setChosen([]);
+    setWritten({});
     setChecked(false);
   };
 
@@ -127,6 +130,18 @@ export function PracticeActivityBox({
 
           {stage.cards?.length ? <Evidence cards={stage.cards} note={stage.cardsNote} /> : null}
 
+          {stage.write?.length ? (
+            <div className={stage.title || stage.scenario || stage.cards?.length ? "mt-5" : ""}>
+              <p className="font-semibold text-reading">{stage.question}</p>
+              {stage.hint ? <p className="mt-1 text-sm text-muted">{stage.hint}</p> : null}
+              <Writing
+                fields={stage.write}
+                values={written}
+                onChange={(k, v) => setWritten((prev) => ({ ...prev, [k]: v }))}
+                locked={checked}
+              />
+            </div>
+          ) : (
           <fieldset className={stage.title || stage.scenario || stage.cards?.length ? "mt-5" : ""}>
             <legend className="font-semibold text-reading">{stage.question}</legend>
             {stage.hint ? <p className="mt-1 text-sm text-muted">{stage.hint}</p> : null}
@@ -184,9 +199,15 @@ export function PracticeActivityBox({
               })}
             </ul>
           </fieldset>
+          )}
 
           {!checked ? (
-            <button type="button" onClick={check} disabled={chosen.length === 0} className="btn btn-dark mt-5 disabled:opacity-40">
+            <button
+              type="button"
+              onClick={check}
+              disabled={stage.write?.length ? !stage.write.every((f) => (written[f.key] ?? "").trim()) : chosen.length === 0}
+              className="btn btn-dark mt-5 disabled:opacity-40"
+            >
               {activity.checkLabel ?? "Check my thinking"}
             </button>
           ) : (
@@ -195,6 +216,45 @@ export function PracticeActivityBox({
         </div>
       ) : null}
     </section>
+  );
+}
+
+/**
+ * The boxes for a stage answered in writing.
+ *
+ * They lock once the learner commits, rather than disappearing, so their own
+ * words stay on screen next to the model response they are comparing against.
+ */
+function Writing({
+  fields,
+  values,
+  onChange,
+  locked,
+}: {
+  fields: NonNullable<PracticeStage["write"]>;
+  values: Record<string, string>;
+  onChange: (key: string, value: string) => void;
+  locked: boolean;
+}) {
+  return (
+    <div className="mt-3 space-y-4">
+      {fields.map((f) => (
+        <div key={f.key}>
+          <label className="field-label text-reading" htmlFor={`write-${f.key}`}>
+            {f.label}
+          </label>
+          {f.help ? <p className="mb-1.5 max-w-prose text-sm leading-relaxed text-muted">{f.help}</p> : null}
+          <textarea
+            id={`write-${f.key}`}
+            rows={f.rows ?? 2}
+            value={values[f.key] ?? ""}
+            onChange={(e) => onChange(f.key, e.target.value)}
+            disabled={locked}
+            className="field disabled:bg-mist disabled:text-reading"
+          />
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -293,6 +353,30 @@ function Feedback({
   onNext: () => void;
   last: boolean;
 }) {
+  /*
+   * A written stage has nothing to mark. It shows the model response beside
+   * what the learner wrote, says plainly that it is one way of answering, and
+   * leaves the judgement with them.
+   */
+  if (stage.write?.length) {
+    return (
+      <div ref={ref} tabIndex={-1} className="mt-5 scroll-mt-24 focus:outline-none">
+        <div className="rounded-2xl bg-blue-50 p-5">
+          <p className="font-display font-bold text-reading">{activity.modelHeading ?? "One way of answering it"}</p>
+          {stage.model ? <p className="mt-2 whitespace-pre-line leading-relaxed text-reading">{stage.model}</p> : null}
+          {stage.explanation ? <p className="mt-3 text-sm leading-relaxed text-muted">{stage.explanation}</p> : null}
+          <p className="mt-4 border-t border-black/10 pt-3 text-sm text-muted">
+            Nothing here is marked. Compare the reasoning rather than the wording.
+          </p>
+        </div>
+        <button type="button" onClick={onNext} className="btn btn-primary mt-4">
+          {last ? (activity.finishLabel ?? "See the key takeaway") : (activity.continueLabel ?? "Continue")}
+          <ArrowRight size={17} />
+        </button>
+      </div>
+    );
+  }
+
   const preferred = stage.open ? [] : stage.options.map((o, i) => (o.correct ? i : -1)).filter((i) => i >= 0);
   /*
    * Three ways a stage can be judged. An open stage judges nothing. A stage
