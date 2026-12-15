@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, Lock, X } from "@/components/ui/icons";
+import { Check, Lock, Play, X } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 /*
@@ -23,6 +23,12 @@ export type ContentsUnit = {
   title: string;
   /** `locked` means an earlier workbook is unfinished, not that it is paid for. */
   lessons: { id: string; title: string; open: boolean; done: boolean; locked?: boolean }[];
+  /**
+   * The unit recap lives at the foot of the unit's last lesson. Listing it
+   * here as its own row gives a learner revising a way back to it without
+   * remembering which lesson it was under.
+   */
+  recap?: { lessonId: string; open: boolean } | null;
 };
 
 export function CourseContents({ units, slug, lessonId }: { units: ContentsUnit[]; slug: string; lessonId: string }) {
@@ -120,6 +126,33 @@ export function CourseContents({ units, slug, lessonId }: { units: ContentsUnit[
                   </li>
                 );
               })}
+
+              {/* The recap is not a lesson, so it is not numbered with them.
+                  It reads as the thing that closes the unit. */}
+              {unit.recap ? (
+                <li>
+                  {unit.recap.open ? (
+                    <Link
+                      href={`/learn/${slug}/${unit.recap.lessonId}#unit-recap`}
+                      onClick={() => setOpen(false)}
+                      className="flex items-center gap-3 border-l-[3px] border-transparent py-2.5 pl-4 pr-4 text-sm text-reading transition-colors hover:bg-mist"
+                    >
+                      <span className="grid size-5 shrink-0 place-items-center rounded bg-ink text-white">
+                        <Play size={10} />
+                      </span>
+                      <span className="min-w-0 flex-1 leading-snug font-medium">Unit recap</span>
+                    </Link>
+                  ) : (
+                    <span className="flex items-center gap-3 border-l-[3px] border-transparent py-2.5 pl-4 pr-4 text-sm text-muted/75">
+                      <span className="grid size-5 shrink-0 place-items-center rounded text-muted/70 ring-1 ring-line">
+                        <Play size={10} />
+                      </span>
+                      <span className="min-w-0 flex-1 leading-snug">Unit recap</span>
+                      <Lock size={12} className="shrink-0 text-muted/70" />
+                    </span>
+                  )}
+                </li>
+              ) : null}
             </ul>
           </details>
         );

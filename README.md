@@ -77,6 +77,8 @@ migration run on your computer has not touched Supabase; run it against both.
 | `npm run db:seed` | Load starting content (only fills empty tables, safe to re-run) |
 | `npm run create-admin` | Create or promote the admin from `.env` |
 | `npm run db:generate` | After editing `lib/db/schema.ts`, create a new migration |
+| `npm run typecheck` | What Vercel runs. Worth running before every push: a type error fails the deploy |
+| `npm run course:import -- --go` | Load the course content file into the database |
 
 ### If you cannot log in, or pages show no data
 
@@ -460,9 +462,18 @@ live under About and the FAQs page, reached from the menu, so the homepage stays
   No website can fully stop screen recording; this setup controls access and makes casual sharing hard.
 - **How video works:** videos are not stored on this server. You upload each video to Vimeo,
   Bunny Stream or YouTube (unlisted) and paste its link into the lesson. The video host
-  streams it and adjusts quality to the learner's connection. The lesson page shows a
-  "Play the video" panel with a data estimate (based on the lesson minutes), and nothing from
-  the video host loads until the learner presses play.
+  streams it and adjusts quality to the learner's connection. The panel is headed
+  **Learning video** and holds the video and nothing else: the client asked for the written
+  description above it and the megabyte estimate under it to go. Nothing from the video host
+  loads until the learner presses play, which is what saved the data in the first place.
+- **"What the video shows"** is still written per lesson, and is still shown when a lesson has
+  **no** video, where it is the lesson. It is no longer printed above a video that exists.
+- **Unit recap video:** each unit can have one video covering its three lessons together. Paste
+  the link in **Admin → Courses → (a course) → Unit details and recap video**. It appears at the
+  foot of the unit's last lesson as a dark "Unit N complete" card listing the three lessons, and
+  in the contents list as a **Unit recap** row so a learner revising can go straight back to it.
+  With no link pasted yet, the card falls back to the recap note in words, and with neither it
+  does not appear at all.
 - **Which link to paste.** Any ordinary YouTube, Vimeo or Bunny Stream link works: the site turns
   it into the right embed address itself. Bunny is the one that used to catch people out, because
   it offers two links that look alike. `/play/…` is a web page meant for a browser tab and a
@@ -565,6 +576,72 @@ sandbox merchant details, buy a course, and check that the learner appears under
 payment shows as paid. Then switch back to the live details and set `PAYFAST_SANDBOX=false`.
 PayFast must be able to reach `https://your-site.com/api/payfast/notify`, so test on the deployed
 site and not on your computer.
+
+### The questions asked before a course opens
+
+A learner who enrols lands on **Before you start** rather than on lesson one. Three steps:
+
+| Step | What it asks | Kept where |
+|---|---|---|
+| About you | Name, country, academic status, institution, discipline, field, how they heard of KSA | Against the **account**, so a second course never asks again |
+| Your research | Research stage, experience, how developed the topic is, what they came for, their greatest challenge | Against **that course**, because the answers go stale against another one |
+| Where you are starting | Six confidence ratings, and the marketing tick | Against that course, as the "before" half of a pair |
+
+**Required means required.** The questions the client marked required have to be answered before
+any lesson opens, checked on the page itself and not only on the link into it, so typing a lesson
+address directly does not get round it. Everything he marked optional genuinely is: a learner can
+leave every confidence rating blank and press *Skip this and start learning*.
+
+The questions, their options and their help text all live in `lib/learner-intake.ts`. That one
+list drives the boxes on screen, what the server will accept, the admin report and the CSV, so
+changing a question is one edit. A box added to the page that is not on that list is ignored by
+the server.
+
+**What is deliberately not asked:** age, gender, race, exact address, or any identity number.
+The country is stored as its ISO code, so a country that is renamed later does not strand
+anyone's answer, and affiliation is whatever the learner typed, never guessed from their email.
+
+**Reading the answers: Admin → Courses → (a course) → Learner intake.** Counts per question at
+the top (who takes this course, where their research stands), every learner underneath with the
+account that answered, the free-text challenges read on their own, and a CSV export.
+
+### The workbook and the portfolio
+
+Each lesson has its own workbook. Beyond plain boxes, three lessons use repeating entries:
+
+- **Search record** (Unit 4 Lesson 1) and **Literature map** (Unit 4 Lesson 2) grow as the
+  learner adds entries.
+- **Portfolio audit** (Unit 8 Lesson 1) is the client's 14 criteria, each with a status, where
+  the evidence is, the next action, and which lesson to return to.
+- **Departure brief** (Unit 8 Lesson 3) is three dated actions and three supervisor questions.
+
+**Every save is kept.** A save writes the current answers and also appends a revision with its
+own date, so writing over an answer no longer loses the earlier one. The history is written after
+the answers and never instead of them: if it fails, the work still saves.
+
+**Who sees what.** Every learner always has their own lesson records, free, on the lesson page,
+plus an outline of the whole portfolio showing what is recorded and how much. Paying unlocks the
+portfolio pulled together on one page and the Word and PDF download. The download is checked on
+the server at `/api/workbook/[courseId]`, so the file cannot be had by making the page show it.
+
+**Price by country**, from the learner's own profile answer:
+
+```
+PORTFOLIO_PRICE_ZA_CENTS=34900     # R349 in South Africa, and the rest of Africa
+PORTFOLIO_PRICE_INTL_CENTS=4500    # US$45 outside Africa
+PORTFOLIO_INTL_CURRENCY=USD
+PORTFOLIO_USD_ZAR=                 # the agreed rate, see below
+```
+
+**PayFast only settles in rand.** A dollar price therefore cannot be charged as dollars through
+it. The dollar figure is quoted only when `PORTFOLIO_USD_ZAR` is set to give an agreed
+conversion, and the rand that will actually be taken is shown next to it. With no rate set,
+everyone is quoted and charged the rand price, which is at least true. Charging real dollars
+needs a second payment provider.
+
+Both prices are the client's figures and both are marked unconfirmed in his own document. The
+rest of Africa he left unset, so it falls back to the South African price rather than a number
+nobody agreed.
 
 ### Data saver (low data mode)
 - A **Data saver** switch sits in the top bar, the phone menu, the footer and the course player.
@@ -925,7 +1002,14 @@ TikTok     https://www.tiktok.com/@knowledgespaceacademy
 - Support email, phone, WhatsApp and social links (Admin → Site settings).
 - Advisory board photos, and real photos for the carousel if they want them.
 - Privacy policy and terms wording (placeholder pages are in place and should be reviewed).
-- Whether some courses will be paid. Payments are not built yet; "Invite only" covers paid access for now.
+- **The portfolio prices.** R349 and US$45 are both marked "confirmed: false" in the client's own
+  document, and he has set no price for Africa outside South Africa.
+- **A conversion rate, or a second payment provider**, if learners outside Africa are really to be
+  charged in dollars. PayFast settles in rand only.
+- **The unit recap videos themselves.** The mechanism is built and admin-editable; the YouTube
+  links have not been supplied.
+- Whether the start-of-course questions should also be asked of learners who enrolled before they
+  existed. At present they are asked the next time they open the course.
 
 ## Folder guide
 

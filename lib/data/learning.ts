@@ -3,6 +3,7 @@ import { and, asc, eq, inArray } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import type { SessionUser } from "@/lib/auth/session";
 import { can } from "@/lib/auth/permissions";
+import { unansweredCount } from "@/lib/workbook/fields";
 
 /** Loads a course for the learning player and works out what this user may see. */
 export async function getCourseForLearner(slug: string, user: SessionUser | null) {
@@ -75,10 +76,9 @@ export async function getCourseForLearner(slug: string, user: SessionUser | null
   const workbookDone = new Set(
     ordered
       .filter((l) => {
-        const keys = (l.workbook?.fields ?? []).map((f) => f.key);
-        if (!keys.length) return true;
-        const saved = byLesson.get(l.id) ?? {};
-        return keys.every((k) => (saved[k] ?? "").trim().length > 0);
+        if (!(l.workbook?.fields ?? []).length) return true;
+        // Groups count as one field, however many boxes they hold.
+        return unansweredCount(l.workbook, byLesson.get(l.id) ?? {}) === 0;
       })
       .map((l) => l.id),
   );

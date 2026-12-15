@@ -328,6 +328,17 @@ export const courseModules = pgTable(
     // What a learner should have by the end of the unit, in the course author's
     // own words. Shown at the top of the unit's first lesson.
     outcome: text("outcome"),
+    /*
+     * The unit recap: one video covering the unit's lessons together, shown
+     * when the learner finishes the last one and from the contents list after
+     * that. Pasted in the admin like any lesson video, so it can be a YouTube,
+     * Vimeo or Bunny link.
+     *
+     * `recapNote` is what the recap covers in words. It stands in for the
+     * video where there is none yet, and on a connection too slow for one.
+     */
+    recapVideoUrl: text("recap_video_url"),
+    recapNote: text("recap_note"),
     position: integer("position").default(0).notNull(),
   },
   (t) => [index("modules_course_idx").on(t.courseId)],
@@ -349,13 +360,39 @@ export const courseModules = pgTable(
  * fields are filled in on the lesson page and the finished Word document is
  * generated from what they wrote. The labels and help text are the author's.
  */
+/** One box inside a repeating entry: a search log line, an audit row, an action. */
+export type WorkbookSubField = {
+  key: string;
+  label: string;
+  /** short: one line. long: a paragraph. date: a date. choice: one of `choices`. */
+  kind?: "short" | "long" | "date" | "choice";
+  choices?: string[];
+};
+
 export type WorkbookField = {
   key: string;
   label: string;
-  /** long: a paragraph. choice: one of `choices`. records: repeating entries. */
-  kind: "long" | "choice" | "records";
+  /**
+   * long: a paragraph. choice: one of `choices`. records: repeating entries.
+   *
+   * group: several boxes that repeat together, which is how a search log, a
+   * literature map, the portfolio audit and the departure brief are all built.
+   * Which of those it is depends on the three fields below:
+   *   - `rows` set    → a fixed row per named item (the audit's 14 criteria)
+   *   - `count` set   → a fixed number of numbered entries (three actions)
+   *   - neither       → the learner adds as many entries as they need
+   */
+  kind: "long" | "choice" | "records" | "group";
   help?: string;
   choices?: string[];
+  /** For `group`: the boxes that make up one entry. */
+  fields?: WorkbookSubField[];
+  /** For `group`: a named row per entry, in the author's order. */
+  rows?: string[];
+  /** For `group`: a fixed number of numbered entries. */
+  count?: number;
+  /** For `group`: what one entry is called, such as "Search" or "Action". */
+  entryLabel?: string;
 };
 
 export type LessonWorkbook = {
@@ -625,6 +662,108 @@ export const lessonAnswers = pgTable(
     ...timestamps,
   },
   (t) => [primaryKey({ columns: [t.userId, t.lessonId] }), index("lesson_answers_course_idx").on(t.courseId)],
+);
+
+/**
+ * Every save of a workbook, kept.
+ *
+ * `lesson_answers.fields` holds what a learner's answers are now; this holds
+ * what they were. One row per save, carrying only the boxes that save changed,
+ * so a learner who writes over an answer can still get the earlier one back
+ * and nothing anyone writes is lost for good.
+ *
+ * It is written after the answers themselves and never instead of them: if
+ * this insert fails the save still stands, only its history is missing.
+ */
+/**
+ * What a learner told us about themselves before the course opened.
+ *
+ * One row per person, not per course: a returning learner is not asked for
+ * their name and institution again. The answers are their own words, stored as
+ * given, and the questions live in lib/learner-intake.ts so the form, the
+ * server and the admin report all read the same list.
+ *
+ * `country` holds an ISO 3166-1 alpha-2 code, so a country that is renamed
+ * later does not strand anyone's answer. `institution` is whatever they typed:
+ * the document is explicit that affiliation is never guessed from an email
+ * address.
+ */
+export const learnerProfiles = pgTable("learner_profiles", {
+  userId: uuid("user_id")
+    .primaryKey()
+    .references(() => users.id, { onDelete: "cascade" }),
+  /** The answers, keyed by the field keys in lib/learner-intake.ts. */
+  answers: jsonb("answers").$type<Record<string, string>>().notNull(),
+  ...timestamps,
+});
+
+/**
+ * What a learner said about this particular course before starting it: where
+ * their research stands, what they came for, and what they find hardest.
+ *
+ * One row per enrolment, because the answers go stale against a different
+ * course and a learner starting a second course is asked afresh.
+ */
+export const courseBaselines = pgTable(
+  "course_baselines",
+  {
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    courseId: uuid("course_id")
+      .notNull()
+      .references(() => courses.id, { onDelete: "cascade" }),
+    answers: jsonb("answers").$type<Record<string, string>>().notNull(),
+    ...timestamps,
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.courseId] }), index("baselines_course_idx").on(t.courseId)],
+);
+
+/**
+ * How confident a learner felt about each of the six capabilities, asked
+ * before they start and again at the end.
+ *
+ * `phase` is what makes the pair: the same six questions answered twice are
+ * what "confidence change" is measured from. "Not sure" is kept as an answer
+ * rather than scored, because it is not a 3 out of 5.
+ */
+export const confidenceResponses = pgTable(
+  "confidence_responses",
+  {
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    courseId: uuid("course_id")
+      .notNull()
+      .references(() => courses.id, { onDelete: "cascade" }),
+    /** "before" at the start of the course, "after" on finishing it. */
+    phase: text("phase").notNull(),
+    /** Which instrument the answers belong to, so a later version is comparable. */
+    version: text("version").notNull(),
+    answers: jsonb("answers").$type<Record<string, string>>().notNull(),
+    ...timestamps,
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.courseId, t.phase] }), index("confidence_course_idx").on(t.courseId)],
+);
+
+export const workbookRevisions = pgTable(
+  "workbook_revisions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    lessonId: uuid("lesson_id")
+      .notNull()
+      .references(() => lessons.id, { onDelete: "cascade" }),
+    courseId: uuid("course_id")
+      .notNull()
+      .references(() => courses.id, { onDelete: "cascade" }),
+    /** The boxes this save changed, and what they were set to. */
+    values: jsonb("values").$type<Record<string, string>>().notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
+  },
+  (t) => [index("workbook_revisions_lesson_idx").on(t.userId, t.lessonId, t.createdAt)],
 );
 
 export type LessonAnswer = typeof lessonAnswers.$inferSelect;

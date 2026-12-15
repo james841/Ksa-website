@@ -114,39 +114,18 @@
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
               {
-                "key": "qualification_and_programme",
-                "label": "Qualification and programme",
+                "key": "f0",
+                "label": "Initial interest",
                 "kind": "long"
               },
               {
-                "key": "discipline_or_field",
-                "label": "Discipline or field",
+                "key": "f1",
+                "label": "Origin of interest",
                 "kind": "long"
               },
               {
-                "key": "current_starting_stage",
-                "label": "Current starting stage",
-                "kind": "choice",
-                "choices": [
-                  "Exploring interests",
-                  "Developing a topic",
-                  "Revising an existing topic",
-                  "Other"
-                ]
-              },
-              {
-                "key": "programme_requirements_and_what_to_check",
-                "label": "Programme requirements and what to check",
-                "kind": "long"
-              },
-              {
-                "key": "available_study_time",
-                "label": "Available study time",
-                "kind": "long"
-              },
-              {
-                "key": "starting_title_if_you_already_have_one",
-                "label": "Starting title if you already have one",
+                "key": "f2",
+                "label": "Why it matters",
                 "kind": "long"
               }
             ],
@@ -376,10 +355,19 @@
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
               {
-                "key": "interest_discovery_journal",
-                "label": "Interest discovery journal",
-                "kind": "records",
-                "help": "For each record: What I noticed or read; Source or sources of the interest; What it made me wonder; My immediate assumption; Another possible interpretation."
+                "key": "f0",
+                "label": "Knowledge uncertainty",
+                "kind": "long"
+              },
+              {
+                "key": "f1",
+                "label": "Potential contribution",
+                "kind": "long"
+              },
+              {
+                "key": "f2",
+                "label": "Evidence needed",
+                "kind": "long"
               }
             ],
             "review": "My entry describes the starting experience and keeps its explanation open.",
@@ -508,24 +496,18 @@
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
               {
-                "key": "three_possible_interests",
-                "label": "Three possible interests",
-                "kind": "records",
-                "help": "For each record: Broad interest; Why I could sustain engagement; What I want to understand."
-              },
-              {
-                "key": "selected_provisional_direction",
-                "label": "Selected provisional direction",
+                "key": "f0",
+                "label": "Motivation",
                 "kind": "long"
               },
               {
-                "key": "why_this_direction_matters_to_me",
-                "label": "Why this direction matters to me",
+                "key": "f1",
+                "label": "Constraints",
                 "kind": "long"
               },
               {
-                "key": "an_assumption_i_am_willing_to_reconsider",
-                "label": "An assumption I am willing to reconsider",
+                "key": "f2",
+                "label": "Next action",
                 "kind": "long"
               }
             ],
@@ -782,28 +764,18 @@
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
               {
-                "key": "apparent_condition_or_conceptual_tension",
-                "label": "Apparent condition or conceptual tension",
+                "key": "f0",
+                "label": "Observation",
                 "kind": "long"
               },
               {
-                "key": "evidence_or_indication_for_the_concern",
-                "label": "Evidence or indication for the concern",
+                "key": "f1",
+                "label": "Possible explanation",
                 "kind": "long"
               },
               {
-                "key": "what_remains_uncertain",
-                "label": "What remains uncertain",
-                "kind": "long"
-              },
-              {
-                "key": "an_immediate_explanation_to_question",
-                "label": "An immediate explanation to question",
-                "kind": "long"
-              },
-              {
-                "key": "preliminary_concern_in_one_or_two_sentences",
-                "label": "Preliminary concern in one or two sentences",
+                "key": "f2",
+                "label": "Verification needed",
                 "kind": "long"
               }
             ],
@@ -824,7 +796,7 @@
             "activity": {
               "title": "Build a problem tree",
               "intro": "For each of the five items, select one location: trunk (central problem), roots (possible causes), or branches (possible consequences). Then identify evidence needed to test the proposed relationships.",
-              "stageWord": "Item",
+              "stageWord": "Step",
               "correctHeading": "Sound placement",
               "otherHeading": "Reconsider this placement",
               "strongerHeading": "Where it belongs",
@@ -946,6 +918,21 @@
                     }
                   ],
                   "explanation": "All proposed relationships remain unverified unless evidence is supplied."
+                },
+                {
+                  "label": "Evidence",
+                  "scenarioLabel": "The situation",
+                  "scenario": "Participation in academic support appears low at a fictional university. Timetable clashes, stigma, missed learning opportunities and reduced confidence have also been noticed. Their relationships have not been verified.",
+                  "question": "Name a cause and a consequence, and say what would test them.",
+                  "options": [],
+                  "write": [
+                    {
+                      "key": "at_least",
+                      "label": "Name at least one possible cause and one possible consequence. Explain what evidence would help test each relationship.",
+                      "rows": 4
+                    }
+                  ],
+                  "model": "Investigate whether timetable conflicts exist and whether students perceive them as barriers."
                 }
               ],
               "completion": {
@@ -977,19 +964,23 @@
             "intro": "",
             "fields": [
               {
-                "key": "record_one_central_condition_two_possible_explan",
-                "label": "Record one central condition, two possible explanations from different chains and one possible consequence. Add a status and evidence note for every entry. A diagram is optional; the text record is sufficient.",
-                "kind": "records",
-                "help": "Problem tree entries For each record: Entry ID; Position: central condition, possible cause or possible consequence; Entry statement; Explanation chain ID or intended connection; Supported, Assumed or Uncertain; Evidence note or evidence needed."
-              },
-              {
-                "key": "one_connection_needing_evidence_and_one_alternat",
-                "label": "One connection needing evidence and one alternative to keep open",
+                "key": "f0",
+                "label": "Central problem",
                 "kind": "long"
               },
               {
-                "key": "what_remains_uncertain",
-                "label": "What remains uncertain",
+                "key": "f1",
+                "label": "Possible causes",
+                "kind": "long"
+              },
+              {
+                "key": "f2",
+                "label": "Possible consequences",
+                "kind": "long"
+              },
+              {
+                "key": "f3",
+                "label": "Relationships to verify",
                 "kind": "long"
               }
             ],
@@ -1084,44 +1075,28 @@
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
               {
-                "key": "problem_framing",
-                "label": "Problem framing",
-                "kind": "choice",
-                "choices": [
-                  "Practical condition",
-                  "Conceptual or theoretical tension",
-                  "Interpretive or historical uncertainty",
-                  "Other justified framing"
-                ]
-              },
-              {
-                "key": "expected_or_established_condition_where_relevant",
-                "label": "Expected or established condition where relevant",
+                "key": "f0",
+                "label": "Condition",
                 "kind": "long"
               },
               {
-                "key": "apparent_condition_or_conceptual_tension",
-                "label": "Apparent condition or conceptual tension",
+                "key": "f1",
+                "label": "Context",
                 "kind": "long"
               },
               {
-                "key": "evidence_or_indication_for_the_concern",
-                "label": "Evidence or indication for the concern",
+                "key": "f2",
+                "label": "Uncertainty",
                 "kind": "long"
               },
               {
-                "key": "why_the_condition_or_tension_matters",
-                "label": "Why the condition or tension matters",
+                "key": "f3",
+                "label": "Significance",
                 "kind": "long"
               },
               {
-                "key": "what_remains_uncertain",
-                "label": "What remains uncertain",
-                "kind": "long"
-              },
-              {
-                "key": "preliminary_problem_paragraph",
-                "label": "Preliminary problem paragraph",
+                "key": "f4",
+                "label": "Evidence to verify",
                 "kind": "long"
               }
             ],
@@ -1436,28 +1411,18 @@
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
               {
-                "key": "central_phenomenon_or_analytical_focus",
-                "label": "Central phenomenon or analytical focus",
+                "key": "f0",
+                "label": "Focus",
                 "kind": "long"
               },
               {
-                "key": "alternative_aspects_set_aside_for_now",
-                "label": "Alternative aspects set aside for now",
+                "key": "f1",
+                "label": "Object of inquiry",
                 "kind": "long"
               },
               {
-                "key": "population_or_study_object",
-                "label": "Population or study object",
-                "kind": "long"
-              },
-              {
-                "key": "relevant_inclusion_boundaries",
-                "label": "Relevant inclusion boundaries",
-                "kind": "long"
-              },
-              {
-                "key": "why_this_group_or_material_can_inform_the_questi",
-                "label": "Why this group or material can inform the question",
+                "key": "f2",
+                "label": "Participants or materials",
                 "kind": "long"
               }
             ],
@@ -1484,7 +1449,7 @@
             "activity": {
               "title": "Does a new setting make a topic original?",
               "intro": "Choose what must be justified. Then propose a hypothetical material difference between the institutions and explain how you would check it.",
-              "stageWord": "Decision",
+              "stageWord": "Step",
               "correctHeading": "Sound research judgement",
               "otherHeading": "Reconsider your reasoning",
               "strongerHeading": "The stronger decision",
@@ -1512,6 +1477,26 @@
                       "correct": true
                     }
                   ]
+                },
+                {
+                  "label": "Verify it",
+                  "scenarioLabel": "The situation",
+                  "scenario": "A learner copies a published topic but changes the university name and claims originality.",
+                  "question": "Propose the difference, and how you would check it.",
+                  "options": [],
+                  "write": [
+                    {
+                      "key": "difference_support",
+                      "label": "Describe one difference in support provision or student circumstances that could matter.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "verify_difference",
+                      "label": "Explain how you would verify that difference and check whether scholarship already addresses it.",
+                      "rows": 3
+                    }
+                  ],
+                  "model": "Differences in support delivery or student circumstances may matter, but must be evidenced and checked against literature."
                 }
               ],
               "completion": {
@@ -1542,28 +1527,23 @@
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
               {
-                "key": "context_and_boundaries",
-                "label": "Context and boundaries",
+                "key": "f0",
+                "label": "Population or material",
                 "kind": "long"
               },
               {
-                "key": "why_these_conditions_matter_to_the_inquiry",
-                "label": "Why these conditions matter to the inquiry",
+                "key": "f1",
+                "label": "Context",
                 "kind": "long"
               },
               {
-                "key": "access_assumptions_still_to_check",
-                "label": "Access assumptions still to check",
+                "key": "f2",
+                "label": "Time or scope",
                 "kind": "long"
               },
               {
-                "key": "intellectual_practical_or_social_significance",
-                "label": "Intellectual practical or social significance",
-                "kind": "long"
-              },
-              {
-                "key": "novelty_claims_that_need_literature_checking",
-                "label": "Novelty claims that need literature checking",
+                "key": "f3",
+                "label": "Rationale",
                 "kind": "long"
               }
             ],
@@ -1591,7 +1571,7 @@
             "activity": {
               "title": "Which question would you take forward?",
               "intro": "Read all three questions. Select the one that best matches Amara’s focus without assuming a cause. Explain your choice.",
-              "stageWord": "Decision",
+              "stageWord": "Step",
               "correctHeading": "Sound research judgement",
               "otherHeading": "Reconsider your reasoning",
               "strongerHeading": "The stronger question",
@@ -1619,6 +1599,21 @@
                       "feedback": "This embeds a judgement and assumes refusal. Both would have to be established before the question could be asked."
                     }
                   ]
+                },
+                {
+                  "label": "Explain",
+                  "scenarioLabel": "The situation",
+                  "scenario": "Amara wants to understand barriers to first-year students’ participation in academic support at one university.",
+                  "question": "Explain your choice.",
+                  "options": [],
+                  "write": [
+                    {
+                      "key": "chosen_question",
+                      "label": "Explain how your chosen question defines the population, focus and setting, and avoids a predetermined answer.",
+                      "rows": 3
+                    }
+                  ],
+                  "model": "B identifies population, phenomenon, decision stage and setting without prescribing a particular barrier."
                 }
               ],
               "completion": {
@@ -1649,23 +1644,13 @@
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
               {
-                "key": "current_central_research_question",
-                "label": "Current central research question",
+                "key": "f0",
+                "label": "Central question",
                 "kind": "long"
               },
               {
-                "key": "kind_of_understanding_sought",
-                "label": "Kind of understanding sought",
-                "kind": "long"
-              },
-              {
-                "key": "current_working_title",
-                "label": "Current working title",
-                "kind": "long"
-              },
-              {
-                "key": "how_the_question_connects_to_the_problem_study_o",
-                "label": "How the question connects to the problem study object and context",
+                "key": "f1",
+                "label": "Reason for focus",
                 "kind": "long"
               }
             ],
@@ -1745,7 +1730,7 @@
             "activity": {
               "title": "Which search could someone else repeat?",
               "intro": "Select the log that another researcher could use to repeat the search. Then explain the limitation of searching only for an exact article title.",
-              "stageWord": "Decision",
+              "stageWord": "Step",
               "correctHeading": "Sound research judgement",
               "otherHeading": "Reconsider your reasoning",
               "strongerHeading": "The reproducible log",
@@ -1769,6 +1754,21 @@
                       "feedback": "This lacks the information needed to repeat the process."
                     }
                   ]
+                },
+                {
+                  "label": "Search terms",
+                  "scenarioLabel": "The situation",
+                  "scenario": "Two learners describe how they searched for research on academic-support participation.",
+                  "question": "Why searching the exact title is not enough.",
+                  "options": [],
+                  "write": [
+                    {
+                      "key": "relevant_studies",
+                      "label": "Explain why relevant studies may use different terms; give one alternative search term or phrase.",
+                      "rows": 3
+                    }
+                  ],
+                  "model": "Example query: (first-year students OR freshmen) AND (academic support OR tutoring) AND (barriers OR participation). Example only; do not mark as executed."
                 }
               ],
               "completion": {
@@ -1800,10 +1800,33 @@
             "intro": "",
             "fields": [
               {
-                "key": "if_access_is_unavailable_label_this_as_a_search_",
-                "label": "If access is unavailable, label this as a search plan and record the next action. Do not fill result fields with invented data.",
-                "kind": "records",
-                "help": "Search record For each record: Search ID; Database or search service; Search date; Concepts synonyms and related terms; Exact query; Filters and rationale; Relevance decisions and retained source IDs; Access limits and next searches."
+                "key": "entries",
+                "label": "Search record",
+                "kind": "group",
+                "entryLabel": "Search",
+                "help": "Each search you run, recorded so another researcher could repeat it.",
+                "fields": [
+                  {
+                    "key": "f0",
+                    "label": "Database or source",
+                    "kind": "short"
+                  },
+                  {
+                    "key": "f1",
+                    "label": "Search string",
+                    "kind": "long"
+                  },
+                  {
+                    "key": "f2",
+                    "label": "Search date",
+                    "kind": "date"
+                  },
+                  {
+                    "key": "f3",
+                    "label": "Filters and results",
+                    "kind": "long"
+                  }
+                ]
               }
             ],
             "review": "I have recorded an initial search and its limits, or a clearly labelled practice search plan.",
@@ -1946,6 +1969,32 @@
                     }
                   ],
                   "explanation": "An example of a defensible pair: F03 examines first-year attenders at University A after participation, which excludes non-attenders. F04 examines first-year non-attenders before attendance, but at University C under a different support arrangement. Together they support a bounded local decision-stage uncertainty. Other pairs can be defended."
+                },
+                {
+                  "label": "Your reasoning",
+                  "scenarioLabel": "The situation",
+                  "scenario": "Amara wants to understand the perceived barriers of first-year non-attenders at University A when deciding whether to participate in academic support. The six cards below are fictional learning materials, not publications. Do not cite them in a real bibliography.",
+                  "question": "Write up your two cards and the limit of your conclusion.",
+                  "options": [],
+                  "write": [
+                    {
+                      "key": "first_selected",
+                      "label": "Explain how your first selected card supports your claim.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "second_selected",
+                      "label": "Explain how your second selected card supports your claim.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "limitation_conclusion",
+                      "label": "Identify one limitation of your conclusion and explain why it matters.",
+                      "rows": 3
+                    }
+                  ],
+                  "hint": "Name the two cards you picked. Other defensible pairs are acceptable.",
+                  "model": "Example: F03 examines first-year attenders at University A after participation, excluding non-attenders. F04 examines first-year non-attenders before attendance, but at University C under a different support arrangement. Together they support a bounded local decision-stage uncertainty. Limitation: six fictional cards cannot establish the state of real literature. Other defensible pairs are acceptable. Compare each selected card’s finding and boundary with your explanation."
                 }
               ],
               "completion": {
@@ -1976,25 +2025,33 @@
             "intro": "",
             "fields": [
               {
-                "key": "keep_the_fictional_practice_comparison_separate_",
-                "label": "Keep the fictional practice comparison separate from your personal literature map. Begin the personal map with five relevant real sources as a practice minimum, or label the evidence pending and state the access or search action.",
-                "kind": "records",
-                "help": "Personal literature map For each record: Source ID; Full traceable reference; Material read and access limits; Study purpose; Population or study object; Context and time; Method or analytical approach; Findings relevant to the claim; Limitations and boundaries; Page or passage note; Potential relevance to my inquiry."
-              },
-              {
-                "key": "pattern_across_the_sources",
-                "label": "Pattern across the sources",
-                "kind": "long"
-              },
-              {
-                "key": "disagreement_or_missing_evidence",
-                "label": "Disagreement or missing evidence",
-                "kind": "long"
-              },
-              {
-                "key": "further_reading_and_searches",
-                "label": "Further reading and searches",
-                "kind": "long"
+                "key": "entries",
+                "label": "Literature map",
+                "kind": "group",
+                "entryLabel": "Source",
+                "help": "One entry per real source. Keep practice cards out of this.",
+                "fields": [
+                  {
+                    "key": "f0",
+                    "label": "Real reference",
+                    "kind": "long"
+                  },
+                  {
+                    "key": "f1",
+                    "label": "Finding",
+                    "kind": "long"
+                  },
+                  {
+                    "key": "f2",
+                    "label": "Boundary",
+                    "kind": "long"
+                  },
+                  {
+                    "key": "f3",
+                    "label": "Relevance",
+                    "kind": "long"
+                  }
+                ]
               }
             ],
             "review": "My pattern claim links to identifiable sources and states what the current set cannot establish.",
@@ -2014,7 +2071,7 @@
             "activity": {
               "title": "Put your gap on trial",
               "intro": "Choose the potentially defensible starting argument, not a proven gap. Explain what must still be verified.",
-              "stageWord": "Decision",
+              "stageWord": "Step",
               "correctHeading": "Sound research judgement",
               "otherHeading": "Reconsider your reasoning",
               "strongerHeading": "The defensible claim",
@@ -2043,6 +2100,21 @@
                     }
                   ],
                   "explanation": "Verify the material difference, its relevance to participation, and whether existing studies already address the question."
+                },
+                {
+                  "label": "Checks",
+                  "scenarioLabel": "The situation",
+                  "scenario": "Three learners justify a research gap: A — my university has a different name; B — earlier studies concern a materially different support system; C — the article is five years old, so it is invalid.",
+                  "question": "What must still be verified.",
+                  "options": [],
+                  "write": [
+                    {
+                      "key": "check_contextual",
+                      "label": "Explain how you would check the contextual difference, its relevance and existing scholarship.",
+                      "rows": 3
+                    }
+                  ],
+                  "model": "Verify material differences, relevance to participation and whether existing studies already address the question."
                 }
               ],
               "completion": {
@@ -2073,67 +2145,23 @@
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
               {
-                "key": "what_the_sources_establish",
-                "label": "What the sources establish",
+                "key": "f0",
+                "label": "Provisional gap",
                 "kind": "long"
               },
               {
-                "key": "what_remains_insufficiently_understood",
-                "label": "What remains insufficiently understood",
+                "key": "f1",
+                "label": "Supporting references",
                 "kind": "long"
               },
               {
-                "key": "sources_supporting_the_proposed_gap",
-                "label": "Sources supporting the proposed gap",
-                "kind": "long"
-              },
-              {
-                "key": "sources_that_challenge_or_qualify_it",
-                "label": "Sources that challenge or qualify it",
-                "kind": "long"
-              },
-              {
-                "key": "provisional_gap_prompts",
-                "label": "Provisional gap prompts",
-                "kind": "choice",
-                "choices": [
-                  "Empirical",
-                  "Theoretical",
-                  "Methodological",
-                  "Contextual",
-                  "Population",
-                  "Practical",
-                  "Temporal"
-                ]
-              },
-              {
-                "key": "why_the_selected_prompt_fits",
-                "label": "Why the selected prompt fits",
-                "kind": "long"
-              },
-              {
-                "key": "bounded_provisional_gap_paragraph",
-                "label": "Bounded provisional gap paragraph",
-                "kind": "long"
-              },
-              {
-                "key": "intended_contribution",
+                "key": "f2",
                 "label": "Intended contribution",
                 "kind": "long"
               },
               {
-                "key": "gap_evidence_status",
-                "label": "Gap evidence status",
-                "kind": "choice",
-                "choices": [
-                  "Provisional argument supported by identified sources",
-                  "Evidence pending",
-                  "Practice-only exercise"
-                ]
-              },
-              {
-                "key": "further_reading_and_searches",
-                "label": "Further reading and searches",
+                "key": "f3",
+                "label": "Further search",
                 "kind": "long"
               }
             ],
@@ -2219,7 +2247,7 @@
             "activity": {
               "title": "The gap is already addressed. Now what?",
               "intro": "Choose the most defensible next action. Identify the parts of her proposed study that she should review and why.",
-              "stageWord": "Decision",
+              "stageWord": "Step",
               "correctHeading": "Sound research judgement",
               "otherHeading": "Reconsider your reasoning",
               "strongerHeading": "The stronger decision",
@@ -2248,6 +2276,21 @@
                     }
                   ],
                   "explanation": "If no worthwhile uncertainty remains, reconsider the topic."
+                },
+                {
+                  "label": "Affected parts",
+                  "scenarioLabel": "The situation",
+                  "scenario": "Amara finds a relevant source that already addresses her preferred research gap.",
+                  "question": "Name what she has to review, and why.",
+                  "options": [],
+                  "write": [
+                    {
+                      "key": "affected_fields",
+                      "label": "Name the affected fields (gap, problem, question, title or evidence plan) and explain what should change if the gap is no longer defensible.",
+                      "rows": 4
+                    }
+                  ],
+                  "model": "Revise gap and inspect problem, question, title and evidence plan for consequences. If no worthwhile uncertainty remains, reconsider topic."
                 }
               ],
               "completion": {
@@ -2278,14 +2321,23 @@
             "intro": "",
             "fields": [
               {
-                "key": "display_your_existing_interest_problem_provision",
-                "label": "Display your existing interest, problem, provisional gap, phenomenon, study object, context and central question together before reviewing the connections. Revise the original records rather than creating duplicates.",
-                "kind": "long",
-                "help": "One mismatch or uncertainty in the assembled work"
+                "key": "f0",
+                "label": "Previous topic",
+                "kind": "long"
               },
               {
-                "key": "chosen_revision_action_and_reason",
-                "label": "Chosen revision action and reason",
+                "key": "f1",
+                "label": "Revised topic",
+                "kind": "long"
+              },
+              {
+                "key": "f2",
+                "label": "Reason",
+                "kind": "long"
+              },
+              {
+                "key": "f3",
+                "label": "Affected components",
                 "kind": "long"
               }
             ],
@@ -2313,7 +2365,7 @@
             "activity": {
               "title": "Which title continues the same inquiry?",
               "intro": "Choose the title that retains this inquiry while clarifying its scope. Identify its boundaries. Then explain what a study of causal impact on achievement would require.",
-              "stageWord": "Decision",
+              "stageWord": "Step",
               "correctHeading": "Sound research judgement",
               "otherHeading": "Reconsider your reasoning",
               "strongerHeading": "The focused continuation",
@@ -2342,6 +2394,26 @@
                     }
                   ],
                   "explanation": "A causal claim needs achievement outcomes, exposure to support, a credible causal identification strategy and attention to confounding. Perceptions alone cannot establish impact."
+                },
+                {
+                  "label": "Boundaries",
+                  "scenarioLabel": "The situation",
+                  "scenario": "Amara’s inquiry concerns first-year students’ perceived barriers to participating in academic support. Three possible titles are shown.",
+                  "question": "Name the boundaries, and what a causal study would need.",
+                  "options": [],
+                  "write": [
+                    {
+                      "key": "population_phenomenon",
+                      "label": "Identify the population, phenomenon and setting in the selected title.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "outcome_data",
+                      "label": "Describe the outcome data and design needed to support a causal claim in option C.",
+                      "rows": 3
+                    }
+                  ],
+                  "model": "C requires achievement outcomes, exposure to support, a credible causal identification strategy and attention to confounding; perceptions alone cannot establish impact."
                 }
               ],
               "completion": {
@@ -2372,20 +2444,18 @@
             "intro": "",
             "fields": [
               {
-                "key": "retain_a_draft_and_a_revised_title_with_a_reason",
-                "label": "Retain a draft and a revised title with a reason. Preserve any pre-course starting title too. Choose a current version without deleting earlier versions.",
-                "kind": "long",
-                "help": "Current working title"
+                "key": "f0",
+                "label": "Current title",
+                "kind": "long"
               },
               {
-                "key": "topic_version_log",
-                "label": "Topic version log",
-                "kind": "records",
-                "help": "For each record: Version ID; Date; Title in this version; Question in this version; What changed and why; Wording change or change to the inquiry; Affected components and follow-up."
+                "key": "f1",
+                "label": "Boundaries",
+                "kind": "long"
               },
               {
-                "key": "preferred_current_version_id",
-                "label": "Preferred current version ID",
+                "key": "f2",
+                "label": "Rationale",
                 "kind": "long"
               }
             ],
@@ -2475,19 +2545,23 @@
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
               {
-                "key": "coherence_review",
-                "label": "Coherence review",
-                "kind": "records",
-                "help": "For each record: Component connection; Aligned, needs revision or pending; Reason and evidence; Revision or dated next action."
-              },
-              {
-                "key": "preferred_current_version_id",
-                "label": "Preferred current version ID",
+                "key": "f0",
+                "label": "Problem",
                 "kind": "long"
               },
               {
-                "key": "chosen_revision_action_and_reason",
-                "label": "Chosen revision action and reason",
+                "key": "f1",
+                "label": "Question",
+                "kind": "long"
+              },
+              {
+                "key": "f2",
+                "label": "Evidence plan",
+                "kind": "long"
+              },
+              {
+                "key": "f3",
+                "label": "Mismatch and repair",
                 "kind": "long"
               }
             ],
@@ -2567,7 +2641,7 @@
             "activity": {
               "title": "Five sources. Is the gap verified?",
               "intro": "Decide whether the number alone establishes the gap. Explain what checks are missing, how both small and extensive literatures may support inquiry, and what to do next.",
-              "stageWord": "Appraisal",
+              "stageWord": "Step",
               "correctHeading": "Sound appraisal",
               "otherHeading": "Look again",
               "strongerHeading": "The more accurate answer",
@@ -2592,6 +2666,36 @@
                     }
                   ],
                   "explanation": "Emerging literature may leave foundational questions. Extensive literature may leave contradictions, untested assumptions or contextual limits."
+                },
+                {
+                  "label": "Your checks",
+                  "scenarioLabel": "The situation",
+                  "scenario": "A learner collects five sources and declares the research gap verified.",
+                  "question": "What is missing, and what you would do next.",
+                  "options": [],
+                  "write": [
+                    {
+                      "key": "checks_search",
+                      "label": "Describe checks of search coverage, relevance, quality and synthesis.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "emerging_literature",
+                      "label": "Explain how an emerging literature may leave worthwhile questions.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "extensive_literature",
+                      "label": "Explain how an extensive literature may still leave worthwhile questions.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "next_search",
+                      "label": "Specify one next search or verification action.",
+                      "rows": 3
+                    }
+                  ],
+                  "model": "Emerging literature may leave foundational questions; extensive literature may leave contradictions, untested assumptions or contextual limits. Check whether the proposed question is already answered."
                 }
               ],
               "completion": {
@@ -2622,36 +2726,19 @@
             "intro": "",
             "fields": [
               {
-                "key": "in_the_shared_ratings_record_complete_originalit",
-                "label": "In the shared ratings record, complete Originality and Literature with evidence notes. Compare the contribution with your programme requirements.",
-                "kind": "long",
-                "help": "Intended contribution"
-              },
-              {
-                "key": "contribution_compared_with_programme_expectation",
-                "label": "Contribution compared with programme expectations",
+                "key": "f0",
+                "label": "Evidence available",
                 "kind": "long"
               },
               {
-                "key": "strongest_supporting_sources_and_why",
-                "label": "Strongest supporting sources and why",
+                "key": "f1",
+                "label": "Limitations",
                 "kind": "long"
               },
               {
-                "key": "sources_that_challenge_or_qualify_it",
-                "label": "Sources that challenge or qualify it",
+                "key": "f2",
+                "label": "Next search",
                 "kind": "long"
-              },
-              {
-                "key": "further_scholarly_support_needed",
-                "label": "Further scholarly support needed",
-                "kind": "long"
-              },
-              {
-                "key": "six_dimension_researchability_reflection",
-                "label": "Six dimension researchability reflection",
-                "kind": "records",
-                "help": "For each record: Dimension; Rating from 1 to 5; Evidence note for this rating; Next step where needed."
               }
             ],
             "review": "I have distinguished my confidence from the evidence supporting the contribution.",
@@ -2677,7 +2764,7 @@
             "activity": {
               "title": "Access has been refused",
               "intro": "Select a defensible action. Propose an authorised alternative or explain how the question could be revised. State the current access status.",
-              "stageWord": "Decision",
+              "stageWord": "Step",
               "correctHeading": "Sound research judgement",
               "otherHeading": "Reconsider your reasoning",
               "strongerHeading": "The defensible action",
@@ -2706,6 +2793,21 @@
                     }
                   ],
                   "explanation": "Seek authorised anonymised records if they suit the question. Otherwise revise the question to fit evidence you can legitimately access."
+                },
+                {
+                  "label": "Alternative",
+                  "scenarioLabel": "The situation",
+                  "scenario": "An organisation refuses access to records essential to the research question. The researcher is an employee of that organisation.",
+                  "question": "Propose the alternative, and state where access stands.",
+                  "options": [],
+                  "write": [
+                    {
+                      "key": "legitimate_alternative",
+                      "label": "Describe a legitimate alternative, or a revised question, and state whether permission is confirmed, pending or refused.",
+                      "rows": 4
+                    }
+                  ],
+                  "model": "Seek authorised anonymised records if suitable; otherwise revise the question to fit legitimately accessible evidence."
                 }
               ],
               "completion": {
@@ -2736,36 +2838,19 @@
             "intro": "",
             "fields": [
               {
-                "key": "in_the_shared_ratings_record_complete_feasibilit",
-                "label": "In the shared ratings record, complete Feasibility and Data with evidence notes. Retain the earlier Originality and Literature entries.",
-                "kind": "records",
-                "help": "Access and permission record For each record: Data material or study resource; Who controls it; Planned, requested, confirmed, refused or not applicable; Basis for status and relevant evidence; Permissions or conditions still needed; Is it essential to the current question?."
-              },
-              {
-                "key": "time_plan_and_milestones",
-                "label": "Time plan and milestones",
+                "key": "f0",
+                "label": "Access status",
                 "kind": "long"
               },
               {
-                "key": "resources_costs_and_equipment",
-                "label": "Resources costs and equipment",
+                "key": "f1",
+                "label": "Ethical considerations",
                 "kind": "long"
               },
               {
-                "key": "skills_needed_and_how_to_develop_or_obtain_them",
-                "label": "Skills needed and how to develop or obtain them",
+                "key": "f2",
+                "label": "Next action",
                 "kind": "long"
-              },
-              {
-                "key": "legitimate_fallback_and_effect_on_the_question",
-                "label": "Legitimate fallback and effect on the question",
-                "kind": "long"
-              },
-              {
-                "key": "six_dimension_researchability_reflection",
-                "label": "Six dimension researchability reflection",
-                "kind": "records",
-                "help": "For each record: Dimension; Rating from 1 to 5; Evidence note for this rating; Next step where needed."
               }
             ],
             "review": "Essential access problems remain visible, with an action and an appropriate change to the plan.",
@@ -2785,7 +2870,7 @@
             "activity": {
               "title": "A high score and two blockers",
               "intro": "Decide whether the topic can proceed unchanged. Address each blocker separately.",
-              "stageWord": "Decision",
+              "stageWord": "Step",
               "correctHeading": "Sound research judgement",
               "otherHeading": "Reconsider your reasoning",
               "strongerHeading": "The sound decision",
@@ -2810,6 +2895,26 @@
                     }
                   ],
                   "explanation": "Secure legitimate access or revise the evidence plan. Change the design to support causality, or narrow the claim to association or description, as justified."
+                },
+                {
+                  "label": "Blockers",
+                  "scenarioLabel": "The situation",
+                  "scenario": "A topic receives 26/30 on a readiness checklist. Essential data access is refused and the proposed design cannot support the causal question.",
+                  "question": "Address each blocker on its own.",
+                  "options": [],
+                  "write": [
+                    {
+                      "key": "must_happen",
+                      "label": "Explain what must happen about refused access.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "change_design",
+                      "label": "Explain how to change the design or revise the causal question.",
+                      "rows": 3
+                    }
+                  ],
+                  "model": "Secure legitimate access or revise evidence plan; change design to support causality or narrow claim to association/description as justified."
                 }
               ],
               "completion": {
@@ -2840,51 +2945,38 @@
             "intro": "",
             "fields": [
               {
-                "key": "complete_all_six_dimensions_originality_feasibil",
-                "label": "Complete all six dimensions: Originality, Feasibility, Literature, Data, Ethics and Methodology. Add an evidence note to each. Only then may you total the six ratings out of 30. A critical issue still requires action regardless of total. Choose your reflection state and give a reason.",
-                "kind": "long",
-                "help": "Ethical considerations"
-              },
-              {
-                "key": "institutional_requirements_and_next_check",
-                "label": "Institutional requirements and next check",
+                "key": "f0",
+                "label": "Originality",
                 "kind": "long"
               },
               {
-                "key": "evidence_needed_to_answer_the_question",
-                "label": "Evidence needed to answer the question",
+                "key": "f1",
+                "label": "Feasibility",
                 "kind": "long"
               },
               {
-                "key": "proposed_approach_and_method_rationale",
-                "label": "Proposed approach and method rationale",
+                "key": "f2",
+                "label": "Literature",
                 "kind": "long"
               },
               {
-                "key": "six_dimension_researchability_reflection",
-                "label": "Six dimension researchability reflection",
-                "kind": "records",
-                "help": "For each record: Dimension; Rating from 1 to 5; Evidence note for this rating; Next step where needed."
+                "key": "f3",
+                "label": "Data",
+                "kind": "long"
               },
               {
-                "key": "critical_issues_and_actions",
-                "label": "Critical issues and actions",
-                "kind": "records",
-                "help": "For each record: Unresolved issue; Effect on the current inquiry; Specific next action; Person responsible; Target date."
+                "key": "f4",
+                "label": "Ethics",
+                "kind": "long"
               },
               {
-                "key": "reflection_state",
-                "label": "Reflection state",
-                "kind": "choice",
-                "choices": [
-                  "Ready for discussion",
-                  "Further work identified",
-                  "Not yet reviewed"
-                ]
+                "key": "f5",
+                "label": "Methodology",
+                "kind": "long"
               },
               {
-                "key": "reason_for_the_selected_reflection_state",
-                "label": "Reason for the selected reflection state",
+                "key": "f6",
+                "label": "Initial method rationale",
                 "kind": "long"
               }
             ],
@@ -2968,16 +3060,19 @@
             "intro": "",
             "fields": [
               {
-                "key": "use_the_learner_case_handouts_complete_three_cas",
-                "label": "Use the learner case handouts. Complete three cases in one selected route and one transfer case from another. Record either your own attempt or an explicit worked-example choice for each, then a comparison reflection.",
-                "kind": "long",
-                "help": "Chosen clinic route Choose: EDU Education; BUS Business and Management; HS Health Sciences; SOC Social Sciences; HUM Humanities; STEM."
+                "key": "f0",
+                "label": "Lesson for own inquiry",
+                "kind": "long"
               },
               {
-                "key": "clinic_attempt_and_comparison_record",
-                "label": "Clinic attempt and comparison record",
-                "kind": "records",
-                "help": "For each record: Case ID; Attempt or explicit worked-example route; Main uncertainty or weakness; Boundary to decide; Proposed question or title; Why this revision helps; Comparison after worked analysis; Lesson for my own topic."
+                "key": "f1",
+                "label": "Proposed revision",
+                "kind": "long"
+              },
+              {
+                "key": "f2",
+                "label": "Reason",
+                "kind": "long"
               }
             ],
             "review": "I have engaged with three selected-route cases and one transfer case. Open responses are recorded as Attempted, not Correct.",
@@ -3283,7 +3378,7 @@
             "activity": {
               "title": "“Too broad”",
               "intro": "Choose the most constructive response. Propose specific boundaries and draft a short message asking whether they address the concern.",
-              "stageWord": "Decision",
+              "stageWord": "Step",
               "correctHeading": "Sound research judgement",
               "otherHeading": "Reconsider your reasoning",
               "strongerHeading": "The constructive response",
@@ -3312,6 +3407,31 @@
                     }
                   ],
                   "explanation": "The concern may be about the population, the phenomenon, the setting, the comparisons or the evidence. For example: “I propose examining first-year students' perceived barriers to academic support at one selected university, excluding other year groups and non-academic support. Would these boundaries address your concern?”"
+                },
+                {
+                  "label": "Your reply",
+                  "scenarioLabel": "The situation",
+                  "scenario": "A supervisor writes “Too broad” on a question covering all forms of student support across an entire country.",
+                  "question": "Read the concern, set your boundaries, then write to your supervisor.",
+                  "options": [],
+                  "write": [
+                    {
+                      "key": "might_too",
+                      "label": "What might “Too broad” mean in this scenario?",
+                      "rows": 3
+                    },
+                    {
+                      "key": "population_support",
+                      "label": "Specify the population, support type and setting you would retain; explain what you would exclude.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "draft_respectful",
+                      "label": "Draft a respectful message proposing your boundaries and asking whether they address the concern.",
+                      "rows": 4
+                    }
+                  ],
+                  "model": "The concern may involve population, phenomenon, setting, comparisons or evidence. Example: I propose examining first-year students’ perceived barriers to academic support at one selected university, excluding other year groups and non-academic support. Would these boundaries address your concern? If not, which aspect should I narrow? Recheck the problem, gap, question and evidence plan."
                 }
               ],
               "completion": {
@@ -3342,33 +3462,38 @@
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
               {
-                "key": "supervisor_comment_received_or_simulated",
-                "label": "Supervisor comment received or simulated",
+                "key": "f0",
+                "label": "Comment",
                 "kind": "long"
               },
               {
-                "key": "my_interpretation_of_the_concern",
-                "label": "My interpretation of the concern",
+                "key": "f1",
+                "label": "Interpretation",
                 "kind": "long"
               },
               {
-                "key": "clarification_question_if_needed",
-                "label": "Clarification question if needed",
+                "key": "f2",
+                "label": "Clarification",
                 "kind": "long"
               },
               {
-                "key": "proposed_change_or_justified_alternative",
-                "label": "Proposed change or justified alternative",
+                "key": "f3",
+                "label": "Proposed change",
                 "kind": "long"
               },
               {
-                "key": "why_the_response_addresses_the_concern",
-                "label": "Why the response addresses the concern",
+                "key": "f4",
+                "label": "Reason",
                 "kind": "long"
               },
               {
-                "key": "affected_components_and_next_action",
-                "label": "Affected components and next action",
+                "key": "f5",
+                "label": "Affected components",
+                "kind": "long"
+              },
+              {
+                "key": "f6",
+                "label": "Next action",
                 "kind": "long"
               }
             ],
@@ -3393,7 +3518,7 @@
             "activity": {
               "title": "Is the longer title the better one?",
               "intro": "Decide whether a longer title is necessarily better. Identify a meaningful improvement in B and a merely cosmetic change. Then practise a before-and-after revision using A or your own title.",
-              "stageWord": "Decision",
+              "stageWord": "Step",
               "correctHeading": "Sound research judgement",
               "otherHeading": "Reconsider your reasoning",
               "strongerHeading": "The sound judgement",
@@ -3418,6 +3543,32 @@
                     }
                   ],
                   "explanation": "Retaining a suitable title with a reason is legitimate. Do not invent a revision for its own sake."
+                },
+                {
+                  "label": "Your revision",
+                  "scenarioLabel": "The situation",
+                  "scenario": "Compare A: “Academic support.” B: “First-year students’ perceived barriers to participation in academic support programmes at a selected public university.”",
+                  "question": "One substantive change, one cosmetic one, then your own.",
+                  "options": [],
+                  "write": [
+                    {
+                      "key": "substantive_improvement",
+                      "label": "Identify one substantive improvement in title B and explain why it matters.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "cosmetic_wording",
+                      "label": "Give one cosmetic wording change that leaves the inquiry unchanged.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "title_own",
+                      "label": "Using title A or your own topic, propose a purposeful revision or explain why retaining the current title is justified.",
+                      "rows": 4
+                    }
+                  ],
+                  "hint": "Retaining a suitable title with a reason is legitimate. Do not invent a revision.",
+                  "model": "Model cosmetic change: replacing programmes with initiatives without changing scope. Meaningful change: narrowing to first-year students and participation barriers, if justified. A longer title can still have an unsupported gap or infeasible design. Retaining a suitable title with a reason is legitimate; do not invent a revision."
                 }
               ],
               "completion": {
@@ -3448,37 +3599,24 @@
             "intro": "",
             "fields": [
               {
-                "key": "diagnosis_of_my_current_topic",
-                "label": "Diagnosis of my current topic",
+                "key": "f0",
+                "label": "Previous title",
                 "kind": "long"
               },
               {
-                "key": "reason_for_revising_or_retaining_the_title",
-                "label": "Reason for revising or retaining the title",
+                "key": "f1",
+                "label": "Current title",
                 "kind": "long"
               },
               {
-                "key": "most_important_change_from_the_starting_version",
-                "label": "Most important change from the starting version",
+                "key": "f2",
+                "label": "Substantive change or retention rationale",
                 "kind": "long"
               },
               {
-                "key": "topic_version_log",
-                "label": "Topic version log",
-                "kind": "records",
-                "help": "For each record: Version ID; Date; Title in this version; Question in this version; What changed and why; Wording change or change to the inquiry; Affected components and follow-up."
-              },
-              {
-                "key": "six_dimension_researchability_reflection",
-                "label": "Six dimension researchability reflection",
-                "kind": "records",
-                "help": "For each record: Dimension; Rating from 1 to 5; Evidence note for this rating; Next step where needed."
-              },
-              {
-                "key": "critical_issues_and_actions",
-                "label": "Critical issues and actions",
-                "kind": "records",
-                "help": "For each record: Unresolved issue; Effect on the current inquiry; Specific next action; Person responsible; Target date."
+                "key": "f3",
+                "label": "Affected components",
+                "kind": "long"
               }
             ],
             "review": "I can explain the most important improvement and the next weakness to address. Complete Unit 7 check next.",
@@ -3557,7 +3695,7 @@
             "activity": {
               "title": "Complete, or supported by evidence?",
               "intro": "Decide whether the portfolio can be labelled personal evidence supported. State the honest evidence status and a practical next action.",
-              "stageWord": "Audit",
+              "stageWord": "Step",
               "correctHeading": "Sound audit",
               "otherHeading": "Look again",
               "strongerHeading": "The accurate answer",
@@ -3582,6 +3720,27 @@
                     }
                   ],
                   "explanation": "Label a fictional-only portfolio as practice. Record the access limitation and the next action, and keep your own gap provisional. Never invent references."
+                },
+                {
+                  "label": "Status",
+                  "scenarioLabel": "The situation",
+                  "scenario": "A learner has filled every portfolio section, but the gap relies only on fictional practice cards. The learner cannot currently access relevant real sources.",
+                  "question": "State the evidence status, and the next action.",
+                  "options": [],
+                  "write": [
+                    {
+                      "key": "evidence_status",
+                      "label": "State the evidence status and explain why completion does not change it.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "learner_seek",
+                      "label": "Identify how the learner could seek genuine sources and what must remain provisional.",
+                      "rows": 3
+                    }
+                  ],
+                  "hint": "Never invent references.",
+                  "model": "Label the fictional-only portfolio Practice-only portfolio. Record the access limitation and next action, such as seeking library assistance or open-access scholarship. Keep the personal gap provisional; never invent references. Course completion, self-assessed readiness and academic approval are separate."
                 }
               ],
               "completion": {
@@ -3612,24 +3771,53 @@
             "intro": "",
             "fields": [
               {
-                "key": "portfolio_mode",
-                "label": "Portfolio mode",
-                "kind": "choice",
-                "choices": [
-                  "Personal evidence portfolio",
-                  "Practice-only portfolio"
+                "key": "audit",
+                "label": "Portfolio audit",
+                "kind": "group",
+                "help": "Go through your portfolio one criterion at a time. Where something is missing, say where it will come from and when.",
+                "rows": [
+                  "Initial interest",
+                  "Research problem",
+                  "Current title",
+                  "Central question",
+                  "Focus and boundaries",
+                  "Search record",
+                  "Real references and literature comparison",
+                  "Provisional gap",
+                  "Intended contribution",
+                  "Topic versions and reasons",
+                  "Feasibility and access",
+                  "Ethics",
+                  "Initial method rationale",
+                  "Coherence and next actions"
+                ],
+                "fields": [
+                  {
+                    "key": "status",
+                    "label": "Status",
+                    "kind": "choice",
+                    "choices": [
+                      "Evidence included",
+                      "Needs work",
+                      "Not applicable"
+                    ]
+                  },
+                  {
+                    "key": "evidence",
+                    "label": "Evidence location or reason",
+                    "kind": "long"
+                  },
+                  {
+                    "key": "next",
+                    "label": "Next action",
+                    "kind": "short"
+                  },
+                  {
+                    "key": "return",
+                    "label": "Return lesson",
+                    "kind": "short"
+                  }
                 ]
-              },
-              {
-                "key": "final_portfolio_review",
-                "label": "Final portfolio review",
-                "kind": "records",
-                "help": "For each record: Criterion; Evidence included, Needs work or Not applicable with reason; Evidence location or reason; Next action and return lesson."
-              },
-              {
-                "key": "preview_review_confirmation",
-                "label": "Preview review confirmation",
-                "kind": "long"
               }
             ],
             "review": "I have checked the assembled document and its personal or practice label.",
@@ -3655,7 +3843,7 @@
             "activity": {
               "title": "Explaining your inquiry",
               "intro": "Select the stronger explanation and explain what it adds. Then practise using Amara’s fictional example or your own inquiry; identify which you use in your response. Keep missing evidence provisional.",
-              "stageWord": "Decision",
+              "stageWord": "Step",
               "correctHeading": "Sound research judgement",
               "otherHeading": "Reconsider your reasoning",
               "strongerHeading": "The stronger explanation",
@@ -3666,7 +3854,7 @@
                 {
                   "label": "Stronger explanation?",
                   "scenarioLabel": "The situation",
-                  "scenario": "Two learners explain their research topic to a supervisor. One asserts importance; the other explains the question, justification, evidence plan and unresolved issue.",
+                  "scenario": "A: My topic is academic support. It is very important. B: I ask what barriers first-year non-attenders perceive when deciding whether to use academic support. Fictional teaching evidence suggests a local decision-stage uncertainty; I would investigate student accounts, subject to recruitment and access checks.",
                   "question": "Stronger explanation?",
                   "options": [
                     {
@@ -3679,6 +3867,41 @@
                       "feedback": "This asserts importance without showing why or how."
                     }
                   ]
+                },
+                {
+                  "label": "Your brief",
+                  "scenarioLabel": "The situation",
+                  "scenario": "A: My topic is academic support. It is very important. B: I ask what barriers first-year non-attenders perceive when deciding whether to use academic support. Fictional teaching evidence suggests a local decision-stage uncertainty; I would investigate student accounts, subject to recruitment and access checks.",
+                  "question": "Now give the explanation yourself.",
+                  "options": [],
+                  "write": [
+                    {
+                      "key": "b_adds",
+                      "label": "Explain what B adds compared with A.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "whether_use",
+                      "label": "Identify whether you use Amara’s fictional case or your own inquiry; state the problem and central question.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "provisional_gap",
+                      "label": "Explain the provisional gap, supporting evidence and intended contribution.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "initial_evidence",
+                      "label": "Describe the initial evidence plan.",
+                      "rows": 3
+                    },
+                    {
+                      "key": "most_important",
+                      "label": "Name the most important unresolved issue.",
+                      "rows": 3
+                    }
+                  ],
+                  "model": "B makes the inquiry, justification, evidence plan and limits visible. Fictional example: participation appears low despite reported academic difficulty. I want to understand first-year students’ perceived barriers. The fictional evidence leaves the local decision-stage question unresolved. I would investigate students’ accounts to clarify these barriers, while checking recruitment, access and institutional processes. This is not a verified literature gap or approved design."
                 }
               ],
               "completion": {
@@ -3709,28 +3932,33 @@
             "intro": "Use the fields below to develop your own inquiry. Reuse earlier answers and label any pending decision with its next action.",
             "fields": [
               {
-                "key": "short_explanation_of_the_inquiry",
-                "label": "Short explanation of the inquiry",
+                "key": "f0",
+                "label": "Short explanation of inquiry",
                 "kind": "long"
               },
               {
-                "key": "intended_contribution",
+                "key": "f1",
                 "label": "Intended contribution",
                 "kind": "long"
               },
               {
-                "key": "strongest_supporting_evidence_and_its_limits",
-                "label": "Strongest supporting evidence and its limits",
+                "key": "f2",
+                "label": "Strongest evidence and limits",
                 "kind": "long"
               },
               {
-                "key": "most_important_unresolved_issue_for_discussion",
-                "label": "Most important unresolved issue for discussion",
+                "key": "f3",
+                "label": "Most important unresolved issue",
                 "kind": "long"
               },
               {
-                "key": "revised_explanation_after_self_review",
+                "key": "f4",
                 "label": "Revised explanation after self-review",
+                "kind": "long"
+              },
+              {
+                "key": "f5",
+                "label": "Supervision question",
                 "kind": "long"
               }
             ],
@@ -3757,7 +3985,7 @@
             "activity": {
               "title": "What has actually been completed?",
               "intro": "Select the accurate completion message. Use the fictional scenario to explain your choice, plan a dated action and prepare a supervision question. Course completion does not grant research approval.",
-              "stageWord": "Decision",
+              "stageWord": "Step",
               "correctHeading": "Sound research judgement",
               "otherHeading": "Reconsider your reasoning",
               "strongerHeading": "The accurate message",
@@ -3786,6 +4014,31 @@
                     }
                   ],
                   "explanation": "Course completion, self-assessed readiness and academic approval are three separate things."
+                },
+                {
+                  "label": "Departure plan",
+                  "scenarioLabel": "The situation",
+                  "scenario": "A learner completes all course activities but still lacks essential data access.",
+                  "question": "Explain, plan a dated action, and prepare your question.",
+                  "options": [],
+                  "write": [
+                    {
+                      "key": "selected_completion",
+                      "label": "Explain why the selected completion message is accurate.",
+                      "rows": 4
+                    },
+                    {
+                      "key": "unresolved_access",
+                      "label": "Identify the unresolved access issue and propose a legitimate next action, responsible person, target date and intended outcome.",
+                      "rows": 4
+                    },
+                    {
+                      "key": "question_discuss",
+                      "label": "State one question to discuss with a supervisor and the evidence to bring.",
+                      "rows": 3
+                    }
+                  ],
+                  "model": "Course requirements completed; access issue and next action remain in the portfolio. Example: researcher requests legitimate access by a chosen date and brings the written response to supervision. If access remains refused, discuss a feasible alternative or revise the question and evidence plan. The personal Topic Builder separately requires three dated actions and three supervisor questions."
                 }
               ],
               "completion": {
@@ -3816,30 +4069,67 @@
             "intro": "",
             "fields": [
               {
-                "key": "record_three_dated_actions_and_three_supervisor_",
-                "label": "Record three dated actions and three supervisor questions. Review your export and note its version, date and mode. Complete the Unit 8 check, then check the course completion record. After supervision, use the feedback log to preserve decisions and revisions.",
-                "kind": "records",
-                "help": "Three dated next actions For each record: Specific action; Person responsible; Target date; Evidence or outcome to bring back."
+                "key": "actions",
+                "label": "Your next actions",
+                "kind": "group",
+                "entryLabel": "Action",
+                "count": 3,
+                "help": "Each action needs someone responsible and a date, or it is a wish rather than a plan.",
+                "fields": [
+                  {
+                    "key": "a0",
+                    "label": "Specific action",
+                    "kind": "short"
+                  },
+                  {
+                    "key": "a1",
+                    "label": "Person responsible",
+                    "kind": "short"
+                  },
+                  {
+                    "key": "a2",
+                    "label": "Target date",
+                    "kind": "date"
+                  },
+                  {
+                    "key": "a3",
+                    "label": "Evidence or outcome",
+                    "kind": "long"
+                  }
+                ]
               },
               {
-                "key": "three_supervisor_questions",
-                "label": "Three supervisor questions",
-                "kind": "records",
-                "help": "For each record: Specific question; Evidence to bring; Why this question needs attention."
+                "key": "questions",
+                "label": "Questions for your supervisor",
+                "kind": "group",
+                "entryLabel": "Question",
+                "count": 3,
+                "fields": [
+                  {
+                    "key": "q0",
+                    "label": "Specific question",
+                    "kind": "long"
+                  },
+                  {
+                    "key": "q1",
+                    "label": "Evidence to bring",
+                    "kind": "long"
+                  },
+                  {
+                    "key": "q2",
+                    "label": "Why it matters",
+                    "kind": "long"
+                  }
+                ]
               },
               {
-                "key": "most_important_unresolved_issue_for_discussion",
-                "label": "Most important unresolved issue for discussion",
+                "key": "other0",
+                "label": "Most important unresolved issue",
                 "kind": "long"
               },
               {
-                "key": "final_learning_reflection",
+                "key": "other1",
                 "label": "Final learning reflection",
-                "kind": "long"
-              },
-              {
-                "key": "reviewed_export_record",
-                "label": "Reviewed export record",
                 "kind": "long"
               }
             ],

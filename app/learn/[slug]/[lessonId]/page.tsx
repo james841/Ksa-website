@@ -6,8 +6,11 @@ import { IdleGuard } from "@/components/auth/idle-guard";
 import { getCourseEvaluation, getCourseForLearner, getLessonContent } from "@/lib/data/learning";
 import { markdownToHtml } from "@/lib/email";
 import { toEmbedUrl, moduleLabel } from "@/lib/utils";
+import { unansweredCount } from "@/lib/workbook/fields";
+import { intakeDone } from "@/lib/data/intake";
 import { Logo } from "@/components/layout/logo";
 import { LessonCompleteButton } from "@/components/courses/lesson-complete";
+import { UnitRecap } from "@/components/courses/unit-recap";
 import { LessonVideo } from "@/components/courses/lesson-video";
 import { PracticeBox } from "@/components/courses/practice-box";
 import { CourseContents } from "@/components/courses/course-contents";
@@ -86,6 +89,17 @@ async function Lesson({ params, searchParams }: Pick<PageProps<"/learn/[slug]/[l
   const inFinalUnit = unitIndex >= 0 && unitIndex === data.modules.length - 1;
 
   /*
+   * The unit recap, shown at the foot of the unit's last lesson. It is the
+   * closing beat of the unit, so it only belongs on the lesson that closes it.
+   */
+  const unit = unitIndex >= 0 ? data.modules[unitIndex] : null;
+  const unitLessons = unit?.lessons ?? [];
+  const lastOfUnit = unitLessons.at(-1)?.id === lessonId;
+  const recapEmbed = toEmbedUrl(unit?.recapVideoUrl);
+  const showRecap = lastOfUnit && (recapEmbed || unit?.recapNote);
+  const unitDone = unitLessons.length > 0 && unitLessons.every((l) => data.completed.has(l.id));
+
+  /*
    * The evaluation belongs at the very end: the last lesson of the course,
    * once every lesson is behind them. Asking what someone thought of a course
    * they are halfway through is asking the wrong question.
@@ -93,8 +107,20 @@ async function Lesson({ params, searchParams }: Pick<PageProps<"/learn/[slug]/[l
   const lastLesson = data.ordered.at(-1)?.id === lessonId;
   const finished = lastLesson && data.completed.has(lessonId);
   const evaluation = user && finished && lastLesson ? await getCourseEvaluation(user.id, data.course.id) : null;
+  /*
+   * The course does not open until the start-of-course questions are answered.
+   * Checked on the page rather than only on the link into it, so there is no
+   * way round it by typing a lesson address.
+   *
+   * A free preview is left alone: somebody deciding whether to enrol has not
+   * agreed to answer anything yet.
+   */
+  if (data.enrollment && !(await intakeDone(user!.id, data.course.id))) {
+    redirect(`/learn/${slug}/start`);
+  }
+
   // How much of this lesson's workbook is still empty, for the Next button.
-  const workbookLeft = (lesson.workbook?.fields ?? []).filter((f) => !(answer?.fields?.[f.key] ?? "").trim()).length;
+  const workbookLeft = unansweredCount(lesson.workbook, answer?.fields ?? {});
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -149,6 +175,16 @@ async function Lesson({ params, searchParams }: Pick<PageProps<"/learn/[slug]/[l
               done: data.completed.has(l.id),
               locked: data.locked.has(l.id),
             })),
+            /*
+             * The recap is reached through the lesson it sits under, so it is
+             * listed only when that lesson is open to this learner and the
+             * unit actually has a recap to play.
+             */
+            recap: (() => {
+              const last = mod.lessons.at(-1);
+              if (!last || (!mod.recapVideoUrl && !mod.recapNote)) return null;
+              return { lessonId: last.id, open: canOpen(last) && !data.locked.has(last.id) };
+            })(),
           }))}
         />
 
@@ -216,25 +252,27 @@ async function Lesson({ params, searchParams }: Pick<PageProps<"/learn/[slug]/[l
               </div>
             ) : null}
 
-            {/* The example sits between the reading and the question: read the
-                idea, see it done, then try it. The written description lives
-                here too rather than higher up the page, because it describes
-                this video, and on a slow connection it replaces it. */}
+            {/* The video sits between the reading and the question: read the
+                idea, see it done, then try it.
+
+                The written description no longer runs above the player. The
+                client asked for the panel to be the video and nothing else, so
+                the note is kept for the case it was really written for: a
+                lesson with no video, where it IS the lesson. */}
             {embed || lesson.videoNote ? (
               <div className="mt-5 overflow-hidden rounded-3xl bg-white ring-1 ring-line">
                 <h2 className="border-b border-line px-6 py-4 font-display text-lg text-reading sm:px-8">
-                  {embed ? "Watch the example" : "The example, in words"}
+                  {embed ? "Learning video" : "The lesson, in words"}
                 </h2>
-                <div className="p-6 sm:p-8">
-                  {lesson.videoNote ? (
+                {embed ? (
+                  <div className="aspect-video bg-coal">
+                    <LessonVideo key={lesson.id} embed={embed} title={lesson.title} hasLightOption={audio.length > 0 || words > 80} />
+                  </div>
+                ) : (
+                  <div className="p-6 sm:p-8">
                     <p className="leading-relaxed text-reading">{lesson.videoNote}</p>
-                  ) : null}
-                  {embed ? (
-                    <div className={`aspect-video overflow-hidden rounded-xl bg-coal ${lesson.videoNote ? "mt-5" : ""}`}>
-                      <LessonVideo key={lesson.id} embed={embed} title={lesson.title} minutes={meta.durationMinutes ?? null} hasLightOption={audio.length > 0 || words > 80} />
-                    </div>
-                  ) : null}
-                </div>
+                  </div>
+                )}
               </div>
             ) : null}
 
@@ -283,6 +321,19 @@ async function Lesson({ params, searchParams }: Pick<PageProps<"/learn/[slug]/[l
                 </h2>
                 <div className="prose-ksa prose-sm mt-3" dangerouslySetInnerHTML={{ __html: markdownToHtml(lesson.review) }} />
               </section>
+            ) : null}
+
+            {/* The recap closes the unit, so it comes after the lesson's own
+                review and before the button that leaves the unit. */}
+            {showRecap && unitLabel ? (
+              <UnitRecap
+                label={unitLabel.label}
+                title={unitLabel.title}
+                embed={recapEmbed}
+                note={unit?.recapNote ?? null}
+                lessons={unitLessons.map((l) => l.title)}
+                done={unitDone}
+              />
             ) : null}
 
             {files.length && data.hasAccess ? (

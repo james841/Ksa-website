@@ -1,7 +1,9 @@
 import "server-only";
+import { entryCount, entryTitle, groupFields, subKey } from "@/lib/workbook/fields";
 import { and, asc, eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
-import { portfolioFeeCents, portfolioFeeEnabled } from "@/lib/payments/payfast";
+import { paymentsEnabled } from "@/lib/payments/payfast";
+import { portfolioIsPaid, portfolioPrice } from "@/lib/payments/portfolio-price";
 
 /*
  * Gathers one learner's workbook and turns it into the document they download.
@@ -28,7 +30,18 @@ import { portfolioFeeCents, portfolioFeeEnabled } from "@/lib/payments/payfast";
  * is decided here rather than in the page, so the download route and the page
  * cannot disagree, and so locked writing is never sent to the browser at all.
  */
-export type WorkbookEntry = { label: string; help?: string; value: string };
+export type WorkbookEntry = {
+  label: string;
+  help?: string;
+  value: string;
+  /**
+   * A field whose boxes repeat -- a search log, the portfolio audit, the
+   * departure brief -- arrives as its entries rather than one value, so the
+   * document can set each entry out as its own block instead of running them
+   * together into a paragraph.
+   */
+  entries?: { title: string; boxes: { label: string; value: string }[] }[];
+};
 
 /** One clinic case the learner worked through, with their own writing on it. */
 export type WorkbookClinicCase = {
@@ -70,8 +83,10 @@ export type WorkbookDoc = {
   lessons: WorkbookLesson[];
   /** Which slice this is, for the filename and the heading. */
   scope: string;
-  /** The whole portfolio is readable and downloadable. */
+  /** The whole portfolio is readable and downloadable: it has been paid for. */
   unlocked: boolean;
+  /** They have worked through to the last unit. Says nothing about access. */
+  reachedEnd: boolean;
   /** The unit shown in full while the rest is locked, as "Unit 3", and its title. */
   previewUnit: string | null;
   previewUnitTitle: string;
@@ -89,6 +104,11 @@ export type WorkbookDoc = {
   feeCents: number;
   /** The fee has been paid, or there is none to pay. */
   feePaid: boolean;
+  /** What the learner is quoted, and in what currency. */
+  quotedCents: number;
+  quotedCurrency: string;
+  /** True when the quote is converted to rand to be charged. */
+  priceConverted: boolean;
   /** Reached the last unit and settled the fee: the file can be downloaded. */
   downloadable: boolean;
 };
@@ -131,11 +151,17 @@ export async function buildWorkbook(opts: {
   if (!wanted.length) return null;
 
   /*
-   * Reading the finished portfolio is earned by reaching the last unit.
-   * Downloading it is paid for, when a fee is set. They are deliberately
-   * separate: a learner can always see their own writing.
+   * What this learner pays, which depends on where they said they live. The
+   * country comes from their own profile answer; nobody's location is guessed
+   * from an address or an email.
    */
-  const feeCents = portfolioFeeEnabled() ? portfolioFeeCents() : 0;
+  const [profile] = await db
+    .select({ answers: schema.learnerProfiles.answers })
+    .from(schema.learnerProfiles)
+    .where(eq(schema.learnerProfiles.userId, opts.userId))
+    .limit(1);
+  const price = portfolioPrice(profile?.answers?.country);
+  const feeCents = paymentsEnabled() && portfolioIsPaid() ? price.chargeCents : 0;
   const settled = feeCents
     ? await db
         .select({ id: schema.payments.id })
@@ -186,7 +212,17 @@ export async function buildWorkbook(opts: {
   const before = finalModule ? allOrdered.filter((l) => l.moduleId !== finalModule.id) : allOrdered;
   const outstanding = before.filter((l) => !completed.has(l.id));
   const startedFinal = finalModule ? allOrdered.some((l) => l.moduleId === finalModule.id && (completed.has(l.id) || hasWork(l.id))) : false;
-  const unlocked = outstanding.length === 0 || startedFinal;
+  /*
+   * Payment is what opens the consolidated portfolio now, not progress.
+   *
+   * The client's access model gives every learner their own lesson records and
+   * an overview of the whole thing for nothing, and keeps the portfolio pulled
+   * together, and its export, for those who pay. Reaching the last unit no
+   * longer unlocks anything by itself, so the two values below are kept only
+   * for what they still say truthfully: how far through the course they are.
+   */
+  const reachedEnd = outstanding.length === 0 || startedFinal;
+  const unlocked = feePaid;
 
   /*
    * The sneak peek: the furthest unit the learner has actually worked in, so
@@ -203,11 +239,30 @@ export async function buildWorkbook(opts: {
 
   const built = ordered.map((l): WorkbookLesson => {
     const stored = byLesson.get(l.id)?.fields ?? {};
-    const all = (l.workbook?.fields ?? []).map((f) => ({
-      label: f.label,
-      ...(f.help ? { help: f.help } : {}),
-      value: stored[f.key] ?? "",
-    }));
+    const all = (l.workbook?.fields ?? []).map((f): WorkbookEntry => {
+      if (f.kind !== "group") {
+        return { label: f.label, ...(f.help ? { help: f.help } : {}), value: stored[f.key] ?? "" };
+      }
+      /*
+       * Only entries the learner actually wrote in are carried. A fourteen-row
+       * audit with two rows done belongs in the portfolio as two rows, not as
+       * twelve empty headings.
+       */
+      const subs = groupFields(f);
+      const entries = Array.from({ length: entryCount(f, stored) }, (_, i) => ({
+        title: entryTitle(f, i),
+        boxes: subs
+          .map((sf) => ({ label: sf.label, value: (stored[subKey(f.key, i, sf.key)] ?? "").trim() }))
+          .filter((b) => b.value),
+      })).filter((e) => e.boxes.length);
+      return {
+        label: f.label,
+        ...(f.help ? { help: f.help } : {}),
+        // Kept non-empty when anything was written, so the counts below read true.
+        value: entries.length ? " " : "",
+        entries,
+      };
+    });
     const filled = all.filter((f) => f.value.trim()).length;
     written += filled;
     total += all.length;
@@ -250,7 +305,9 @@ export async function buildWorkbook(opts: {
     const extraHere = practice.length + clinic.reduce((n, c) => n + c.entries.length, 0);
     extra += extraHere;
 
-    const locked = !unlocked && l.moduleId !== previewModuleId;
+    // Until it is paid for, every lesson is overview-only: headings and counts
+    // leave the server, the writing itself does not.
+    const locked = !unlocked;
     return {
       code: l.code,
       title: l.title,
@@ -276,6 +333,7 @@ export async function buildWorkbook(opts: {
     scope,
     lessons: built,
     unlocked,
+    reachedEnd,
     previewUnit: unlocked || !previewModule ? null : `Unit ${previewIndex + 1}`,
     previewUnitTitle: previewModule?.title ?? "",
     // "Unit 8" is what a learner recognises; the title alone reads as a phrase
@@ -288,6 +346,10 @@ export async function buildWorkbook(opts: {
     extra,
     feeCents,
     feePaid,
+    /** What the learner is quoted, which may not be the currency charged. */
+    quotedCents: price.quotedCents,
+    quotedCurrency: price.quotedCurrency,
+    priceConverted: price.converted,
     downloadable: unlocked && feePaid,
   };
 }

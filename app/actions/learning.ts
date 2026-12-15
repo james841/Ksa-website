@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { updateTag } from "next/cache";
 import { and, eq, sql } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
+import { isWorkbookKey, unansweredCount } from "@/lib/workbook/fields";
 import { rateLimit } from "@/lib/rate-limit";
 import { createSession, destroySession, getCurrentUser, requireUser } from "@/lib/auth/session";
 import { hashPassword, verifyPassword } from "@/lib/auth/password";
@@ -98,14 +99,13 @@ export async function enrollInCourse(slug: string) {
       link: `/admin/courses/${c.id}`,
       linkLabel: "Open the course",
     });
-  const [first] = await db
-    .select({ id: schema.lessons.id })
-    .from(schema.lessons)
-    .innerJoin(schema.courseModules, eq(schema.courseModules.id, schema.lessons.moduleId))
-    .where(and(eq(schema.lessons.courseId, c.id), eq(schema.lessons.published, true)))
-    .orderBy(schema.courseModules.position, schema.lessons.position)
-    .limit(1);
-  redirect(first ? `/learn/${slug}/${first.id}` : `/dashboard/courses`);
+  /*
+   * Straight to the start-of-course questions rather than to lesson one. The
+   * page sends them on to the first lesson the moment the required answers
+   * are in, and past itself entirely for a learner who answered them on an
+   * earlier course, so nobody meets it twice.
+   */
+  redirect(`/learn/${slug}/start`);
 }
 
 export async function notifyMeAboutCourse(slug: string): Promise<ActionState> {
@@ -154,16 +154,17 @@ export async function setLessonComplete(lessonId: string, complete: boolean) {
    * action is reached.
    */
   if (complete) {
-    const keys = (lesson.workbook?.fields ?? []).map((f) => f.key);
-    if (keys.length) {
+    const of = (lesson.workbook?.fields ?? []).length;
+    if (of) {
       const [saved] = await db
         .select({ fields: schema.lessonAnswers.fields })
         .from(schema.lessonAnswers)
         .where(and(eq(schema.lessonAnswers.userId, user.id), eq(schema.lessonAnswers.lessonId, lessonId)))
         .limit(1);
-      const written = saved?.fields ?? {};
-      const missing = keys.filter((k) => !(written[k] ?? "").trim()).length;
-      if (missing) return { ok: false as const, reason: "workbook" as const, missing, of: keys.length };
+      // A group counts once, not once per box, or a fourteen-row audit would
+      // read as fourteen things outstanding.
+      const missing = unansweredCount(lesson.workbook, saved?.fields ?? {});
+      if (missing) return { ok: false as const, reason: "workbook" as const, missing, of };
     }
   }
 
@@ -368,17 +369,56 @@ export async function saveLessonWorkbook(_prev: ActionState | null, fd: FormData
   const changed = fd.get("changed");
   const only = changed === null ? null : new Set(String(changed).split(",").filter(Boolean));
 
+  /*
+   * The boxes come back as wb_<key>, where the key is the field's own for a
+   * plain box and field.entry.box inside a group. How many entries a group
+   * holds is up to the learner, so the posted keys are checked against the
+   * shape the lesson declares rather than against a list made in advance.
+   */
   const patch: Record<string, string> = {};
-  for (const f of lesson.workbook?.fields ?? []) {
-    if (only && !only.has(f.key)) continue;
-    patch[f.key] = String(fd.get(`wb_${f.key}`) ?? "").slice(0, 8000);
+  for (const [name, value] of fd.entries()) {
+    if (typeof value !== "string" || !name.startsWith("wb_")) continue;
+    const key = name.slice(3);
+    if (only && !only.has(key)) continue;
+    if (!isWorkbookKey(lesson.workbook, key)) continue;
+    patch[key] = value.slice(0, 8000);
   }
 
   if (Object.keys(patch).length) {
     await mergeLessonFields({ userId: user.id, lessonId, courseId: lesson.courseId, patch });
+    await recordWorkbookRevision({ userId: user.id, lessonId, courseId: lesson.courseId, patch });
   }
 
   return { ok: true, message: "Saved." };
+}
+
+/**
+ * Keeps the save itself, not just its result.
+ *
+ * The workbook record holds what a learner's answers are now. This holds what
+ * they were: one row per save, with only the boxes that save changed. A
+ * learner who writes over an answer and wants the earlier one back can have
+ * it, and nothing anyone writes is ever actually gone.
+ *
+ * It is written after the record itself and never in its place, so a failure
+ * here costs the history, not the work.
+ */
+async function recordWorkbookRevision(opts: {
+  userId: string;
+  lessonId: string;
+  courseId: string;
+  patch: Record<string, string>;
+}) {
+  try {
+    await db.insert(schema.workbookRevisions).values({
+      userId: opts.userId,
+      lessonId: opts.lessonId,
+      courseId: opts.courseId,
+      values: opts.patch,
+    });
+  } catch {
+    // History is worth having, not worth failing a save over.
+  }
 }
 
 /**

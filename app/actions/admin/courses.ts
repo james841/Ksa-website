@@ -121,7 +121,17 @@ export async function updateModule(_p: ActionState, fd: FormData): Promise<Actio
   const id = str(fd, "id");
   const title = str(fd, "title");
   if (title.length < 2) return { ok: false, message: "Give the module a title." };
-  const [row] = await db.update(schema.courseModules).set({ title, summary: optional(fd, "summary") }).where(eq(schema.courseModules.id, id)).returning();
+  const [row] = await db
+    .update(schema.courseModules)
+    .set({
+      title,
+      summary: optional(fd, "summary"),
+      // The unit recap video and what it covers in words.
+      recapVideoUrl: optional(fd, "recapVideoUrl"),
+      recapNote: optional(fd, "recapNote"),
+    })
+    .where(eq(schema.courseModules.id, id))
+    .returning();
   if (row) await bustCourse(row.courseId);
   refresh();
   return { ok: true, message: "Saved." };

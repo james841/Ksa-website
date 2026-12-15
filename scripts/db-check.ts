@@ -10,6 +10,7 @@ const expected = [
   "webinars", "webinar_registrations", "courses", "course_modules", "lessons", "lesson_resources", "enrollments",
   "lesson_progress", "course_interest", "email_campaigns", "campaign_recipients", "site_settings", "faqs", "board_members",
   "home_slides", "audit_logs", "staff_invites", "payments", "page_views", "lesson_answers", "course_evaluations",
+  "workbook_revisions", "learner_profiles", "course_baselines", "confidence_responses",
 ];
 
 /**
@@ -34,6 +35,10 @@ const expectedColumns: Array<[string, string]> = [
   // Added for the portfolio download fee. Without it every page that reads a
   // payment fails, because select() with no column list asks for every column.
   ["payments", "purpose"],
+  // The unit recap video. Every page that lists units reads the whole row, so
+  // without these the course and the admin both fall over.
+  ["course_modules", "recap_video_url"],
+  ["course_modules", "recap_note"],
 ];
 
 async function main() {

@@ -556,7 +556,7 @@
   "U02L02": {
     "title": "Build a problem tree",
     "intro": "For each of the five items, select one location: trunk (central problem), roots (possible causes), or branches (possible consequences). Then identify evidence needed to test the proposed relationships.",
-    "stageWord": "Item",
+    "stageWord": "Step",
     "correctHeading": "Sound placement",
     "otherHeading": "Reconsider this placement",
     "strongerHeading": "Where it belongs",
@@ -678,6 +678,21 @@
           }
         ],
         "explanation": "All proposed relationships remain unverified unless evidence is supplied."
+      },
+      {
+        "label": "Evidence",
+        "scenarioLabel": "The situation",
+        "scenario": "Participation in academic support appears low at a fictional university. Timetable clashes, stigma, missed learning opportunities and reduced confidence have also been noticed. Their relationships have not been verified.",
+        "question": "Name a cause and a consequence, and say what would test them.",
+        "options": [],
+        "write": [
+          {
+            "key": "at_least",
+            "label": "Name at least one possible cause and one possible consequence. Explain what evidence would help test each relationship.",
+            "rows": 4
+          }
+        ],
+        "model": "Investigate whether timetable conflicts exist and whether students perceive them as barriers."
       }
     ],
     "completion": {
@@ -999,7 +1014,7 @@
   "U03L02": {
     "title": "Does a new setting make a topic original?",
     "intro": "Choose what must be justified. Then propose a hypothetical material difference between the institutions and explain how you would check it.",
-    "stageWord": "Decision",
+    "stageWord": "Step",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The stronger decision",
@@ -1027,6 +1042,26 @@
             "correct": true
           }
         ]
+      },
+      {
+        "label": "Verify it",
+        "scenarioLabel": "The situation",
+        "scenario": "A learner copies a published topic but changes the university name and claims originality.",
+        "question": "Propose the difference, and how you would check it.",
+        "options": [],
+        "write": [
+          {
+            "key": "difference_support",
+            "label": "Describe one difference in support provision or student circumstances that could matter.",
+            "rows": 3
+          },
+          {
+            "key": "verify_difference",
+            "label": "Explain how you would verify that difference and check whether scholarship already addresses it.",
+            "rows": 3
+          }
+        ],
+        "model": "Differences in support delivery or student circumstances may matter, but must be evidenced and checked against literature."
       }
     ],
     "completion": {
@@ -1053,7 +1088,7 @@
   "U03L03": {
     "title": "Which question would you take forward?",
     "intro": "Read all three questions. Select the one that best matches Amara’s focus without assuming a cause. Explain your choice.",
-    "stageWord": "Decision",
+    "stageWord": "Step",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The stronger question",
@@ -1081,6 +1116,21 @@
             "feedback": "This embeds a judgement and assumes refusal. Both would have to be established before the question could be asked."
           }
         ]
+      },
+      {
+        "label": "Explain",
+        "scenarioLabel": "The situation",
+        "scenario": "Amara wants to understand barriers to first-year students’ participation in academic support at one university.",
+        "question": "Explain your choice.",
+        "options": [],
+        "write": [
+          {
+            "key": "chosen_question",
+            "label": "Explain how your chosen question defines the population, focus and setting, and avoids a predetermined answer.",
+            "rows": 3
+          }
+        ],
+        "model": "B identifies population, phenomenon, decision stage and setting without prescribing a particular barrier."
       }
     ],
     "completion": {
@@ -1107,7 +1157,7 @@
   "U04L01": {
     "title": "Which search could someone else repeat?",
     "intro": "Select the log that another researcher could use to repeat the search. Then explain the limitation of searching only for an exact article title.",
-    "stageWord": "Decision",
+    "stageWord": "Step",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The reproducible log",
@@ -1131,6 +1181,21 @@
             "feedback": "This lacks the information needed to repeat the process."
           }
         ]
+      },
+      {
+        "label": "Search terms",
+        "scenarioLabel": "The situation",
+        "scenario": "Two learners describe how they searched for research on academic-support participation.",
+        "question": "Why searching the exact title is not enough.",
+        "options": [],
+        "write": [
+          {
+            "key": "relevant_studies",
+            "label": "Explain why relevant studies may use different terms; give one alternative search term or phrase.",
+            "rows": 3
+          }
+        ],
+        "model": "Example query: (first-year students OR freshmen) AND (academic support OR tutoring) AND (barriers OR participation). Example only; do not mark as executed."
       }
     ],
     "completion": {
@@ -1273,6 +1338,32 @@
           }
         ],
         "explanation": "An example of a defensible pair: F03 examines first-year attenders at University A after participation, which excludes non-attenders. F04 examines first-year non-attenders before attendance, but at University C under a different support arrangement. Together they support a bounded local decision-stage uncertainty. Other pairs can be defended."
+      },
+      {
+        "label": "Your reasoning",
+        "scenarioLabel": "The situation",
+        "scenario": "Amara wants to understand the perceived barriers of first-year non-attenders at University A when deciding whether to participate in academic support. The six cards below are fictional learning materials, not publications. Do not cite them in a real bibliography.",
+        "question": "Write up your two cards and the limit of your conclusion.",
+        "options": [],
+        "write": [
+          {
+            "key": "first_selected",
+            "label": "Explain how your first selected card supports your claim.",
+            "rows": 3
+          },
+          {
+            "key": "second_selected",
+            "label": "Explain how your second selected card supports your claim.",
+            "rows": 3
+          },
+          {
+            "key": "limitation_conclusion",
+            "label": "Identify one limitation of your conclusion and explain why it matters.",
+            "rows": 3
+          }
+        ],
+        "hint": "Name the two cards you picked. Other defensible pairs are acceptable.",
+        "model": "Example: F03 examines first-year attenders at University A after participation, excluding non-attenders. F04 examines first-year non-attenders before attendance, but at University C under a different support arrangement. Together they support a bounded local decision-stage uncertainty. Limitation: six fictional cards cannot establish the state of real literature. Other defensible pairs are acceptable. Compare each selected card’s finding and boundary with your explanation."
       }
     ],
     "completion": {
@@ -1299,7 +1390,7 @@
   "U04L03": {
     "title": "Put your gap on trial",
     "intro": "Choose the potentially defensible starting argument, not a proven gap. Explain what must still be verified.",
-    "stageWord": "Decision",
+    "stageWord": "Step",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The defensible claim",
@@ -1328,6 +1419,21 @@
           }
         ],
         "explanation": "Verify the material difference, its relevance to participation, and whether existing studies already address the question."
+      },
+      {
+        "label": "Checks",
+        "scenarioLabel": "The situation",
+        "scenario": "Three learners justify a research gap: A — my university has a different name; B — earlier studies concern a materially different support system; C — the article is five years old, so it is invalid.",
+        "question": "What must still be verified.",
+        "options": [],
+        "write": [
+          {
+            "key": "check_contextual",
+            "label": "Explain how you would check the contextual difference, its relevance and existing scholarship.",
+            "rows": 3
+          }
+        ],
+        "model": "Verify material differences, relevance to participation and whether existing studies already address the question."
       }
     ],
     "completion": {
@@ -1354,7 +1460,7 @@
   "U05L01": {
     "title": "The gap is already addressed. Now what?",
     "intro": "Choose the most defensible next action. Identify the parts of her proposed study that she should review and why.",
-    "stageWord": "Decision",
+    "stageWord": "Step",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The stronger decision",
@@ -1383,6 +1489,21 @@
           }
         ],
         "explanation": "If no worthwhile uncertainty remains, reconsider the topic."
+      },
+      {
+        "label": "Affected parts",
+        "scenarioLabel": "The situation",
+        "scenario": "Amara finds a relevant source that already addresses her preferred research gap.",
+        "question": "Name what she has to review, and why.",
+        "options": [],
+        "write": [
+          {
+            "key": "affected_fields",
+            "label": "Name the affected fields (gap, problem, question, title or evidence plan) and explain what should change if the gap is no longer defensible.",
+            "rows": 4
+          }
+        ],
+        "model": "Revise gap and inspect problem, question, title and evidence plan for consequences. If no worthwhile uncertainty remains, reconsider topic."
       }
     ],
     "completion": {
@@ -1409,7 +1530,7 @@
   "U05L02": {
     "title": "Which title continues the same inquiry?",
     "intro": "Choose the title that retains this inquiry while clarifying its scope. Identify its boundaries. Then explain what a study of causal impact on achievement would require.",
-    "stageWord": "Decision",
+    "stageWord": "Step",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The focused continuation",
@@ -1438,6 +1559,26 @@
           }
         ],
         "explanation": "A causal claim needs achievement outcomes, exposure to support, a credible causal identification strategy and attention to confounding. Perceptions alone cannot establish impact."
+      },
+      {
+        "label": "Boundaries",
+        "scenarioLabel": "The situation",
+        "scenario": "Amara’s inquiry concerns first-year students’ perceived barriers to participating in academic support. Three possible titles are shown.",
+        "question": "Name the boundaries, and what a causal study would need.",
+        "options": [],
+        "write": [
+          {
+            "key": "population_phenomenon",
+            "label": "Identify the population, phenomenon and setting in the selected title.",
+            "rows": 3
+          },
+          {
+            "key": "outcome_data",
+            "label": "Describe the outcome data and design needed to support a causal claim in option C.",
+            "rows": 3
+          }
+        ],
+        "model": "C requires achievement outcomes, exposure to support, a credible causal identification strategy and attention to confounding; perceptions alone cannot establish impact."
       }
     ],
     "completion": {
@@ -1529,7 +1670,7 @@
   "U06L01": {
     "title": "Five sources. Is the gap verified?",
     "intro": "Decide whether the number alone establishes the gap. Explain what checks are missing, how both small and extensive literatures may support inquiry, and what to do next.",
-    "stageWord": "Appraisal",
+    "stageWord": "Step",
     "correctHeading": "Sound appraisal",
     "otherHeading": "Look again",
     "strongerHeading": "The more accurate answer",
@@ -1554,6 +1695,36 @@
           }
         ],
         "explanation": "Emerging literature may leave foundational questions. Extensive literature may leave contradictions, untested assumptions or contextual limits."
+      },
+      {
+        "label": "Your checks",
+        "scenarioLabel": "The situation",
+        "scenario": "A learner collects five sources and declares the research gap verified.",
+        "question": "What is missing, and what you would do next.",
+        "options": [],
+        "write": [
+          {
+            "key": "checks_search",
+            "label": "Describe checks of search coverage, relevance, quality and synthesis.",
+            "rows": 3
+          },
+          {
+            "key": "emerging_literature",
+            "label": "Explain how an emerging literature may leave worthwhile questions.",
+            "rows": 3
+          },
+          {
+            "key": "extensive_literature",
+            "label": "Explain how an extensive literature may still leave worthwhile questions.",
+            "rows": 3
+          },
+          {
+            "key": "next_search",
+            "label": "Specify one next search or verification action.",
+            "rows": 3
+          }
+        ],
+        "model": "Emerging literature may leave foundational questions; extensive literature may leave contradictions, untested assumptions or contextual limits. Check whether the proposed question is already answered."
       }
     ],
     "completion": {
@@ -1580,7 +1751,7 @@
   "U06L02": {
     "title": "Access has been refused",
     "intro": "Select a defensible action. Propose an authorised alternative or explain how the question could be revised. State the current access status.",
-    "stageWord": "Decision",
+    "stageWord": "Step",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The defensible action",
@@ -1609,6 +1780,21 @@
           }
         ],
         "explanation": "Seek authorised anonymised records if they suit the question. Otherwise revise the question to fit evidence you can legitimately access."
+      },
+      {
+        "label": "Alternative",
+        "scenarioLabel": "The situation",
+        "scenario": "An organisation refuses access to records essential to the research question. The researcher is an employee of that organisation.",
+        "question": "Propose the alternative, and state where access stands.",
+        "options": [],
+        "write": [
+          {
+            "key": "legitimate_alternative",
+            "label": "Describe a legitimate alternative, or a revised question, and state whether permission is confirmed, pending or refused.",
+            "rows": 4
+          }
+        ],
+        "model": "Seek authorised anonymised records if suitable; otherwise revise the question to fit legitimately accessible evidence."
       }
     ],
     "completion": {
@@ -1635,7 +1821,7 @@
   "U06L03": {
     "title": "A high score and two blockers",
     "intro": "Decide whether the topic can proceed unchanged. Address each blocker separately.",
-    "stageWord": "Decision",
+    "stageWord": "Step",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The sound decision",
@@ -1660,6 +1846,26 @@
           }
         ],
         "explanation": "Secure legitimate access or revise the evidence plan. Change the design to support causality, or narrow the claim to association or description, as justified."
+      },
+      {
+        "label": "Blockers",
+        "scenarioLabel": "The situation",
+        "scenario": "A topic receives 26/30 on a readiness checklist. Essential data access is refused and the proposed design cannot support the causal question.",
+        "question": "Address each blocker on its own.",
+        "options": [],
+        "write": [
+          {
+            "key": "must_happen",
+            "label": "Explain what must happen about refused access.",
+            "rows": 3
+          },
+          {
+            "key": "change_design",
+            "label": "Explain how to change the design or revise the causal question.",
+            "rows": 3
+          }
+        ],
+        "model": "Secure legitimate access or revise evidence plan; change design to support causality or narrow claim to association/description as justified."
       }
     ],
     "completion": {
@@ -1686,7 +1892,7 @@
   "U07L02": {
     "title": "“Too broad”",
     "intro": "Choose the most constructive response. Propose specific boundaries and draft a short message asking whether they address the concern.",
-    "stageWord": "Decision",
+    "stageWord": "Step",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The constructive response",
@@ -1715,6 +1921,31 @@
           }
         ],
         "explanation": "The concern may be about the population, the phenomenon, the setting, the comparisons or the evidence. For example: “I propose examining first-year students' perceived barriers to academic support at one selected university, excluding other year groups and non-academic support. Would these boundaries address your concern?”"
+      },
+      {
+        "label": "Your reply",
+        "scenarioLabel": "The situation",
+        "scenario": "A supervisor writes “Too broad” on a question covering all forms of student support across an entire country.",
+        "question": "Read the concern, set your boundaries, then write to your supervisor.",
+        "options": [],
+        "write": [
+          {
+            "key": "might_too",
+            "label": "What might “Too broad” mean in this scenario?",
+            "rows": 3
+          },
+          {
+            "key": "population_support",
+            "label": "Specify the population, support type and setting you would retain; explain what you would exclude.",
+            "rows": 3
+          },
+          {
+            "key": "draft_respectful",
+            "label": "Draft a respectful message proposing your boundaries and asking whether they address the concern.",
+            "rows": 4
+          }
+        ],
+        "model": "The concern may involve population, phenomenon, setting, comparisons or evidence. Example: I propose examining first-year students’ perceived barriers to academic support at one selected university, excluding other year groups and non-academic support. Would these boundaries address your concern? If not, which aspect should I narrow? Recheck the problem, gap, question and evidence plan."
       }
     ],
     "completion": {
@@ -1741,7 +1972,7 @@
   "U07L03": {
     "title": "Is the longer title the better one?",
     "intro": "Decide whether a longer title is necessarily better. Identify a meaningful improvement in B and a merely cosmetic change. Then practise a before-and-after revision using A or your own title.",
-    "stageWord": "Decision",
+    "stageWord": "Step",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The sound judgement",
@@ -1766,6 +1997,32 @@
           }
         ],
         "explanation": "Retaining a suitable title with a reason is legitimate. Do not invent a revision for its own sake."
+      },
+      {
+        "label": "Your revision",
+        "scenarioLabel": "The situation",
+        "scenario": "Compare A: “Academic support.” B: “First-year students’ perceived barriers to participation in academic support programmes at a selected public university.”",
+        "question": "One substantive change, one cosmetic one, then your own.",
+        "options": [],
+        "write": [
+          {
+            "key": "substantive_improvement",
+            "label": "Identify one substantive improvement in title B and explain why it matters.",
+            "rows": 3
+          },
+          {
+            "key": "cosmetic_wording",
+            "label": "Give one cosmetic wording change that leaves the inquiry unchanged.",
+            "rows": 3
+          },
+          {
+            "key": "title_own",
+            "label": "Using title A or your own topic, propose a purposeful revision or explain why retaining the current title is justified.",
+            "rows": 4
+          }
+        ],
+        "hint": "Retaining a suitable title with a reason is legitimate. Do not invent a revision.",
+        "model": "Model cosmetic change: replacing programmes with initiatives without changing scope. Meaningful change: narrowing to first-year students and participation barriers, if justified. A longer title can still have an unsupported gap or infeasible design. Retaining a suitable title with a reason is legitimate; do not invent a revision."
       }
     ],
     "completion": {
@@ -1792,7 +2049,7 @@
   "U08L01": {
     "title": "Complete, or supported by evidence?",
     "intro": "Decide whether the portfolio can be labelled personal evidence supported. State the honest evidence status and a practical next action.",
-    "stageWord": "Audit",
+    "stageWord": "Step",
     "correctHeading": "Sound audit",
     "otherHeading": "Look again",
     "strongerHeading": "The accurate answer",
@@ -1817,6 +2074,27 @@
           }
         ],
         "explanation": "Label a fictional-only portfolio as practice. Record the access limitation and the next action, and keep your own gap provisional. Never invent references."
+      },
+      {
+        "label": "Status",
+        "scenarioLabel": "The situation",
+        "scenario": "A learner has filled every portfolio section, but the gap relies only on fictional practice cards. The learner cannot currently access relevant real sources.",
+        "question": "State the evidence status, and the next action.",
+        "options": [],
+        "write": [
+          {
+            "key": "evidence_status",
+            "label": "State the evidence status and explain why completion does not change it.",
+            "rows": 3
+          },
+          {
+            "key": "learner_seek",
+            "label": "Identify how the learner could seek genuine sources and what must remain provisional.",
+            "rows": 3
+          }
+        ],
+        "hint": "Never invent references.",
+        "model": "Label the fictional-only portfolio Practice-only portfolio. Record the access limitation and next action, such as seeking library assistance or open-access scholarship. Keep the personal gap provisional; never invent references. Course completion, self-assessed readiness and academic approval are separate."
       }
     ],
     "completion": {
@@ -1843,7 +2121,7 @@
   "U08L02": {
     "title": "Explaining your inquiry",
     "intro": "Select the stronger explanation and explain what it adds. Then practise using Amara’s fictional example or your own inquiry; identify which you use in your response. Keep missing evidence provisional.",
-    "stageWord": "Decision",
+    "stageWord": "Step",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The stronger explanation",
@@ -1854,7 +2132,7 @@
       {
         "label": "Stronger explanation?",
         "scenarioLabel": "The situation",
-        "scenario": "Two learners explain their research topic to a supervisor. One asserts importance; the other explains the question, justification, evidence plan and unresolved issue.",
+        "scenario": "A: My topic is academic support. It is very important. B: I ask what barriers first-year non-attenders perceive when deciding whether to use academic support. Fictional teaching evidence suggests a local decision-stage uncertainty; I would investigate student accounts, subject to recruitment and access checks.",
         "question": "Stronger explanation?",
         "options": [
           {
@@ -1867,6 +2145,41 @@
             "feedback": "This asserts importance without showing why or how."
           }
         ]
+      },
+      {
+        "label": "Your brief",
+        "scenarioLabel": "The situation",
+        "scenario": "A: My topic is academic support. It is very important. B: I ask what barriers first-year non-attenders perceive when deciding whether to use academic support. Fictional teaching evidence suggests a local decision-stage uncertainty; I would investigate student accounts, subject to recruitment and access checks.",
+        "question": "Now give the explanation yourself.",
+        "options": [],
+        "write": [
+          {
+            "key": "b_adds",
+            "label": "Explain what B adds compared with A.",
+            "rows": 3
+          },
+          {
+            "key": "whether_use",
+            "label": "Identify whether you use Amara’s fictional case or your own inquiry; state the problem and central question.",
+            "rows": 3
+          },
+          {
+            "key": "provisional_gap",
+            "label": "Explain the provisional gap, supporting evidence and intended contribution.",
+            "rows": 3
+          },
+          {
+            "key": "initial_evidence",
+            "label": "Describe the initial evidence plan.",
+            "rows": 3
+          },
+          {
+            "key": "most_important",
+            "label": "Name the most important unresolved issue.",
+            "rows": 3
+          }
+        ],
+        "model": "B makes the inquiry, justification, evidence plan and limits visible. Fictional example: participation appears low despite reported academic difficulty. I want to understand first-year students’ perceived barriers. The fictional evidence leaves the local decision-stage question unresolved. I would investigate students’ accounts to clarify these barriers, while checking recruitment, access and institutional processes. This is not a verified literature gap or approved design."
       }
     ],
     "completion": {
@@ -1893,7 +2206,7 @@
   "U08L03": {
     "title": "What has actually been completed?",
     "intro": "Select the accurate completion message. Use the fictional scenario to explain your choice, plan a dated action and prepare a supervision question. Course completion does not grant research approval.",
-    "stageWord": "Decision",
+    "stageWord": "Step",
     "correctHeading": "Sound research judgement",
     "otherHeading": "Reconsider your reasoning",
     "strongerHeading": "The accurate message",
@@ -1922,6 +2235,31 @@
           }
         ],
         "explanation": "Course completion, self-assessed readiness and academic approval are three separate things."
+      },
+      {
+        "label": "Departure plan",
+        "scenarioLabel": "The situation",
+        "scenario": "A learner completes all course activities but still lacks essential data access.",
+        "question": "Explain, plan a dated action, and prepare your question.",
+        "options": [],
+        "write": [
+          {
+            "key": "selected_completion",
+            "label": "Explain why the selected completion message is accurate.",
+            "rows": 4
+          },
+          {
+            "key": "unresolved_access",
+            "label": "Identify the unresolved access issue and propose a legitimate next action, responsible person, target date and intended outcome.",
+            "rows": 4
+          },
+          {
+            "key": "question_discuss",
+            "label": "State one question to discuss with a supervisor and the evidence to bring.",
+            "rows": 3
+          }
+        ],
+        "model": "Course requirements completed; access issue and next action remain in the portfolio. Example: researcher requests legitimate access by a chosen date and brings the written response to supervision. If access remains refused, discuss a feasible alternative or revise the question and evidence plan. The personal Topic Builder separately requires three dated actions and three supervisor questions."
       }
     ],
     "completion": {

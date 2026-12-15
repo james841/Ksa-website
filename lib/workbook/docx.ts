@@ -87,6 +87,25 @@ function lessonBlock(l: WorkbookLesson) {
     for (const f of l.fields) {
       out.push(label(f.label));
       if (f.help) out.push(body(f.help, { color: GREY, italics: true }));
+      /*
+       * A field whose boxes repeat is written out entry by entry. Each one
+       * keeps its own heading, so a search log reads as a list of searches in
+       * the finished document rather than as one long paragraph.
+       */
+      if (f.entries) {
+        if (!f.entries.length) {
+          out.push(body("Nothing recorded here yet.", { color: GREY, italics: true }));
+          continue;
+        }
+        for (const e of f.entries) {
+          out.push(new Paragraph({ spacing: { before: 140, after: 40 }, children: [text(e.title, { bold: true, size: 21 })] }));
+          for (const b of e.boxes) {
+            out.push(label(b.label));
+            for (const line of b.value.split(/\n+/)) out.push(body(line));
+          }
+        }
+        continue;
+      }
       out.push(...response(f.value));
     }
   }

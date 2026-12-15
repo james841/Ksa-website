@@ -11,7 +11,7 @@ import { Badge, EmptyState, PageHeader, Panel, Table } from "@/components/admin/
 import { CourseForm } from "@/components/admin/course-form";
 import { SubmitButton } from "@/components/forms/fields";
 import { formatDate } from "@/lib/utils";
-import { Chart, ChevronDown, Edit, Eye, Lock, Play } from "@/components/ui/icons";
+import { Chart, ChevronDown, Edit, Eye, Lock, Play, Users } from "@/components/ui/icons";
 
 /*
  * Private page: it is rendered fresh for each signed-in person (the server checks the
@@ -95,7 +95,11 @@ export default async function EditCourse({ params, searchParams }: PageProps<"/a
         }
         actions={
           <div className="flex flex-wrap gap-2">
-            {/* What learners said once they had finished it. */}
+            {/* What learners said before they started it. */}
+            <Link href={`/admin/courses/${c.id}/learners`} className="btn btn-ghost btn-sm">
+              <Users size={16} /> Learner intake
+            </Link>
+            {/* And what they said once they had finished it. */}
             <Link href={`/admin/courses/${c.id}/evaluation`} className="btn btn-ghost btn-sm">
               <Chart size={16} /> Course feedback
             </Link>
@@ -145,13 +149,40 @@ export default async function EditCourse({ params, searchParams }: PageProps<"/a
                   </div>
                   <details className="group border-b border-line px-4 py-2 text-sm">
                     <summary className="flex cursor-pointer list-none items-center gap-1 text-xs font-semibold text-muted hover:text-ink">
-                      <Edit size={14} /> Rename module <ChevronDown size={14} className="transition-transform group-open:rotate-180" />
+                      <Edit size={14} /> Unit details and recap video <ChevronDown size={14} className="transition-transform group-open:rotate-180" />
                     </summary>
-                    <AdminForm action={updateModule} successTitle="Module saved" className="mt-3 grid gap-3 pb-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end sm:space-y-0">
+                    <AdminForm action={updateModule} successTitle="Unit saved" className="mt-3 grid gap-3 pb-2">
                       <input suppressHydrationWarning type="hidden" name="id" value={m.id} />
-                      <input suppressHydrationWarning name="title" defaultValue={m.title} required className="field" aria-label="Module title" />
-                      <input suppressHydrationWarning name="summary" defaultValue={m.summary ?? ""} placeholder="Short summary (optional)" className="field" aria-label="Module summary" />
-                      <SubmitButton variant="dark" className="btn-sm">
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        <input suppressHydrationWarning name="title" defaultValue={m.title} required className="field" aria-label="Unit title" />
+                        <input suppressHydrationWarning name="summary" defaultValue={m.summary ?? ""} placeholder="Short summary (optional)" className="field" aria-label="Unit summary" />
+                      </div>
+                      {/* One video covering the whole unit. The learner sees it
+                          after the unit's last lesson and can replay it from the
+                          contents list. */}
+                      <div className="rounded-xl bg-mist/60 p-3">
+                        <p className="flex items-center gap-1.5 text-xs font-semibold text-muted">
+                          <Play size={13} /> Unit recap video
+                        </p>
+                        <input
+                          suppressHydrationWarning
+                          name="recapVideoUrl"
+                          defaultValue={m.recapVideoUrl ?? ""}
+                          placeholder="YouTube, Vimeo or Bunny link for the whole unit"
+                          className="field mt-2"
+                          aria-label="Unit recap video link"
+                        />
+                        <textarea
+                          suppressHydrationWarning
+                          name="recapNote"
+                          defaultValue={m.recapNote ?? ""}
+                          rows={2}
+                          placeholder="What the recap covers, in words. Shown when there is no video yet, and to learners on a slow connection."
+                          className="field mt-2"
+                          aria-label="What the unit recap covers"
+                        />
+                      </div>
+                      <SubmitButton variant="dark" className="btn-sm justify-self-start">
                         Save
                       </SubmitButton>
                     </AdminForm>

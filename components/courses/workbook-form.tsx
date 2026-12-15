@@ -2,7 +2,8 @@
 
 import { type FormEvent, useActionState, useEffect, useRef, useState } from "react";
 import { saveLessonWorkbook } from "@/app/actions/learning";
-import type { LessonWorkbook } from "@/lib/db/schema";
+import type { LessonWorkbook, WorkbookField, WorkbookSubField } from "@/lib/db/schema";
+import { entryCount, entryTitle, groupFields, subKey } from "@/lib/workbook/fields";
 import type { ActionState } from "@/lib/validation";
 import { Check, Eye } from "@/components/ui/icons";
 
@@ -59,12 +60,12 @@ export function WorkbookForm({
   }, null);
   const formRef = useRef<HTMLFormElement>(null);
 
+  const touch = (key: string) => setTouched((t) => (t.includes(key) ? t : [...t, key]));
+
   /** Remember which box was typed in, so only that one is written. */
   const noteChange = (e: FormEvent<HTMLFormElement>) => {
     const name = (e.target as HTMLElement & { name?: string }).name ?? "";
-    if (!name.startsWith("wb_")) return;
-    const key = name.slice(3);
-    setTouched((t) => (t.includes(key) ? t : [...t, key]));
+    if (name.startsWith("wb_")) touch(name.slice(3));
   };
 
   /*
@@ -115,44 +116,48 @@ export function WorkbookForm({
         {/* Which boxes to write. Empty means this tab changed nothing. */}
         <input type="hidden" name="changed" value={touched.join(",")} />
 
-        {workbook.fields.map((f) => (
-          <div key={f.key}>
-            <label className="field-label text-reading" htmlFor={`wb_${f.key}`}>
-              {f.label}
-            </label>
-            {f.help ? <p className="mb-1.5 max-w-prose text-sm leading-relaxed text-muted">{f.help}</p> : null}
-            {f.kind === "choice" ? (
-              <select
-                suppressHydrationWarning
-                id={`wb_${f.key}`}
-                name={`wb_${f.key}`}
-                defaultValue={saved[f.key] ?? ""}
-                disabled={!canSave}
-                // A dropdown does not always fire "input", so listen for the change too.
-                onChange={() => setTouched((t) => (t.includes(f.key) ? t : [...t, f.key]))}
-                className="field disabled:bg-mist"
-              >
-                <option value="">Choose one…</option>
-                {(f.choices ?? []).map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <textarea
-                suppressHydrationWarning
-                id={`wb_${f.key}`}
-                name={`wb_${f.key}`}
-                rows={f.kind === "records" ? 7 : 3}
-                defaultValue={saved[f.key] ?? ""}
-                disabled={!canSave}
-                className="field disabled:bg-mist disabled:text-muted"
-                placeholder={f.kind === "records" ? "One entry per line or per paragraph." : undefined}
-              />
-            )}
-          </div>
-        ))}
+        {workbook.fields.map((f) =>
+          f.kind === "group" ? (
+            <Group key={f.key} field={f} saved={saved} canSave={canSave} onTouch={touch} />
+          ) : (
+            <div key={f.key}>
+              <label className="field-label text-reading" htmlFor={`wb_${f.key}`}>
+                {f.label}
+              </label>
+              {f.help ? <p className="mb-1.5 max-w-prose text-sm leading-relaxed text-muted">{f.help}</p> : null}
+              {f.kind === "choice" ? (
+                <select
+                  suppressHydrationWarning
+                  id={`wb_${f.key}`}
+                  name={`wb_${f.key}`}
+                  defaultValue={saved[f.key] ?? ""}
+                  disabled={!canSave}
+                  // A dropdown does not always fire "input", so listen for the change too.
+                  onChange={() => touch(f.key)}
+                  className="field disabled:bg-mist"
+                >
+                  <option value="">Choose one…</option>
+                  {(f.choices ?? []).map((c) => (
+                    <option key={c} value={c}>
+                      {c}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <textarea
+                  suppressHydrationWarning
+                  id={`wb_${f.key}`}
+                  name={`wb_${f.key}`}
+                  rows={f.kind === "records" ? 7 : 3}
+                  defaultValue={saved[f.key] ?? ""}
+                  disabled={!canSave}
+                  className="field disabled:bg-mist disabled:text-muted"
+                  placeholder={f.kind === "records" ? "One entry per line or per paragraph." : undefined}
+                />
+              )}
+            </div>
+          ),
+        )}
 
         {canSave ? (
           <div
@@ -180,5 +185,129 @@ export function WorkbookForm({
         )}
       </form>
     </section>
+  );
+}
+
+/**
+ * A field whose boxes repeat.
+ *
+ * Three different things in the course are the same shape underneath, so they
+ * are one component here:
+ *
+ *   - the portfolio audit, a named row per criterion, fixed at fourteen
+ *   - the departure brief, three numbered actions and three questions
+ *   - the search log and literature map, which the learner grows themselves
+ *
+ * What changes between them is only whether the number of entries is fixed by
+ * the author or by the learner, so that is the only thing this branches on.
+ */
+function Group({
+  field,
+  saved,
+  canSave,
+  onTouch,
+}: {
+  field: WorkbookField;
+  saved: Record<string, string>;
+  canSave: boolean;
+  onTouch: (key: string) => void;
+}) {
+  const fixed = Boolean(field.rows?.length || field.count);
+  // A list the learner grows starts at whatever they have already written,
+  // plus one empty entry to type into.
+  const [shown, setShown] = useState(() => entryCount(field, saved));
+  const total = fixed ? entryCount(field, saved) : shown;
+  const subs = groupFields(field);
+
+  /*
+   * A group of boxes, announced as one. A real fieldset and legend would be
+   * the obvious markup, but a legend sits astride the panel's top edge by
+   * default and no amount of padding brings it inside, so the grouping is
+   * given to a screen reader directly instead.
+   */
+  const headingId = `wb-group-${field.key}`;
+  return (
+    <div role="group" aria-labelledby={headingId} className="rounded-2xl bg-mist/50 p-4 sm:p-5">
+      <p id={headingId} className="field-label text-reading">
+        {field.label}
+      </p>
+      {field.help ? <p className="-mt-1 mb-3 max-w-prose text-sm leading-relaxed text-muted">{field.help}</p> : null}
+
+      <div className="space-y-3">
+        {Array.from({ length: total }, (_, i) => (
+          <div key={i} className="rounded-xl bg-white p-4 ring-1 ring-line">
+            <p className="text-sm font-semibold leading-snug text-reading">{entryTitle(field, i)}</p>
+            <div className={`mt-3 gap-3 ${subs.length > 2 ? "grid sm:grid-cols-2" : "space-y-3"}`}>
+              {subs.map((sf) => (
+                <Box key={sf.key} field={field} sub={sf} index={i} saved={saved} canSave={canSave} onTouch={onTouch} />
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Only a list the learner owns gets a button to grow it. */}
+      {!fixed && canSave ? (
+        <button type="button" onClick={() => setShown((n) => Math.min(n + 1, 50))} className="btn btn-ghost btn-sm mt-3">
+          Add another {(field.entryLabel ?? "entry").toLowerCase()}
+        </button>
+      ) : null}
+    </div>
+  );
+}
+
+/** One box inside an entry, drawn to suit what it holds. */
+function Box({
+  field,
+  sub,
+  index,
+  saved,
+  canSave,
+  onTouch,
+}: {
+  field: WorkbookField;
+  sub: WorkbookSubField;
+  index: number;
+  saved: Record<string, string>;
+  canSave: boolean;
+  onTouch: (key: string) => void;
+}) {
+  const key = subKey(field.key, index, sub.key);
+  const id = `wb_${key}`;
+  const common = {
+    suppressHydrationWarning: true,
+    id,
+    name: id,
+    defaultValue: saved[key] ?? "",
+    disabled: !canSave,
+  };
+  // A paragraph box earns the full width of a two-column entry.
+  const wide = sub.kind === "long" && (field.fields?.length ?? 0) > 2;
+
+  return (
+    <div className={wide ? "sm:col-span-2" : undefined}>
+      <label className="mb-1 block text-xs font-semibold text-muted" htmlFor={id}>
+        {sub.label}
+      </label>
+      {sub.kind === "choice" ? (
+        <select {...common} onChange={() => onTouch(key)} className="field disabled:bg-mist">
+          <option value="">Choose one…</option>
+          {(sub.choices ?? []).map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </select>
+      ) : sub.kind === "long" ? (
+        <textarea {...common} rows={3} className="field disabled:bg-mist disabled:text-muted" />
+      ) : (
+        <input
+          {...common}
+          type={sub.kind === "date" ? "date" : "text"}
+          onChange={sub.kind === "date" ? () => onTouch(key) : undefined}
+          className="field disabled:bg-mist disabled:text-muted"
+        />
+      )}
+    </div>
   );
 }

@@ -40,11 +40,13 @@ export async function GET(req: Request, { params }: RouteContext<"/api/workbook/
     moduleId: url.searchParams.get("unit") ?? undefined,
   });
   if (!doc) return new Response("There is nothing to download yet.", { status: 404 });
-  if (!doc.unlocked) {
-    return new Response(`Your portfolio becomes available to download when you reach ${doc.finalUnit}.`, { status: 403 });
-  }
+  /*
+   * The file is the paid-for thing, so this is the check that matters: the
+   * page can be made to show whatever a browser is told to show, but nothing
+   * reaches a learner's disk without passing here.
+   */
   if (!doc.feePaid) {
-    return new Response("Your portfolio download has not been paid for yet.", { status: 402 });
+    return new Response("Your portfolio has not been unlocked yet.", { status: 402 });
   }
 
   const buffer = await workbookToDocx(doc);

@@ -1,12 +1,13 @@
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth/session";
 import { audit } from "@/lib/audit";
 import { can, type Section } from "@/lib/auth/permissions";
 import { QUESTIONS } from "@/lib/course-evaluation";
+import { BASELINE_FIELDS, CONFIDENCE_FIELDS, COUNTRIES, PROFILE_FIELDS } from "@/lib/learner-intake";
 
 // Which admin section each export belongs to.
-const exportSection: Record<string, Section> = { quotes: "quotes", users: "users", subscribers: "subscribers", attendees: "webinars", learners: "courses", evaluations: "courses" };
+const exportSection: Record<string, Section> = { quotes: "quotes", users: "users", subscribers: "subscribers", attendees: "webinars", learners: "courses", evaluations: "courses", intake: "courses" };
 
 const csvCell = (v: unknown) => {
   const s = v instanceof Date ? v.toISOString() : v == null ? "" : String(v);
@@ -65,6 +66,59 @@ export async function GET(req: Request, ctx: RouteContext<"/api/admin/export/[ty
       submitted: r.submitted,
       questionnaire_version: r.version,
       ...Object.fromEntries(QUESTIONS.map((q) => [q.id, r.answers[q.id] ?? ""])),
+    }));
+  } else if (type === "intake") {
+    /*
+     * What learners said before starting a course: their details, where their
+     * research stands, and their starting confidence, one row each.
+     *
+     * The name and email ARE here, unlike the feedback export. These answers
+     * are not anonymous by design: the academy asks who its learners are so it
+     * can plan around them, and the person who gave an answer is part of the
+     * answer. It sits behind the courses permission like everything else.
+     */
+    const courseId = url.searchParams.get("course") ?? "";
+    const found = await db
+      .select({
+        name: schema.users.name,
+        email: schema.users.email,
+        enrolled: schema.enrollments.createdAt,
+        profile: schema.learnerProfiles.answers,
+        baseline: schema.courseBaselines.answers,
+        confidence: schema.confidenceResponses.answers,
+      })
+      .from(schema.enrollments)
+      .innerJoin(schema.users, eq(schema.users.id, schema.enrollments.userId))
+      .leftJoin(schema.learnerProfiles, eq(schema.learnerProfiles.userId, schema.enrollments.userId))
+      .leftJoin(
+        schema.courseBaselines,
+        and(eq(schema.courseBaselines.userId, schema.enrollments.userId), eq(schema.courseBaselines.courseId, courseId)),
+      )
+      .leftJoin(
+        schema.confidenceResponses,
+        and(
+          eq(schema.confidenceResponses.userId, schema.enrollments.userId),
+          eq(schema.confidenceResponses.courseId, courseId),
+          eq(schema.confidenceResponses.phase, "before"),
+        ),
+      )
+      .where(eq(schema.enrollments.courseId, courseId))
+      .orderBy(desc(schema.enrollments.createdAt));
+
+    const countryName = new Map(COUNTRIES);
+    rows = found.map((r) => ({
+      name: r.name,
+      email: r.email,
+      enrolled: r.enrolled,
+      ...Object.fromEntries(
+        PROFILE_FIELDS.map((f) => {
+          const v = r.profile?.[f.key] ?? "";
+          // The country is stored as its code; a spreadsheet wants the name.
+          return [f.key, f.kind === "country" && v ? (countryName.get(v) ?? v) : v];
+        }),
+      ),
+      ...Object.fromEntries(BASELINE_FIELDS.map((f) => [f.key, r.baseline?.[f.key] ?? ""])),
+      ...Object.fromEntries(CONFIDENCE_FIELDS.map((f) => [f.key, r.confidence?.[f.key] ?? ""])),
     }));
   } else {
     return new Response("Unknown export", { status: 404 });
