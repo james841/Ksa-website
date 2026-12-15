@@ -176,15 +176,10 @@ async function Lesson({ params, searchParams }: Pick<PageProps<"/learn/[slug]/[l
               locked: data.locked.has(l.id),
             })),
             /*
-             * The recap is reached through the lesson it sits under, so it is
-             * listed only when that lesson is open to this learner and the
-             * unit actually has a recap to play.
+             * The opener row is always there, so a unit is always somewhere a
+             * learner can go. It only says "recap video" when one exists.
              */
-            recap: (() => {
-              const last = mod.lessons.at(-1);
-              if (!last || (!mod.recapVideoUrl && !mod.recapNote)) return null;
-              return { lessonId: last.id, open: canOpen(last) && !data.locked.has(last.id) };
-            })(),
+            recap: { hasVideo: Boolean(mod.recapVideoUrl || mod.recapNote) },
           }))}
         />
 

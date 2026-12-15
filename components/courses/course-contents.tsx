@@ -24,14 +24,25 @@ export type ContentsUnit = {
   /** `locked` means an earlier workbook is unfinished, not that it is paid for. */
   lessons: { id: string; title: string; open: boolean; done: boolean; locked?: boolean }[];
   /**
-   * The unit recap lives at the foot of the unit's last lesson. Listing it
-   * here as its own row gives a learner revising a way back to it without
-   * remembering which lesson it was under.
+   * Whether the unit has a recap video to play. The opener row is there
+   * either way - it is the unit's own page - but it only promises a video
+   * when there is one.
    */
-  recap?: { lessonId: string; open: boolean } | null;
+  recap?: { hasVideo: boolean } | null;
 };
 
-export function CourseContents({ units, slug, lessonId }: { units: ContentsUnit[]; slug: string; lessonId: string }) {
+export function CourseContents({
+  units,
+  slug,
+  lessonId,
+  unitId,
+}: {
+  units: ContentsUnit[];
+  slug: string;
+  lessonId: string;
+  /** Set when the unit opener itself is the page being read. */
+  unitId?: string;
+}) {
   const [open, setOpen] = useState(false);
   const lessonCount = units.reduce((n, u) => n + u.lessons.length, 0);
   const doneCount = units.reduce((n, u) => n + u.lessons.filter((l) => l.done).length, 0);
@@ -55,7 +66,7 @@ export function CourseContents({ units, slug, lessonId }: { units: ContentsUnit[
       </div>
       {units.map((unit, i) => {
         const done = unit.lessons.filter((l) => l.done).length;
-        const here = unit.lessons.some((l) => l.id === lessonId);
+        const here = unit.id === unitId || unit.lessons.some((l) => l.id === lessonId);
         const shut = unit.lessons.every((l) => l.locked);
         return (
           <details key={unit.id} open={here} className="group border-b border-line">
@@ -83,6 +94,30 @@ export function CourseContents({ units, slug, lessonId }: { units: ContentsUnit[
               </svg>
             </summary>
             <ul className="pb-1">
+              {/*
+               * The unit opener, first. The recap video used to be listed last,
+               * under the third lesson, which is where it played. It now has a
+               * page of its own at the head of the unit, so opening a unit
+               * offers the video before the lessons it introduces rather than
+               * after them.
+               */}
+              <li>
+                <Link
+                  href={`/learn/${slug}/unit/${unit.id}`}
+                  aria-current={unit.id === unitId ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    "flex items-center gap-3 border-l-[3px] py-2.5 pl-4 pr-4 text-sm transition-colors",
+                    unit.id === unitId ? "border-blue bg-blue-50 font-semibold text-blue" : "border-transparent text-reading hover:bg-mist",
+                  )}
+                >
+                  <span className={cn("grid size-5 shrink-0 place-items-center rounded", unit.recap?.hasVideo ? "bg-ink text-white" : "text-muted/70 ring-1 ring-line")}>
+                    <Play size={10} />
+                  </span>
+                  <span className="min-w-0 flex-1 leading-snug">{unit.recap?.hasVideo ? "Unit recap video" : "Unit overview"}</span>
+                </Link>
+              </li>
+
               {unit.lessons.map((l, n) => {
                 const active = l.id === lessonId;
                 const row = "flex items-center gap-3 border-l-[3px] py-2.5 pl-4 pr-4 text-sm transition-colors";
@@ -127,32 +162,6 @@ export function CourseContents({ units, slug, lessonId }: { units: ContentsUnit[
                 );
               })}
 
-              {/* The recap is not a lesson, so it is not numbered with them.
-                  It reads as the thing that closes the unit. */}
-              {unit.recap ? (
-                <li>
-                  {unit.recap.open ? (
-                    <Link
-                      href={`/learn/${slug}/${unit.recap.lessonId}#unit-recap`}
-                      onClick={() => setOpen(false)}
-                      className="flex items-center gap-3 border-l-[3px] border-transparent py-2.5 pl-4 pr-4 text-sm text-reading transition-colors hover:bg-mist"
-                    >
-                      <span className="grid size-5 shrink-0 place-items-center rounded bg-ink text-white">
-                        <Play size={10} />
-                      </span>
-                      <span className="min-w-0 flex-1 leading-snug font-medium">Unit recap</span>
-                    </Link>
-                  ) : (
-                    <span className="flex items-center gap-3 border-l-[3px] border-transparent py-2.5 pl-4 pr-4 text-sm text-muted/75">
-                      <span className="grid size-5 shrink-0 place-items-center rounded text-muted/70 ring-1 ring-line">
-                        <Play size={10} />
-                      </span>
-                      <span className="min-w-0 flex-1 leading-snug">Unit recap</span>
-                      <Lock size={12} className="shrink-0 text-muted/70" />
-                    </span>
-                  )}
-                </li>
-              ) : null}
             </ul>
           </details>
         );

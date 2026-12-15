@@ -11,7 +11,7 @@ import { Badge, EmptyState, PageHeader, Panel, Table } from "@/components/admin/
 import { CourseForm } from "@/components/admin/course-form";
 import { SubmitButton } from "@/components/forms/fields";
 import { formatDate } from "@/lib/utils";
-import { Chart, ChevronDown, Edit, Eye, Lock, Play, Users } from "@/components/ui/icons";
+import { Chart, Check, ChevronDown, Edit, Eye, Lock, Play, Users } from "@/components/ui/icons";
 
 /*
  * Private page: it is rendered fresh for each signed-in person (the server checks the
@@ -130,13 +130,30 @@ export default async function EditCourse({ params, searchParams }: PageProps<"/a
             {modules.map((m, mi) => {
               const ml = lessons.filter((l) => l.moduleId === m.id);
               return (
-                <li key={m.id} className="overflow-hidden rounded-2xl border border-line">
+                <li key={m.id} id={`unit-${m.id}`} className="overflow-hidden rounded-2xl border border-line scroll-mt-24">
                   <div className="flex flex-wrap items-center gap-3 bg-mist px-4 py-3">
                     <span className="grid size-8 place-items-center rounded-full bg-ink text-xs font-bold text-white">{mi + 1}</span>
                     <div className="min-w-0 flex-1">
                       <p className="font-semibold text-ink">{m.title}</p>
                       {m.summary ? <p className="truncate text-xs text-muted">{m.summary}</p> : null}
                     </div>
+                    {/*
+                     * Whether this unit has its recap video, stated in the row
+                     * itself. It was previously only visible after opening a
+                     * fold-out, so a missing video looked exactly like a
+                     * present one and there was no way to scan the course for
+                     * the units still outstanding.
+                     */}
+                    <span
+                      className={
+                        m.recapVideoUrl
+                          ? "inline-flex items-center gap-1.5 rounded-full bg-[#e8f5ee] px-2.5 py-1 text-xs font-semibold text-success"
+                          : "inline-flex items-center gap-1.5 rounded-full bg-[#fff3d6] px-2.5 py-1 text-xs font-semibold text-[#7a5300]"
+                      }
+                    >
+                      {m.recapVideoUrl ? <Check size={13} /> : <Play size={13} />}
+                      {m.recapVideoUrl ? "Recap video added" : "No recap video"}
+                    </span>
                     <div className="flex items-center gap-1">
                       <ActionButton action={moveModule} hidden={{ id: m.id, dir: "up" }} className="px-2.5" variant="ghost" success="Order updated">
                         ↑
@@ -147,9 +164,9 @@ export default async function EditCourse({ params, searchParams }: PageProps<"/a
                       <ConfirmAction action={deleteModule} hidden={{ id: m.id }} label="Delete" confirmLabel={`Delete module and ${ml.length} lessons`} success="Module deleted" />
                     </div>
                   </div>
-                  <details className="group border-b border-line px-4 py-2 text-sm">
-                    <summary className="flex cursor-pointer list-none items-center gap-1 text-xs font-semibold text-muted hover:text-ink">
-                      <Edit size={14} /> Unit details and recap video <ChevronDown size={14} className="transition-transform group-open:rotate-180" />
+                  <details open={!m.recapVideoUrl} className="group border-b border-line px-4 py-2 text-sm">
+                    <summary className="flex cursor-pointer list-none items-center gap-1.5 text-xs font-semibold text-blue hover:text-ink">
+                      <Edit size={14} /> Unit title, summary and recap video <ChevronDown size={14} className="transition-transform group-open:rotate-180" />
                     </summary>
                     <AdminForm action={updateModule} successTitle="Unit saved" className="mt-3 grid gap-3 pb-2">
                       <input suppressHydrationWarning type="hidden" name="id" value={m.id} />
@@ -157,12 +174,15 @@ export default async function EditCourse({ params, searchParams }: PageProps<"/a
                         <input suppressHydrationWarning name="title" defaultValue={m.title} required className="field" aria-label="Unit title" />
                         <input suppressHydrationWarning name="summary" defaultValue={m.summary ?? ""} placeholder="Short summary (optional)" className="field" aria-label="Unit summary" />
                       </div>
-                      {/* One video covering the whole unit. The learner sees it
-                          after the unit's last lesson and can replay it from the
-                          contents list. */}
+                      {/* One video covering the whole unit. It plays on the
+                          unit's own page, which is what a learner opens when
+                          they click the unit in the contents list. */}
                       <div className="rounded-xl bg-mist/60 p-3">
-                        <p className="flex items-center gap-1.5 text-xs font-semibold text-muted">
+                        <p className="flex items-center gap-1.5 text-xs font-semibold text-ink">
                           <Play size={13} /> Unit recap video
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-muted">
+                          Paste a YouTube link. It plays at the top of this unit&rsquo;s page, the first thing a learner sees when they open the unit.
                         </p>
                         <input
                           suppressHydrationWarning
