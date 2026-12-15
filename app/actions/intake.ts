@@ -1,6 +1,7 @@
 "use server";
 
 import { and, eq } from "drizzle-orm";
+import { redirect } from "next/navigation";
 import { db, schema } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth/session";
 import { setSubscriptionForUser } from "@/lib/subscriptions";
@@ -15,13 +16,13 @@ import {
 import type { ActionState } from "@/lib/validation";
 
 /*
- * The questions asked before a course opens.
+ * The questions asked before a course opens, saved in one go.
  *
- * Three small saves rather than one: the profile belongs to the person and
- * follows them to their next course, the baseline belongs to this course, and
- * the confidence ratings are optional and may never be answered at all.
- * Saving them separately means a learner who stops halfway keeps what they
- * already typed.
+ * The form moves between its three steps in the browser and posts once, at the
+ * end, so this is the only thing that writes. Three tables still, because the
+ * answers belong to three different things -- the person, the course, and the
+ * before-half of a pair of confidence ratings -- but one submit and one
+ * outcome, so a learner is never left with a half-written record.
  *
  * Nothing here trusts the form about which questions exist. The field list in
  * lib/learner-intake.ts is the only source, so a box added to the page cannot
@@ -61,99 +62,73 @@ function collect(fields: IntakeField[], fd: FormData) {
   return { answers, missing };
 }
 
-const problem = (missing: string[]): ActionState => ({
-  ok: false,
-  message: missing.length === 1 ? `${missing[0]} is still blank.` : `Still blank: ${missing.join(", ")}.`,
-});
-
-/** Step one: who they are. Saved against the account, reused for later courses. */
-export async function saveLearnerProfile(_prev: ActionState | null, fd: FormData): Promise<ActionState> {
+/**
+ * Saves every answer, and sends the learner into the course.
+ *
+ * The optional questions are genuinely optional: only the ones the client
+ * marked required are refused when blank, and a learner who leaves every
+ * confidence rating alone is finished.
+ */
+export async function saveIntake(_prev: ActionState | null, fd: FormData): Promise<ActionState> {
   const user = await getCurrentUser();
   if (!user) return { ok: false, message: "Please log in again." };
 
-  const { answers, missing } = collect(PROFILE_FIELDS, fd);
-  if (missing.length) return problem(missing);
+  const courseId = String(fd.get("courseId") ?? "");
+  const slug = String(fd.get("slug") ?? "");
+  const [enrolled] = await db
+    .select({ id: schema.enrollments.id })
+    .from(schema.enrollments)
+    .where(and(eq(schema.enrollments.userId, user.id), eq(schema.enrollments.courseId, courseId)))
+    .limit(1);
+  if (!enrolled) return { ok: false, message: "Enrol on the course first." };
+
+  const profile = collect(PROFILE_FIELDS, fd);
+  const baseline = collect(BASELINE_FIELDS, fd);
+  const confidence = collect(CONFIDENCE_FIELDS, fd);
+
+  // Checked here as well as in the browser, because the browser is not where
+  // the rule lives.
+  const missing = [...profile.missing, ...baseline.missing];
+  if (missing.length) {
+    return {
+      ok: false,
+      message: missing.length === 1 ? `${missing[0]} is still blank.` : `Still to answer: ${missing.join(", ")}.`,
+    };
+  }
 
   await db
     .insert(schema.learnerProfiles)
-    .values({ userId: user.id, answers })
-    .onConflictDoUpdate({
-      target: schema.learnerProfiles.userId,
-      // Merged in the database so a later course adding a question does not
-      // wipe what an earlier one already learned.
-      set: { answers, updatedAt: new Date() },
-    });
-
-  return { ok: true, message: "Saved." };
-}
-
-/** Step two: where this course finds them. One per enrolment. */
-export async function saveCourseBaseline(_prev: ActionState | null, fd: FormData): Promise<ActionState> {
-  const user = await getCurrentUser();
-  if (!user) return { ok: false, message: "Please log in again." };
-
-  const courseId = String(fd.get("courseId") ?? "");
-  const [enrolled] = await db
-    .select({ id: schema.enrollments.id })
-    .from(schema.enrollments)
-    .where(and(eq(schema.enrollments.userId, user.id), eq(schema.enrollments.courseId, courseId)))
-    .limit(1);
-  if (!enrolled) return { ok: false, message: "Enrol on the course first." };
-
-  const { answers, missing } = collect(BASELINE_FIELDS, fd);
-  if (missing.length) return problem(missing);
+    .values({ userId: user.id, answers: profile.answers })
+    .onConflictDoUpdate({ target: schema.learnerProfiles.userId, set: { answers: profile.answers, updatedAt: new Date() } });
 
   await db
     .insert(schema.courseBaselines)
-    .values({ userId: user.id, courseId, answers })
+    .values({ userId: user.id, courseId, answers: baseline.answers })
     .onConflictDoUpdate({
       target: [schema.courseBaselines.userId, schema.courseBaselines.courseId],
-      set: { answers, updatedAt: new Date() },
+      set: { answers: baseline.answers, updatedAt: new Date() },
     });
 
-  return { ok: true, message: "Saved." };
-}
-
-/**
- * Step three: the optional self-ratings, and the marketing choice.
- *
- * Every question here can be left alone, so there is nothing to refuse. The
- * marketing choice is recorded whichever way it goes, with the exact wording
- * that was agreed to, because a record of consent that only stores a yes is
- * not a record of consent.
- */
-export async function saveStartingConfidence(_prev: ActionState | null, fd: FormData): Promise<ActionState> {
-  const user = await getCurrentUser();
-  if (!user) return { ok: false, message: "Please log in again." };
-
-  const courseId = String(fd.get("courseId") ?? "");
-  const [enrolled] = await db
-    .select({ id: schema.enrollments.id })
-    .from(schema.enrollments)
-    .where(and(eq(schema.enrollments.userId, user.id), eq(schema.enrollments.courseId, courseId)))
-    .limit(1);
-  if (!enrolled) return { ok: false, message: "Enrol on the course first." };
-
-  const { answers } = collect(CONFIDENCE_FIELDS, fd);
-  if (Object.keys(answers).length) {
+  // Every rating left blank is no answer at all, not a row of empties.
+  if (Object.keys(confidence.answers).length) {
     await db
       .insert(schema.confidenceResponses)
-      .values({ userId: user.id, courseId, phase: "before", version: CONFIDENCE_VERSION, answers })
+      .values({ userId: user.id, courseId, phase: "before", version: CONFIDENCE_VERSION, answers: confidence.answers })
       .onConflictDoUpdate({
         target: [schema.confidenceResponses.userId, schema.confidenceResponses.courseId, schema.confidenceResponses.phase],
-        set: { answers, updatedAt: new Date() },
+        set: { answers: confidence.answers, updatedAt: new Date() },
       });
   }
 
   /*
-   * The marketing choice. This goes through the same path as the setting in
-   * the account, so the wording agreed to, the time and the later unsubscribe
-   * are all recorded the way they already are everywhere else, rather than
-   * this one screen keeping its own half-record.
+   * The marketing choice goes through the same path as the setting in the
+   * account, so the wording agreed to, the time and any later unsubscribe are
+   * recorded the way they are everywhere else.
    */
   if (fd.has("marketingAnswered")) {
     await setSubscriptionForUser({ id: user.id, email: user.email, name: user.name }, fd.get("marketing") === "on");
   }
 
-  return { ok: true, message: "Saved." };
+  // Straight into the course. The course page works out which lesson that is.
+  redirect(`/learn/${slug}`);
 }

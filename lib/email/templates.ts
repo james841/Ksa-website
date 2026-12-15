@@ -147,3 +147,55 @@ ${button(absoluteUrl(a.link), a.linkLabel ?? "Open in the admin console")}
     text: `${a.headline}\n${(a.rows ?? []).map(([k, v]) => `${k}: ${v}`).join("\n")}\n${a.note ?? ""}\n${absoluteUrl(a.link)}`,
   });
 }
+
+/**
+ * A nudge to a learner who started a course and went quiet.
+ *
+ * It leads with where they actually stopped, because "carry on with Unit 3,
+ * Lesson 2" is a thing a person can act on and "you have not finished your
+ * course" is not. There is no offer, no discount and no urgency: they paid
+ * nothing for this and are being reminded, not sold to.
+ *
+ * It says plainly why it arrived. A learner who does not want these can leave
+ * the course, and in any case there is a hard cap on how many are ever sent.
+ */
+export async function sendCourseNudge(
+  to: string,
+  name: string,
+  c: {
+    courseTitle: string;
+    slug: string;
+    /** Where they stopped, such as "Unit 3 · Lesson 2", when known. */
+    nextLesson: string | null;
+    done: number;
+    total: number;
+    /** Days since they last opened anything. */
+    quietDays: number;
+  },
+) {
+  const first = escapeHtml((name || "there").split(" ")[0]);
+  const started = c.done > 0;
+  const left = Math.max(c.total - c.done, 0);
+
+  const opening = started
+    ? `<p>You were ${c.done} ${c.done === 1 ? "lesson" : "lessons"} into <strong>${escapeHtml(c.courseTitle)}</strong> when things went quiet about ${c.quietDays} days ago. ${left ? `There ${left === 1 ? "is one lesson" : `are ${left} lessons`} left.` : ""}</p>`
+    : `<p>You enrolled on <strong>${escapeHtml(c.courseTitle)}</strong> about ${c.quietDays} days ago and have not opened it yet. It is still there whenever you have an hour.</p>`;
+
+  const where = c.nextLesson
+    ? `<p style="background:#F2F5FA;border-radius:12px;padding:14px 18px;margin:20px 0"><strong>Where you stopped:</strong><br>${escapeHtml(c.nextLesson)}</p>`
+    : "";
+
+  return sendEmail({
+    to,
+    subject: started ? `Carry on with ${c.courseTitle}` : `Your place on ${c.courseTitle} is waiting`,
+    html: emailLayout({
+      title: "Pick up where you left off",
+      preheader: started ? `${left} ${left === 1 ? "lesson" : "lessons"} left in ${c.courseTitle}` : `You have not started ${c.courseTitle} yet`,
+      body: `<h1 style="font-size:24px;margin:0 0 16px">Still there when you are, ${first}</h1>
+${opening}${where}
+${button(absoluteUrl(`/learn/${c.slug}`), started ? "Carry on where I stopped" : "Start the course")}
+<p style="font-size:14px;color:#5B6380">Your workbook, your practice answers and everything you have written are exactly where you left them.</p>
+<p style="font-size:13px;color:#5B6380;margin-top:24px">You are getting this because you enrolled on this course. It is not a newsletter, and we only ever send a couple of these per course.</p>`,
+    }),
+  });
+}

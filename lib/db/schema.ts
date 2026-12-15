@@ -624,6 +624,16 @@ export const enrollments = pgTable(
     source: enrollmentSource("source").default("self").notNull(),
     lastLessonId: uuid("last_lesson_id").references(() => lessons.id, { onDelete: "set null" }),
     completedAt: timestamp("completed_at", { withTimezone: true }),
+    /*
+     * When a learner was last nudged about going quiet, and how many times.
+     *
+     * The count is what stops a nudge becoming a nag: there is a small cap on
+     * how many a learner can ever get for one course, and it is never reset.
+     * Both live here rather than in a table of their own because there is at
+     * most one of each per enrolment.
+     */
+    remindedAt: timestamp("reminded_at", { withTimezone: true }),
+    reminderCount: integer("reminder_count").default(0).notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
     updatedAt: timestamp("updated_at", { withTimezone: true })
       .defaultNow()

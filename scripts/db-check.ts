@@ -37,6 +37,8 @@ const expectedColumns: Array<[string, string]> = [
   ["payments", "purpose"],
   // The unit recap video. Every page that lists units reads the whole row, so
   // without these the course and the admin both fall over.
+  ["enrollments", "reminded_at"],
+  ["enrollments", "reminder_count"],
   ["course_modules", "recap_video_url"],
   ["course_modules", "recap_note"],
 ];

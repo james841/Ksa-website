@@ -587,10 +587,19 @@ A learner who enrols lands on **Before you start** rather than on lesson one. Th
 | Your research | Research stage, experience, how developed the topic is, what they came for, their greatest challenge | Against **that course**, because the answers go stale against another one |
 | Where you are starting | Six confidence ratings, and the marketing tick | Against that course, as the "before" half of a pair |
 
+**One form, three steps, one save.** *Continue* moves between the steps in the browser and writes
+nothing. Only *Save and start learning* on the last step touches the database, so a learner who
+goes back and changes an answer on step one is not fighting a half-saved record. All three steps
+are in the one form the whole time, with the two that are not current hidden, which is how a
+single submit carries everything.
+
 **Required means required.** The questions the client marked required have to be answered before
-any lesson opens, checked on the page itself and not only on the link into it, so typing a lesson
-address directly does not get round it. Everything he marked optional genuinely is: a learner can
-leave every confidence rating blank and press *Skip this and start learning*.
+any lesson opens. Checked in the browser when Continue is pressed, again before the final save,
+and again on the server, so typing a lesson address directly does not get round it. Everything he
+marked optional genuinely is: a learner can leave every confidence rating blank and press save.
+
+There is **no way off the page but through it**, because the client asked for the form to come
+before the course. The logo still goes home, so somebody who enrolled by mistake is not trapped.
 
 The questions, their options and their help text all live in `lib/learner-intake.ts`. That one
 list drives the boxes on screen, what the server will accept, the admin report and the CSV, so
@@ -604,6 +613,33 @@ anyone's answer, and affiliation is whatever the learner typed, never guessed fr
 **Reading the answers: Admin → Courses → (a course) → Learner intake.** Counts per question at
 the top (who takes this course, where their research stands), every learner underneath with the
 account that answered, the free-text challenges read on their own, and a CSV export.
+
+### Reminding learners who go quiet
+
+A learner who starts a course and stops hearing from it usually did not decide to stop. One email
+naming the lesson they stopped on brings a fair number back.
+
+**Who gets one:** enrolled, not finished, nothing opened for `COURSE_NUDGE_AFTER_DAYS` (7 by
+default), on a published course, with an active account. Anything they do on the course resets
+the clock, because opening a lesson updates the enrolment.
+
+**How it stays a reminder and not a nuisance:**
+
+- a hard cap of `COURSE_NUDGE_MAX` (2 by default) per learner per course, ever, never reset
+- the same gap required between one and the next as earns the first
+- being emailed does **not** count as learner activity, so a nudge never pushes the next one away
+- no offer, no discount, no urgency, and it says plainly why it arrived
+
+**When it runs.** The existing daily job at `/api/cron/campaigns` does this as well, so nothing
+needs adding to `vercel.json` (the free plan is strict about how many scheduled jobs a project
+may have, and a second entry risked a deploy that would not go out). There is also
+`/api/cron/reminders` on its own, for running it from cron-job.org or by hand:
+
+```
+curl -H "Authorization: Bearer YOUR_CRON_SECRET" https://yoursite.com/api/cron/reminders
+```
+
+Running it twice in a day costs nothing: anyone just emailed is outside the window and skipped.
 
 ### The workbook and the portfolio
 
