@@ -5,9 +5,9 @@ import { and, asc, eq } from "drizzle-orm";
 import { db, schema } from "@/lib/db";
 import { requirePermission } from "@/lib/auth/session";
 import { PageHeader, Panel } from "@/components/admin/ui";
-import { BASELINE_FIELDS, COUNTRIES, type IntakeField, PROFILE_FIELDS } from "@/lib/learner-intake";
+import { BASELINE_FIELDS, CONFIDENCE_FIELDS, COUNTRIES, type IntakeField, PROFILE_FIELDS } from "@/lib/learner-intake";
 import { formatDate } from "@/lib/utils";
-import { Download } from "@/components/ui/icons";
+import { ChevronDown, Download } from "@/components/ui/icons";
 
 /*
  * What the learners on a course said about themselves before starting it.
@@ -30,6 +30,38 @@ const COUNTRY_NAME = new Map(COUNTRIES);
 
 /** The answer as a person would read it, rather than as it is stored. */
 const show = (f: IntakeField, v: string | undefined) => (f.kind === "country" && v ? (COUNTRY_NAME.get(v) ?? v) : (v ?? ""));
+
+/*
+ * The three sets of questions, in the order the learner met them, so the admin
+ * reads their answers back in the order they gave them.
+ *
+ * Every question is listed whether or not it was answered: a blank that is
+ * named is information, and a blank that is simply absent looks like a bug.
+ */
+const SECTIONS: { title: string; note?: string; fields: IntakeField[]; from: "profile" | "baseline" | "confidence" }[] = [
+  { title: "About you", fields: PROFILE_FIELDS, from: "profile" },
+  { title: "Their research", fields: BASELINE_FIELDS, from: "baseline" },
+  {
+    title: "Where they started",
+    note: "1 Not at all confident to 5 Very confident. Optional, and asked again at the end.",
+    fields: CONFIDENCE_FIELDS,
+    from: "confidence",
+  },
+];
+
+const ALL = SECTIONS.flatMap((s) => s.fields);
+const SOURCE = new Map(SECTIONS.flatMap((s) => s.fields.map((f) => [f.key, s.from] as const)));
+
+/** One learner's answer to one question, ready to read. */
+function valueFor(
+  row: { profile: Record<string, string> | null; baseline: Record<string, string> | null; confidence: Record<string, string> | null },
+  f: IntakeField,
+) {
+  const from = SOURCE.get(f.key);
+  const raw = from ? (row[from]?.[f.key] ?? "") : "";
+  // Several answers to one question are stored joined; read as a list.
+  return f.kind === "multi" ? raw.split("; ").filter(Boolean).join(", ") : show(f, raw);
+}
 
 export default async function CourseLearners({ params }: PageProps<"/admin/courses/[id]">) {
   await requirePermission("courses");
@@ -133,39 +165,68 @@ export default async function CourseLearners({ params }: PageProps<"/admin/cours
         })}
       </div>
 
-      {/* What any one learner wrote, against the account that wrote it. */}
+      {/* What any one learner wrote, in full, against the account that wrote
+          it. Collapsed by default because nineteen answers each is a long
+          page, with enough on the closed row to find somebody by. */}
       <Panel title="Every learner" className="mt-4">
         {rows.length ? (
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-line text-left text-xs uppercase tracking-wide text-muted">
-                  <th className="py-2 pr-4 font-semibold">Account</th>
-                  <th className="py-2 pr-4 font-semibold">Status</th>
-                  <th className="py-2 pr-4 font-semibold">Institution</th>
-                  <th className="py-2 pr-4 font-semibold">Country</th>
-                  <th className="py-2 pr-4 font-semibold">Research stage</th>
-                  <th className="py-2 pr-4 font-semibold">Enrolled</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line">
-                {rows.map((r) => (
-                  <tr key={r.userId} className="align-top">
-                    <td className="py-2.5 pr-4">
-                      <Link href={`/admin/users/${r.userId}`} className="font-medium text-ink hover:text-blue">
-                        {r.name}
+          <div className="divide-y divide-line">
+            {rows.map((r) => {
+              const answered = ALL.filter((f) => valueFor(r, f)).length;
+              return (
+                <details key={r.userId} className="group py-1" open={rows.length <= 3}>
+                  <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-4 gap-y-1 rounded-lg px-2 py-2.5 hover:bg-mist/60">
+                    <ChevronDown size={15} className="shrink-0 text-muted transition-transform group-open:rotate-180" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-medium text-ink">{r.name}</span>
+                      <span className="block truncate text-xs text-muted">{r.email}</span>
+                    </span>
+                    <span className="hidden min-w-0 text-sm text-muted sm:block sm:basis-48 sm:truncate">
+                      {r.profile?.academic_status ?? "—"}
+                    </span>
+                    <span className="hidden text-sm text-muted md:block md:basis-40 md:truncate">
+                      {COUNTRY_NAME.get(r.profile?.country ?? "") ?? "—"}
+                    </span>
+                    <span
+                      className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${
+                        answered === ALL.length ? "bg-success/15 text-success" : answered ? "bg-blue-50 text-blue" : "bg-mist text-muted"
+                      }`}
+                    >
+                      {answered} of {ALL.length}
+                    </span>
+                  </summary>
+
+                  <div className="space-y-4 px-2 pb-4 pt-1">
+                    {SECTIONS.map((sec) => (
+                      <div key={sec.title}>
+                        <p className="text-xs font-bold uppercase tracking-[0.1em] text-muted">{sec.title}</p>
+                        {sec.note ? <p className="mt-0.5 text-xs text-muted/80">{sec.note}</p> : null}
+                        <dl className="mt-2 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
+                          {sec.fields.map((f) => {
+                            const v = valueFor(r, f);
+                            return (
+                              <div key={f.key} className={f.kind === "textarea" || f.kind === "multi" ? "sm:col-span-2" : undefined}>
+                                <dt className="text-xs font-semibold text-muted">{f.label}</dt>
+                                <dd className={v ? "leading-relaxed text-ink" : "text-sm italic text-muted/70"}>
+                                  {v || "Not answered"}
+                                </dd>
+                              </div>
+                            );
+                          })}
+                        </dl>
+                      </div>
+                    ))}
+
+                    <p className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-line pt-3 text-xs text-muted">
+                      <span>Enrolled {formatDate(r.enrolledAt)}</span>
+                      <Link href={`/admin/users/${r.userId}`} className="font-semibold text-blue hover:underline">
+                        Open this account
                       </Link>
-                      <span className="block text-xs text-muted">{r.email}</span>
-                    </td>
-                    <td className="py-2.5 pr-4 text-muted">{r.profile?.academic_status ?? "—"}</td>
-                    <td className="py-2.5 pr-4 text-muted">{r.profile?.affiliation ?? "—"}</td>
-                    <td className="py-2.5 pr-4 text-muted">{COUNTRY_NAME.get(r.profile?.country ?? "") ?? "—"}</td>
-                    <td className="py-2.5 pr-4 text-muted">{r.baseline?.research_stage ?? "—"}</td>
-                    <td className="py-2.5 pr-4 whitespace-nowrap text-muted">{formatDate(r.enrolledAt)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    </p>
+                  </div>
+                </details>
+              );
+            })}
           </div>
         ) : (
           <p className="text-sm text-muted">Nobody has enrolled on this course yet.</p>
