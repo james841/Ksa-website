@@ -181,13 +181,27 @@ export function IntakeWizard({
             </button>
           ) : null}
 
+          {/*
+            * The keys matter more than they look.
+            *
+            * Without them React sees one <button> in one position and reuses
+            * the same DOM node for both, changing its type. Pressing Continue
+            * on the second-to-last step then advances the step, React turns
+            * that very element into a submit button, and the browser carries
+            * out the click's default action on what is now a submit button --
+            * so the form posted and the learner was pushed into the course
+            * having never seen the last step.
+            *
+            * Distinct keys force two separate elements, so the one being
+            * clicked is never the one that submits. Both types are written out
+            * rather than left to default, so neither depends on the other.
+            */}
           {last ? (
-            <button className="btn btn-primary" disabled={pending}>
+            <button key="save" type="submit" className="btn btn-primary" disabled={pending}>
               {pending ? "Saving…" : "Save and start learning"}
             </button>
           ) : (
-            /* type="button": this moves between steps, it does not submit. */
-            <button type="button" onClick={onContinue} className="btn btn-primary">
+            <button key="continue" type="button" onClick={onContinue} className="btn btn-primary">
               Continue <ArrowRight size={16} />
             </button>
           )}
